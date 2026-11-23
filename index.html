@@ -376,9 +376,8 @@
       applyLanguage();
       renderSettings();
       updateHistoryBadge();
-      addLayer(0, "", "");
       loadDraftState();
-      calculate();
+      addLayer(0, "", "");
     }
 
     function showToast(msg) {
@@ -650,7 +649,6 @@
       const totalGrams = unitGrams * qty;
       const totalHoursDecimal = h + (m / 60);
 
-      // Costuri pe 1 bucată
       const unitCostMaterial = (unitGrams / 1000) * matConf.priceKg;
       const unitCostElectricity = (printerConf.maxWatts / 1000) * totalHoursDecimal * config.kwhPrice;
       const unitWearCost = config.wearPerHour * totalHoursDecimal;
@@ -658,7 +656,6 @@
       const unitLaborCost = config.laborFixed;
       const singleBaseOffer = (unitCostProduction + unitLaborCost) * config.defaultMarkup;
 
-      // Costuri totale pentru cantitatea (qty) selectată
       const costProduction = unitCostProduction * qty;
       const laborCost = unitLaborCost * qty;
       const baseOffer = singleBaseOffer * qty;
@@ -890,6 +887,10 @@
       }
     }
 
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) saveDraftState();
+    });
+    window.addEventListener("pagehide", saveDraftState);
     window.onload = init;
   </script>
 </body>
