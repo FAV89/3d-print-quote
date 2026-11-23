@@ -183,15 +183,15 @@
       </div>
     </div>
     <div class="grid-2" style="margin-top:10px;">
-      <div><label id="lblHours">Ore (total print)</label><input type="number" id="printHours" placeholder="0" step="1" min="0" oninput="calculate()" /></div>
-      <div><label id="lblMinutes">Minute</label><input type="number" id="printMinutes" placeholder="0" step="1" min="0" max="59" oninput="calculate()" /></div>
+      <div><label id="lblHours">Ore (per buc.)</label><input type="number" id="printHours" placeholder="0" step="1" min="0" oninput="calculate()" /></div>
+      <div><label id="lblMinutes">Minute (per buc.)</label><input type="number" id="printMinutes" placeholder="0" step="1" min="0" max="59" oninput="calculate()" /></div>
     </div>
     <div class="info-pill" id="infoPill"></div>
   </div>
 
   <!-- SEC 2 -->
   <div class="card no-print">
-    <div class="card-title" id="lblSec2">2. Culori & Layere (Grame)</div>
+    <div class="card-title" id="lblSec2">2. Culori & Layere (Grame per buc.)</div>
     <div id="layersContainer"></div>
     <button type="button" class="btn-add-layer" onclick="addLayer()">＋ <span id="lblAddLayerText">Adaugă Culoare / Layer</span></button>
   </div>
@@ -217,8 +217,8 @@
     <div class="card-title" id="lblSec4">Rezultat Ofertă</div>
     <div class="summary-line"><span id="lblResMat">Material Total:</span><strong id="resTotalGrams">0 g</strong></div>
     <div class="summary-line"><span id="lblResTime">Timp Total:</span><strong id="resTotalTime">0h 0m</strong></div>
-    <div class="summary-line"><span id="lblResProd">Cost Producție:</span><strong id="resProdCost">0.00 RON</strong></div>
-    <div class="summary-line"><span id="lblResLabor">Manoperă / Pregătire:</span><strong id="resLaborCost">0.00 RON</strong></div>
+    <div class="summary-line"><span id="lblResProd">Cost Producție (Total):</span><strong id="resProdCost">0.00 RON</strong></div>
+    <div class="summary-line"><span id="lblResLabor">Manoperă / Pregătire (Fix):</span><strong id="resLaborCost">0.00 RON</strong></div>
     <div class="summary-line"><span id="lblResBase">Valoare Ofertă (fără TVA):</span><strong id="resBaseOffer">0.00 RON</strong></div>
     <div class="summary-line" id="resTvaLine" style="display: none;"><span id="resTvaLabel">TVA (21%):</span><strong id="resTvaVal">0.00 RON</strong></div>
     
@@ -296,13 +296,13 @@
         btnSave: "💾 Salvează Setările", btnResetSettings: "↩️ Revino la setările implicite (RON)",
         sec1: "1. Proiect, Imprimantă & Timp", projName: "Nume Proiect / Piesă (opțional)",
         projPlaceholder: "Ex: Suport perete, Carcasă...", qty: "Cantitate (buc.)",
-        printer: "Imprimantă", mat: "Material", hours: "Ore (total print)", minutes: "Minute",
+        printer: "Imprimantă", mat: "Material", hours: "Ore (per buc.)", minutes: "Minute (per buc.)",
         infoPrice: "Preț/kg", infoMax: "Max", infoKwh: "Curent",
-        sec2: "2. Culori & Layere (Grame)", addLayerText: "Adaugă Culoare / Layer",
+        sec2: "2. Culori & Layere (Grame per buc.)", addLayerText: "Adaugă Culoare / Layer",
         miniColor: "Culoare", miniGrams: "Grame", miniWaste: "Pierdere (g)",
         sec3: "3. Opțiuni TVA", includeTva: "Include TVA", tvaRate: "Cotă TVA (%)",
         sec4: "Rezultat Ofertă", resMat: "Material Total:", resTime: "Timp Total:",
-        resProd: "Cost Producție:", resLabor: "Manoperă / Pregătire:",
+        resProd: "Cost Producție (Total):", resLabor: "Manoperă / Pregătire (Fix):",
         resBase: "Valoare Ofertă (fără TVA):", finalPrice: "Preț de Vânzare",
         unitSuffix: "buc.", btnWa: "📋 WhatsApp", btnPrint: "🖨️ PDF / Print",
         btnSaveQuote: "⭐ Salvează", btnReset: "🔄 RESETEAZĂ CALCULUL",
@@ -326,13 +326,13 @@
         btnSave: "💾 Save Settings", btnResetSettings: "↩️ Reset to default settings (RON)",
         sec1: "1. Project, Printer & Time", projName: "Project / Part Name (optional)",
         projPlaceholder: "E.g. Wall mount, Enclosure...", qty: "Quantity (pcs)",
-        printer: "Printer", mat: "Material", hours: "Hours (total print)", minutes: "Minutes",
+        printer: "Printer", mat: "Material", hours: "Hours (per pc.)", minutes: "Minutes (per pc.)",
         infoPrice: "Price/kg", infoMax: "Max", infoKwh: "Energy",
-        sec2: "2. Colors & Layers (Grams)", addLayerText: "Add Color / Layer",
+        sec2: "2. Colors & Layers (Grams per pc.)", addLayerText: "Add Color / Layer",
         miniColor: "Color", miniGrams: "Grams", miniWaste: "Waste (g)",
         sec3: "3. VAT Options", includeTva: "Include VAT", tvaRate: "VAT Rate (%)",
         sec4: "Quote Summary", resMat: "Total Material:", resTime: "Total Time:",
-        resProd: "Production Cost:", resLabor: "Labor / Setup Fee:",
+        resProd: "Production Cost (Total):", resLabor: "Labor / Setup Fee (Fixed):",
         resBase: "Quote Value (excl. VAT):", finalPrice: "Selling Price",
         unitSuffix: "pc.", btnWa: "📋 WhatsApp", btnPrint: "🖨️ PDF / Print",
         btnSaveQuote: "⭐ Save", btnReset: "🔄 RESET CALCULATION",
@@ -377,7 +377,11 @@
       renderSettings();
       updateHistoryBadge();
       loadDraftState();
-      addLayer(0, "", "");
+      if (document.querySelectorAll(".layer-row").length === 0) {
+        addLayer(0, "", "");
+      } else {
+        calculate();
+      }
     }
 
     function showToast(msg) {
@@ -621,8 +625,8 @@
       const qty = Math.max(1, parseInt(document.getElementById("projectQty").value) || 1);
       const printerName = document.getElementById("printerSelect").value;
       const mat = document.getElementById("materialSelect").value;
-      const h = parseInt(document.getElementById("printHours").value) || 0;
-      const m = parseInt(document.getElementById("printMinutes").value) || 0;
+      const hPerPiece = parseInt(document.getElementById("printHours").value) || 0;
+      const mPerPiece = parseInt(document.getElementById("printMinutes").value) || 0;
 
       const printerConf = config.printers[printerName] || { maxWatts: 1000 };
       const matConf = config.materials[mat] || { priceKg: 60 };
@@ -646,35 +650,40 @@
         }
       });
 
+      // 1. Calcul grame & timp total
       const totalGrams = unitGrams * qty;
-      const totalHoursDecimal = h + (m / 60);
+      const unitHoursDecimal = hPerPiece + (mPerPiece / 60);
+      const totalHoursDecimal = unitHoursDecimal * qty;
+      
+      const totalHours = Math.floor(totalHoursDecimal);
+      const totalMinutes = Math.round((totalHoursDecimal % 1) * 60);
 
+      // 2. Cost Producție per bucată (Material + Curent + Uzură per oră)
       const unitCostMaterial = (unitGrams / 1000) * matConf.priceKg;
-      const unitCostElectricity = (printerConf.maxWatts / 1000) * totalHoursDecimal * config.kwhPrice;
-      const unitWearCost = config.wearPerHour * totalHoursDecimal;
+      const unitCostElectricity = (printerConf.maxWatts / 1000) * unitHoursDecimal * config.kwhPrice;
+      const unitWearCost = config.wearPerHour * unitHoursDecimal;
       const unitCostProduction = unitCostMaterial + unitCostElectricity + unitWearCost;
-      const unitLaborCost = config.laborFixed;
-      const singleBaseOffer = (unitCostProduction + unitLaborCost) * config.defaultMarkup;
 
+      // 3. Cost producție total (se multiplică cu cantitatea)
       const costProduction = unitCostProduction * qty;
-      const laborCost = unitLaborCost * qty;
-      const baseOffer = singleBaseOffer * qty;
+
+      // 4. Manopera este FIXĂ per proiect (NU se înmulțește cu cantitatea)
+      const laborCost = config.laborFixed;
+
+      // 5. Valoare Ofertă (fără TVA) = (Cost Producție Total + Manoperă Fixă) * Adaos
+      const baseOffer = (costProduction + laborCost) * config.defaultMarkup;
 
       const tvaActive = document.getElementById("tvaToggle").checked;
       const tvaRateRow = document.getElementById("tvaRateRow");
       const resTvaLine = document.getElementById("resTvaLine");
       const rate = parseFloat(document.getElementById("tvaRate").value) || 21;
 
-      let singleTvaVal = 0;
-      let singleFinalPrice = singleBaseOffer;
       let tvaVal = 0;
       let finalPrice = baseOffer;
 
       if (tvaActive) {
         tvaRateRow.style.display = "block";
         resTvaLine.style.display = "flex";
-        singleTvaVal = singleBaseOffer * (rate / 100);
-        singleFinalPrice = singleBaseOffer + singleTvaVal;
         tvaVal = baseOffer * (rate / 100);
         finalPrice = baseOffer + tvaVal;
         document.getElementById("resTvaLabel").textContent = `TVA (${rate}%):`;
@@ -684,10 +693,11 @@
         resTvaLine.style.display = "none";
       }
 
-      const unitPrice = singleFinalPrice;
+      // Preț per bucată = Preț Final / Cantitate
+      const unitPrice = finalPrice / qty;
 
       document.getElementById("resTotalGrams").textContent = `${totalGrams} g`;
-      document.getElementById("resTotalTime").textContent = `${h}h ${m}m`;
+      document.getElementById("resTotalTime").textContent = `${totalHours}h ${totalMinutes}m`;
       document.getElementById("resProdCost").textContent = `${costProduction.toFixed(2)} ${config.currency}`;
       document.getElementById("resLaborCost").textContent = `${laborCost.toFixed(2)} ${config.currency}`;
       document.getElementById("resBaseOffer").textContent = `${baseOffer.toFixed(2)} ${config.currency}`;
@@ -832,8 +842,12 @@
       document.getElementById("projectQty").value = h.qty || 1;
       document.getElementById("printerSelect").value = h.printerName;
       document.getElementById("materialSelect").value = h.matName;
-      document.getElementById("printHours").value = Math.floor(h.totalHoursDecimal);
-      document.getElementById("printMinutes").value = Math.round((h.totalHoursDecimal % 1) * 60);
+      
+      const unitH = h.qty > 0 ? Math.floor(h.totalHoursDecimal / h.qty) : Math.floor(h.totalHoursDecimal);
+      const unitM = h.qty > 0 ? Math.round(((h.totalHoursDecimal / h.qty) % 1) * 60) : Math.round((h.totalHoursDecimal % 1) * 60);
+
+      document.getElementById("printHours").value = unitH;
+      document.getElementById("printMinutes").value = unitM;
       
       document.getElementById("layersContainer").innerHTML = "";
       layerCount = 0;
