@@ -72,6 +72,7 @@
     .btn-act { width: 100%; padding: 11px 8px; border-radius: 11px; font-size: 0.84rem; font-weight: 700; cursor: pointer; text-align: center; transition: all 0.25s ease; display: flex; justify-content: center; align-items: center; gap: 4px; }
     .btn-act:active { opacity: 0.8; }
     .btn-act:hover { transform: translateY(-2px); opacity: 0.92; filter: brightness(1.12); }
+
     .btn-print { border: 1px solid rgba(56,189,248,0.5); background: rgba(56,189,248,0.14); color: #bae6fd; }
     .btn-wa { border: 1px solid rgba(0,174,66,0.55); background: rgba(0,174,66,0.16); color: #86efac; }
     .btn-save-quote { border: 1px solid rgba(245,158,11,0.5); background: rgba(245,158,11,0.14); color: #fde68a; }
@@ -91,83 +92,87 @@
     .settings-grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }
     .settings-grid-2 span { font-weight: 600; font-size: 0.86rem; }
     .settings-section-sub { color: #4ade80; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; margin: 14px 0 6px 0; font-weight: 700; border-top: 1px solid var(--border); padding-top: 10px; }
-    .btn-save { width: 100%; padding: 11px 8px; border-radius: 10px; border: none; background: var(--accent); color: #052e16; font-weight: 800; font-size: 0.95rem; cursor: pointer; margin-top: 10px; display: flex; justify-content: center; align-items: center; gap: 6px; }
-    .btn-reset-settings { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-weight: 600; font-size: 0.8rem; cursor: pointer; margin-top: 6px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+    .btn-save { width: 100%; padding: 11px; border-radius: 10px; border: none; background: var(--accent); color: #052e16; font-weight: 800; font-size: 0.95rem; cursor: pointer; margin-top: 10px; display: flex; justify-content: center; align-items: center; gap: 6px; }
+    .btn-reset-settings { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-weight: 600; font-size: 0.8rem; cursor: pointer; margin-top: 6px; display: flex; justify-content: center; align-items: center; gap: 6px; }
     
     .bmc-footer { text-align: center; margin-top: 16px; padding: 12px; border-radius: 12px; background: rgba(26,31,39,0.75); border: 1px dashed rgba(245,158,11,0.4); }
     .bmc-text { font-size: 0.8rem; color: var(--muted); margin: 0 0 8px 0; }
-    .btn-bmc { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #ffdd00; color: #111827; text-decoration: none; font-weight: 800; font-size: 0.86rem; padding: 9px 16px; border-radius: 10px; box-shadow: 0 4px 12px rgba(255,221,0,0.2); transition: all 0.2s ease; }
-    .btn-bmc:hover { transform: scale(1.08); box-shadow: 0 10px 25px rgba(255,221,0,0.35); } 
+    .btn-bmc { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #ffdd00; color: #111827; text-decoration: none; font-weight: 800; font-size: 0.86rem; padding: 9px 16px; border-radius: 10px; box-shadow: 0 4px 12px rgba(255,221,0,0.2); }
+    .btn-bmc:hover { transform: scale(1.08); box-shadow: 0 10px 25px rgba(255,221,0,0.35); transition: all 0.2s ease; }
     
     #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #00ae42; color: #fff; padding: 10px 18px; border-radius: 99px; font-size: 0.86rem; font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,0.45); display: none; z-index: 999; white-space: nowrap; }
     #printSheet { display: none; }
-    
+
     @media print {
-      body > * { display: none !important; }
-      #printSheet { display: block !important; width: 100%; max-width: 800px; margin: 0 auto; background: white; color: #111827; border: 1px solid #d1d5db; border-radius: 12px; padding: 24px; }
-      .print-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #111827; padding-bottom: 12px; margin-bottom: 20px; } 
-      .print-title { font-size: 1.4rem; font-weight: 800; color: #111827; margin: 0; }
-      .print-date { color: #4b5563; font-size: 0.9rem; }
-      .print-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e5e7eb; } 
-      .print-total { display: flex; justify-content: space-between; margin-top: 20px; padding: 16px; background: #f3f4f6; border-radius: 10px; font-size: 1.35rem; font-weight: 800; } 
-      .print-note { margin-top: 16px; font-size: 0.82rem; color: #6b7280; text-align: center; } 
-    } 
+      body > * { display:none !important; }
+      #printSheet {
+        display:block !important; width:100%; max-width:800px; margin:0 auto;
+        background:white; color:#111827; border:1px solid #d1d5db;
+        border-radius:12px; padding:24px;
+      }
+      .print-header { display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #111827; padding-bottom:12px; margin-bottom:20px; }
+      .print-title { font-size:1.4rem; font-weight:800; color:#111827; margin:0; }
+      .print-date { color:#4b5563; font-size:0.9rem; }
+      .print-row { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #e5e7eb; }
+      .print-total { display:flex; justify-content:space-between; margin-top:20px; padding:16px; background:#f3f4f6; border-radius:10px; font-size:1.35rem; font-weight:800; }
+      .print-note { margin-top:16px; font-size:0.82rem; color:#6b7280; text-align:center; }
+    }
   </style>
 </head>
 <body>
 
   <header class="no-print">
     <div class="brand-wrap">
-      <h1 id="appTitle">3D Print Quote</h1>
+      <h1 id="appTitle">🖨️ 3D Print Quote</h1>
       <span class="badge-pro">PRO</span>
     </div>
     <div class="header-actions">
-      <button class="btn-top" id="historyBtn" onclick="toggleHistory()">Istoric (0)</button>
+      <button class="btn-top" id="historyBtn" onclick="toggleHistory()">📂 Istoric (0)</button>
       <button class="btn-top" id="langBtn" onclick="toggleLang()">EN</button>
-      <button class="btn-top" id="settingsBtn" onclick="toggleSettings()">Setări</button>
+      <button class="btn-top" id="settingsBtn" onclick="toggleSettings()">⚙️ Setări</button>
     </div>
   </header>
 
   <!-- SETTINGS PANEL -->
   <div class="card no-print" id="settingsPanel">
     <div class="card-title" id="lblSettingsTitle">Setări Atelier, Costuri & Imprimante</div>
-    <div class="grid-2">  
-      <div><label id="lblSetStudio">Nume Atelier / Firma (PDF)</label><input type="text" id="setStudio" /></div>  
-      <div><label id="lblSetContact">Telefon / Email (PDF)</label><input type="text" id="setContact" /></div>  
-      <div><label id="lblSetKwh">Preț curent (kWh)</label><input type="number" id="setKwh" step="0.01" /></div>  
-      <div><label id="lblSetMarkup">Adaos (multiplicator, ex: 2)</label><input type="number" id="setMarkup" step="0.1" min="1" /></div>  
-      <div><label id="lblSetWear">Uzură imprimantă / oră</label><input type="number" id="setWear" step="0.1" min="0" /></div>  
-      <div><label id="lblSetLabor">Manoperă / pregătire (fix)</label><input type="number" id="setLabor" step="0.1" min="0" /></div>  
-    </div>  
-    <div style="margin-top:8px;">  
-      <label id="lblSetCurrency">Monedă (ex: RON, EUR, USD)</label>  
-      <input type="text" id="setCurrency" maxlength="6" />  
-    </div>  
-    <div class="settings-section-sub" id="lblColMat">Materiale (Preț / kg)</div>  
-    <div id="materialsSettingsList"></div>  
-    <div class="settings-section-sub" id="lblColPrinter">Imprimante (Consum max W)</div>  
-    <div id="printersSettingsList"></div>  
-    <button class="btn-save" id="btnSave" onclick="saveSettings()">Salvează Setările</button>  
-    <button class="btn-reset-settings" id="btnResetSettings" onclick="resetDefaultSettings()">Revino la setările implicite (RON)</button>  
-  </div>  
+    <div class="grid-2">
+      <div><label id="lblSetStudio">Nume Atelier / Firma (PDF)</label><input type="text" id="setStudio" /></div>
+      <div><label id="lblSetContact">Telefon / Email (PDF)</label><input type="text" id="setContact" /></div>
+      <div><label id="lblSetKwh">Preț curent (kWh)</label><input type="number" id="setKwh" step="0.01" /></div>
+      <div><label id="lblSetMarkup">Adaos (multiplicator, ex: 2)</label><input type="number" id="setMarkup" step="0.1" min="1" /></div>
+      <div><label id="lblSetWear">Uzură imprimantă / oră</label><input type="number" id="setWear" step="0.1" min="0" /></div>
+      <div><label id="lblSetLabor">Manoperă / pregătire (fix)</label><input type="number" id="setLabor" step="0.1" min="0" /></div>
+    </div>
+    <div style="margin-top:8px;">
+      <label id="lblSetCurrency">Monedă (ex: RON, EUR, USD)</label>
+      <input type="text" id="setCurrency" maxlength="6" />
+    </div>
+    <div class="settings-section-sub" id="lblColMat">Materiale (Preț / kg)</div>
+    <div id="materialsSettingsList"></div>
+    <div class="settings-section-sub" id="lblColPrinter">Imprimante (Consum max W)</div>
+    <div id="printersSettingsList"></div>
+    <button class="btn-save" id="btnSave" onclick="saveSettings()">💾 Salvează Setările</button>
+    <button class="btn-reset-settings" id="btnResetSettings" onclick="resetDefaultSettings()">↩️ Revino la setările implicite (RON)</button>
+  </div>
 
-  <!-- HISTORY PANEL -->  
-  <div class="card no-print" id="historyPanel">  
-    <div class="card-title" id="lblHistoryTitle">Istoric Oferte Salvate</div>  
-    <div id="historyList"></div>  
-  </div>  
+  <!-- HISTORY PANEL -->
+  <div class="card no-print" id="historyPanel">
+    <div class="card-title" id="lblHistoryTitle">Istoric Oferte Salvate</div>
+    <div id="historyList"></div>
+  </div>
 
-  <!-- SEC 1 -->  
-  <div class="card no-print">  
-    <div class="card-title" id="lblSec1">1. Proiect, Imprimantă & Timp</div>  
-    <div class="grid-proj">  
-      <div><label id="lblProjName">Nume Proiect / Piesă (opțional)</label><input type="text" id="projectName" placeholder="Ex: Suport perete..." oninput="calculate()" /></div>  
-      <div><label id="lblQty">Cantitate (buc.)</label><input type="number" id="projectQty" value="1" min="1" oninput="calculate()" /></div>  
-    </div>  
-    <div class="grid-2-pm">  
-      <div><label id="lblPrinter">Imprimantă</label><select id="printerSelect" onchange="saveDraftState(); calculate();"></select></div>  
-      <div>  
-        <label id="lblMat">Material</label>  
+  <!-- SEC 1 -->
+  <div class="card no-print">
+    <div class="card-title" id="lblSec1">1. Proiect, Imprimantă & Timp</div>
+    <div class="grid-proj">
+      <div><label id="lblProjName">Nume Proiect / Piesă (opțional)</label><input type="text" id="projectName" placeholder="Ex: Suport perete..." oninput="calculate()" /></div>
+      <div><label id="lblQty">Cantitate (buc.)</label><input type="number" id="projectQty" value="1" min="1" oninput="calculate()" /></div>
+    </div>
+    <div class="grid-2-pm">
+      <div><label id="lblPrinter">Imprimantă</label><select id="printerSelect" onchange="saveDraftState(); calculate();"></select></div>
+      <div>
+        <label id="lblMat">Material</label>
         <select id="materialSelect" onchange="calculate()">
           <option value="PLA" selected>PLA</option>
           <option value="PET-G">PET-G</option>
@@ -188,7 +193,7 @@
   <div class="card no-print">
     <div class="card-title" id="lblSec2">2. Culori & Layere (Grame)</div>
     <div id="layersContainer"></div>
-    <button type="button" class="btn-add-layer" onclick="addLayer()"> <span id="lblAddLayerText">Adaugă Culoare / Layer</span></button>
+    <button type="button" class="btn-add-layer" onclick="addLayer()">＋ <span id="lblAddLayerText">Adaugă Culoare / Layer</span></button>
   </div>
 
   <!-- SEC 3 -->
@@ -209,134 +214,135 @@
 
   <!-- SEC 4 -->
   <div class="card no-print">
-    <div class="card-title" id="lblSec4">4. Rezultat Ofertă</div>
+    <div class="card-title" id="lblSec4">Rezultat Ofertă</div>
     <div class="summary-line"><span id="lblResMat">Material Total:</span><strong id="resTotalGrams">0 g</strong></div>
     <div class="summary-line"><span id="lblResTime">Timp Total:</span><strong id="resTotalTime">0h 0m</strong></div>
-    <div class="summary-line"><span id="lblResProd">Cost Producție:</span><strong id="resProdCost">0.00 RON</strong></div> 
-    <div class="summary-line"><span id="lblResLabor">Manoperă / Pregătire:</span><strong id="resLaborCost">0.00 RON</strong></div> 
-    <div class="summary-line"><span id="lblResBase">Valoare Ofertă (fără TVA):</span><strong id="resBaseOffer">0.00 RON</strong></div> 
-    <div class="summary-line" id="resTvaLine" style="display: none;"><span id="resTvaLabel">TVA (21%):</span><strong id="resTvaVal">0.00 RON</strong></div> 
+    <div class="summary-line"><span id="lblResProd">Cost Producție:</span><strong id="resProdCost">0.00 RON</strong></div>
+    <div class="summary-line"><span id="lblResLabor">Manoperă / Pregătire:</span><strong id="resLaborCost">0.00 RON</strong></div>
+    <div class="summary-line"><span id="lblResBase">Valoare Ofertă (fără TVA):</span><strong id="resBaseOffer">0.00 RON</strong></div>
+    <div class="summary-line" id="resTvaLine" style="display: none;"><span id="resTvaLabel">TVA (21%):</span><strong id="resTvaVal">0.00 RON</strong></div>
     
-    <div class="total-box">  
-      <div>  
-        <div class="total-label" id="lblFinalPrice">Preț de Vânzare</div>  
-        <div class="total-sub" id="resUnitPrice">0.00 RON / buc.</div>  
-      </div>  
-      <div class="total-price" id="resFinalPrice">0.00 RON</div>  
-    </div> 
+    <div class="total-box">
+      <div>
+        <div class="total-label" id="lblFinalPrice">Preț de Vânzare</div>
+        <div class="total-sub" id="resUnitPrice">0.00 RON / buc.</div>
+      </div>
+      <div class="total-price" id="resFinalPrice">0.00 RON</div>
+    </div>
     
-    <div class="action-buttons-3 no-print">  
-      <button class="btn-act btn-wa" id="btnWa" onclick="sendWhatsApp()">WhatsApp</button>  
-      <button class="btn-act btn-print" id="btnPrint" onclick="printQuote()">PDF / Print</button>  
-      <button class="btn-act btn-save-quote" id="btnSaveQuote" onclick="saveQuote()">Salvează</button> 
-    </div>  
-    <div class="action-buttons-2 no-print">  
-      <button class="btn-act btn-reset" id="btnReset" onclick="resetForm()">RESETEAZĂ CALCULUL</button>  
-    </div> 
-  </div> 
+    <div class="action-buttons-3 no-print">
+      <button class="btn-act btn-wa" id="btnWa" onclick="sendWhatsApp()">📋 WhatsApp</button>
+      <button class="btn-act btn-print" id="btnPrint" onclick="printQuote()">🖨️ PDF / Print</button>
+      <button class="btn-act btn-save-quote" id="btnSaveQuote" onclick="saveQuote()">⭐ Salvează</button>
+    </div>
+    <div class="action-buttons-2 no-print">
+      <button class="btn-act btn-reset" id="btnReset" onclick="resetForm()">🔄 RESETEAZĂ CALCULUL</button>
+    </div>
+  </div>
 
-  <div class="bmc-footer no-print">  
-    <p class="bmc-text" id="lblBmcFooter">Calculatoarele te ajută să îți crești afacerea 3D?</p>  
-    <a class="btn-bmc" id="btnBmcFooter" href="https://buymeacoffee.com/VRG.FAV" target="_blank" rel="noopener noreferrer">Susține proiectul (5€)</a>  
-  </div> 
+  <div class="bmc-footer no-print">
+    <p class="bmc-text" id="lblBmcFooter">Calculatoarele te ajută să îți crești afacerea 3D?</p>
+    <a class="btn-bmc" id="btnBmcFooter" href="https://buymeacoffee.com/VRG.FAV" target="_blank" rel="noopener noreferrer">☕ Susține proiectul (5€)</a>
+  </div>
 
-  <!-- PRINT SHEET -->  
-  <div id="printSheet">  
-    <div class="print-header">  
-      <div>  
-        <h1 class="print-title" id="pTitle">Ofertă Printare 3D</h1>  
-        <div class="print-studio" id="pStudio"></div>  
-        <div class="print-studio" id="pContact"></div>  
-      </div>  
-      <div class="print-date" id="pDate"></div>  
-    </div>  
+  <!-- PRINT SHEET -->
+  <div id="printSheet">
+    <div class="print-header">
+      <div>
+        <h1 class="print-title" id="pTitle">Ofertă Printare 3D</h1>
+        <div class="print-studio" id="pStudio"></div>
+        <div class="print-studio" id="pContact"></div>
+      </div>
+      <div class="print-date" id="pDate"></div>
+    </div>
     <div class="print-row"><span id="pLblProject">Proiect / Piesă:</span><strong id="pProject">-</strong></div>
-    <div class="print-row"><span id="pLblQty">Cantitate:</span><strong id="pQty">1 buc.</strong></div> 
-    <div class="print-row"><span id="pLblPrinter">Imprimantă:</span><strong id="pValPrinter">-</strong></div> 
-    <div class="print-row"><span id="pLblMat">Material:</span><strong id="pValMat">-</strong></div> 
-    <div class="print-row" id="pRowColors"><span id="pLblColors">Culori / Layere:</span><strong id="pValColors">-</strong></div> 
-    <div class="print-row"><span id="pLblNet">Preț (fără TVA):</span><strong id="pValNet">0.00 RON</strong></div> 
-    <div class="print-row" id="pRowTva" style="display: none;"><span id="pLblTva">TVA (21%):</span><strong id="pValTva">0.00 RON</strong></div> 
-    <div class="print-row"><span id="pLblUnit">Preț / bucată:</span><strong id="pValUnit">0.00 RON</strong></div> 
-    <div class="print-total"><span id="pLblTotal">Preț Final:</span><strong id="pValTotal">0.00 RON</strong></div> 
-    <div class="print-note" id="pNote">Ofertă generată cu 3D Print Quote Pro. Valabilă 15 zile.</div> 
-  </div> 
-  <div id="toast"></div> 
+    <div class="print-row"><span id="pLblQty">Cantitate:</span><strong id="pQty">1 buc.</strong></div>
+    <div class="print-row"><span id="pLblPrinter">Imprimantă:</span><strong id="pValPrinter">-</strong></div>
+    <div class="print-row"><span id="pLblMat">Material:</span><strong id="pValMat">-</strong></div>
+    <div class="print-row" id="pRowColors"><span id="pLblColors">Culori / Layere:</span><strong id="pValColors">-</strong></div>
+    <div class="print-row"><span id="pLblNet">Preț (fără TVA):</span><strong id="pValNet">0.00 RON</strong></div>
+    <div class="print-row" id="pRowTva" style="display: none;"><span id="pLblTva">TVA (21%):</span><strong id="pValTva">0.00 RON</strong></div>
+    <div class="print-row"><span id="pLblUnit">Preț / bucată:</span><strong id="pValUnit">0.00 RON</strong></div>
+    <div class="print-total"><span id="pLblTotal">Preț Final:</span><span id="pValTotal">0.00 RON</span></div>
+    <div class="print-note" id="pNote">Ofertă generată cu 3D Print Quote Pro. Valabilă 15 zile.</div>
+  </div>
 
-  <script> 
-    const STORAGE_KEY = "calc3d_pro_v2_fixed"; 
-    const HISTORY_KEY = "calc3d_pro_history_v2_fixed"; 
-    const DRAFT_KEY = "calc3d_pro_draft_v1"; 
+  <div id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "calc3d_pro_v2_fixed";
+    const HISTORY_KEY = "calc3d_pro_history_v2_fixed";
+    const DRAFT_KEY = "calc3d_pro_draft_v1";
     
-    const COLORS_LIST = [ 
-      { ro: "Gri", en: "Grey" }, { ro: "Alb", en: "White" }, { ro: "Negru", en: "Black" }, 
-      { ro: "Roșu", en: "Red" }, { ro: "Galben", en: "Yellow" }, { ro: "Albastru", en: "Blue" }, 
-      { ro: "Verde", en: "Green" }, { ro: "Portocaliu", en: "Orange" }, { ro: "Mov", en: "Purple" }, 
-      { ro: "Roz", en: "Pink" }, { ro: "Maro", en: "Brown" }, { ro: "Bej", en: "Beige" }, 
-      { ro: "Auriu", en: "Gold" }, { ro: "Argintiu", en: "Silver" }, 
-      { ro: "Transparent", en: "Transparent" }, { ro: "Fosforescent", en: "Glow-in-the-dark" } 
-    ]; 
+    const COLORS_LIST = [
+      { ro: "Gri", en: "Grey" }, { ro: "Alb", en: "White" }, { ro: "Negru", en: "Black" },
+      { ro: "Roșu", en: "Red" }, { ro: "Galben", en: "Yellow" }, { ro: "Albastru", en: "Blue" },
+      { ro: "Verde", en: "Green" }, { ro: "Portocaliu", en: "Orange" }, { ro: "Mov", en: "Purple" },
+      { ro: "Roz", en: "Pink" }, { ro: "Maro", en: "Brown" }, { ro: "Bej", en: "Beige" },
+      { ro: "Auriu", en: "Gold" }, { ro: "Argintiu", en: "Silver" },
+      { ro: "Transparent", en: "Transparent" }, { ro: "Fosforescent", en: "Glow-in-the-dark" }
+    ];
 
-    const I18N = { 
-      ro: { 
-        historyBtn: "Istoric", historyTitle: "Istoric Oferte Salvate", 
-        historyEmpty: "Nu ai nicio ofertă salvată încă.", loadBtn: "Încarcă", 
-        settingsBtn: "Setări", settingsTitle: "Setări Atelier, Costuri & Imprimante", 
-        setStudio: "Nume Atelier / Firma (PDF)", setContact: "Telefon / Email (PDF)", 
-        setKwh: "Preț curent (kWh)", setMarkup: "Adaos (multiplicator, ex: 2)", 
-        setWear: "Uzură imprimantă / oră", setLabor: "Manoperă / pregătire (fix)", 
-        setCurrency: "Monedă (ex: RON, EUR, USD)", colMat: "Material", colPrice: "Preț / kg", 
-        colPrinter: "Imprimantă", colWatts: "Consum max (W)", 
-        btnSave: "Salvează Setările", btnResetSettings: "Revino la setările implicite (RON)", 
+    const I18N = {
+      ro: {
+        historyBtn: "📂 Istoric", historyTitle: "Istoric Oferte Salvate",
+        historyEmpty: "Nu ai nicio ofertă salvată încă.", loadBtn: "Încarcă",
+        settingsBtn: "⚙️ Setări", settingsTitle: "Setări Atelier, Costuri & Imprimante",
+        setStudio: "Nume Atelier / Firma (PDF)", setContact: "Telefon / Email (PDF)",
+        setKwh: "Preț curent (kWh)", setMarkup: "Adaos (multiplicator, ex: 2)",
+        setWear: "Uzură imprimantă / oră", setLabor: "Manoperă / pregătire (fix)",
+        setCurrency: "Monedă (ex: RON, EUR, USD)", colMat: "Material", colPrice: "Preț / kg",
+        colPrinter: "Imprimantă", colWatts: "Consum max (W)",
+        btnSave: "💾 Salvează Setările", btnResetSettings: "↩️ Revino la setările implicite (RON)",
         sec1: "1. Proiect, Imprimantă & Timp", projName: "Nume Proiect / Piesă (opțional)",
-        projPlaceholder: "Ex: Suport perete, Carcasă...", qty: "Cantitate (buc.)",  
-        printer: "Imprimantă", mat: "Material", hours: "Ore (total print)", minutes: "Minute",  
-        infoPrice: "Preț/kg", infoMax: "Max", infoKwh: "Curent",  
-        sec2: "2. Culori & Layere (Grame)", addLayerText: "Adaugă Culoare / Layer",  
-        miniColor: "Culoare", miniGrams: "Grame", miniWaste: "Pierdere (g)",  
-        sec3: "3. Opțiuni TVA", includeTva: "Include TVA", tvaRate: "Cotă TVA (%)",  
-        sec4: "Rezultat Ofertă", resMat: "Material Total:", resTime: "Timp Total:",  
-        resProd: "Cost Producție:", resLabor: "Manoperă / Pregătire:",  
-        resBase: "Valoare Ofertă (fără TVA):", finalPrice: "Preț de Vânzare",  
-        unitSuffix: "buc.", btnWa: "WhatsApp", btnPrint: "PDF / Print",  
-        btnSaveQuote: "Salvează", btnReset: "RESETEAZĂ CALCULUL",  
-        pTitle: "Ofertă Printare 3D", pLblProject: "Proiect / Piesă:", pLblQty: "Cantitate:",  
-        pLblPrinter: "Imprimantă:", pLblMat: "Material:", pLblColors: "Culori / Layere:",  
-        pLblNet: "Preț (fără TVA):", pLblUnit: "Preț / bucată:", pLblTotal: "Preț Final:",  
-        pNote: "Ofertă generată cu 3D Print Quote Pro. Valabilă 15 zile.",  
-        bmcFooter: "Calculatoarele te ajută să îți crești afacerea 3D?", bmcBtn: "Susține proiectul (5€)",  
-        toastWa: "Ofertă copiată pentru WhatsApp!", toastSaved: "Ofertă salvată în Istoric!",  
-        toastSettings: "Setări salvate!"  
-      },  
-      en: {  
-        historyBtn: "History", historyTitle: "Saved Quotes History",  
-        historyEmpty: "No saved quotes yet.", loadBtn: "Load",  
-        settingsBtn: "Settings", settingsTitle: "Workshop, Costs & Printers Settings",  
-        setStudio: "Studio / Company Name (PDF)", setContact: "Phone / Email (PDF)",  
-        setKwh: "Electricity price (kWh)", setMarkup: "Markup (multiplier, e.g. 2)",  
-        setWear: "Printer wear / hour", setLabor: "Labor / setup fee (fixed)",  
-        setCurrency: "Currency (e.g. RON, EUR, USD)", colMat: "Material", colPrice: "Price / kg",  
-        colPrinter: "Printer", colWatts: "Max Power (W)",  
-        btnSave: "Save Settings", btnResetSettings: "Reset to default settings (RON)",  
-        sec1: "1. Project, Printer & Time", projName: "Project / Part Name (optional)",  
-        projPlaceholder: "E.g. Wall mount, Enclosure...", qty: "Quantity (pcs)",  
-        printer: "Printer", mat: "Material", hours: "Hours (total print)", minutes: "Minutes",  
-        infoPrice: "Price/kg", infoMax: "Max", infoKwh: "Energy",  
-        sec2: "2. Colors & Layers (Grams)", addLayerText: "Add Color / Layer",  
-        miniColor: "Color", miniGrams: "Grams", miniWaste: "Waste (g)",  
-        sec3: "3. VAT Options", includeTva: "Include VAT", tvaRate: "VAT Rate (%)",  
-        sec4: "Quote Summary", resMat: "Total Material:", resTime: "Total Time:",  
-        resProd: "Production Cost:", resLabor: "Labor / Setup Fee:",  
-        resBase: "Quote Value (excl. VAT):", finalPrice: "Selling Price",  
-        unitSuffix: "pc.", btnWa: "WhatsApp", btnPrint: "PDF / Print",  
-        btnSaveQuote: "Save", btnReset: "RESET CALCULATION",  
-        pTitle: "3D Printing Quote", pLblProject: "Project / Part:", pLblQty: "Quantity:",  
-        pLblPrinter: "Printer:", pLblMat: "Material:", pLblColors: "Colors / Layers:",  
-        pLblNet: "Price (excl. VAT):", pLblUnit: "Price / unit:", pLblTotal: "Final Price:",  
-        pNote: "Quote generated with 3D Print Quote Pro. Valid for 15 days.",  
-        bmcFooter: "Does this calculator help grow your 3D business?", bmcBtn: "Support the project (5€)",
-        toastWa: "Quote copied for WhatsApp!", toastSaved: "Quote saved to History!", 
-        toastSettings: "Settings saved!" 
+        projPlaceholder: "Ex: Suport perete, Carcasă...", qty: "Cantitate (buc.)",
+        printer: "Imprimantă", mat: "Material", hours: "Ore (total print)", minutes: "Minute",
+        infoPrice: "Preț/kg", infoMax: "Max", infoKwh: "Curent",
+        sec2: "2. Culori & Layere (Grame)", addLayerText: "Adaugă Culoare / Layer",
+        miniColor: "Culoare", miniGrams: "Grame", miniWaste: "Pierdere (g)",
+        sec3: "3. Opțiuni TVA", includeTva: "Include TVA", tvaRate: "Cotă TVA (%)",
+        sec4: "Rezultat Ofertă", resMat: "Material Total:", resTime: "Timp Total:",
+        resProd: "Cost Producție:", resLabor: "Manoperă / Pregătire:",
+        resBase: "Valoare Ofertă (fără TVA):", finalPrice: "Preț de Vânzare",
+        unitSuffix: "buc.", btnWa: "📋 WhatsApp", btnPrint: "🖨️ PDF / Print",
+        btnSaveQuote: "⭐ Salvează", btnReset: "🔄 RESETEAZĂ CALCULUL",
+        pTitle: "Ofertă Printare 3D", pLblProject: "Proiect / Piesă:", pLblQty: "Cantitate:",
+        pLblPrinter: "Imprimantă:", pLblMat: "Material:", pLblColors: "Culori / Layere:",
+        pLblNet: "Preț (fără TVA):", pLblUnit: "Preț / bucată:", pLblTotal: "Preț Final:",
+        pNote: "Ofertă generată cu 3D Print Quote Pro. Valabilă 15 zile.",
+        bmcFooter: "Calculatoarele te ajută să îți crești afacerea 3D?", bmcBtn: "☕ Susține proiectul (5€)",
+        toastWa: "Ofertă copiată pentru WhatsApp!", toastSaved: "Ofertă salvată în Istoric!",
+        toastSettings: "Setări salvate!"
+      },
+      en: {
+        historyBtn: "📂 History", historyTitle: "Saved Quotes History",
+        historyEmpty: "No saved quotes yet.", loadBtn: "Load",
+        settingsBtn: "⚙️ Settings", settingsTitle: "Workshop, Costs & Printers Settings",
+        setStudio: "Studio / Company Name (PDF)", setContact: "Phone / Email (PDF)",
+        setKwh: "Electricity price (kWh)", setMarkup: "Markup (multiplier, e.g. 2)",
+        setWear: "Printer wear / hour", setLabor: "Labor / setup fee (fixed)",
+        setCurrency: "Currency (e.g. RON, EUR, USD)", colMat: "Material", colPrice: "Price / kg",
+        colPrinter: "Printer", colWatts: "Max Power (W)",
+        btnSave: "💾 Save Settings", btnResetSettings: "↩️ Reset to default settings (RON)",
+        sec1: "1. Project, Printer & Time", projName: "Project / Part Name (optional)",
+        projPlaceholder: "E.g. Wall mount, Enclosure...", qty: "Quantity (pcs)",
+        printer: "Printer", mat: "Material", hours: "Hours (total print)", minutes: "Minutes",
+        infoPrice: "Price/kg", infoMax: "Max", infoKwh: "Energy",
+        sec2: "2. Colors & Layers (Grams)", addLayerText: "Add Color / Layer",
+        miniColor: "Color", miniGrams: "Grams", miniWaste: "Waste (g)",
+        sec3: "3. VAT Options", includeTva: "Include VAT", tvaRate: "VAT Rate (%)",
+        sec4: "Quote Summary", resMat: "Total Material:", resTime: "Total Time:",
+        resProd: "Production Cost:", resLabor: "Labor / Setup Fee:",
+        resBase: "Quote Value (excl. VAT):", finalPrice: "Selling Price",
+        unitSuffix: "pc.", btnWa: "📋 WhatsApp", btnPrint: "🖨️ PDF / Print",
+        btnSaveQuote: "⭐ Save", btnReset: "🔄 RESET CALCULATION",
+        pTitle: "3D Printing Quote", pLblProject: "Project / Part:", pLblQty: "Quantity:",
+        pLblPrinter: "Printer:", pLblMat: "Material:", pLblColors: "Colors / Layers:",
+        pLblNet: "Price (excl. VAT):", pLblUnit: "Price / unit:", pLblTotal: "Final Price:",
+        pNote: "Quote generated with 3D Print Quote Pro. Valid for 15 days.",
+        bmcFooter: "Does this calculator help grow your 3D business?", bmcBtn: "☕ Support the project (5€)",
+        toastWa: "Quote copied for WhatsApp!", toastSaved: "Quote saved to History!",
+        toastSettings: "Settings saved!"
       }
     };
 
@@ -370,8 +376,9 @@
       applyLanguage();
       renderSettings();
       updateHistoryBadge();
-      loadDraftState();
       addLayer(0, "", "");
+      loadDraftState();
+      calculate();
     }
 
     function showToast(msg) {
@@ -382,8 +389,7 @@
       if (toastEl) {
         toastEl.textContent = msg;
         toastEl.style.display = "block";
-        clearTimeout(toastEl._timer);
-        toastEl._timer = setTimeout(() => { toastEl.style.display = "none"; }, 2400);
+        setTimeout(() => { toastEl.style.display = "none"; }, 2500);
       }
     }
 
@@ -391,6 +397,7 @@
       const sel = document.getElementById("printerSelect");
       const currentVal = sel.value;
       sel.innerHTML = "";
+      
       let hasSelected = false;
       Object.keys(config.printers).forEach((name, idx) => {
         const opt = document.createElement("option");
@@ -404,6 +411,7 @@
         }
         sel.appendChild(opt);
       });
+      
       if (currentVal && !hasSelected) {
         sel.selectedIndex = 0;
       }
@@ -426,7 +434,7 @@
       row.id = rowId;
       
       const removeBtnHTML = isFirst ? "" :
-        `<button type="button" class="btn-remove-layer" onclick="removeLayer('${rowId}')">X</button>`;
+        `<button type="button" class="btn-remove-layer" onclick="removeLayer('${rowId}')">✕</button>`;
         
       row.innerHTML = `
         <div class="layer-col-color">
@@ -555,23 +563,21 @@
       document.getElementById("setLabor").value = config.laborFixed;
       document.getElementById("setCurrency").value = config.currency;
 
-      const matList = document.getElementById("materialsSettingsList");
-      matList.innerHTML = "";
-      Object.keys(config.materials).forEach(mat => {
-        const row = document.createElement("div");
-        row.className = "settings-grid-2";
-        row.innerHTML = `<span>${mat}</span><input type="number" id="matPrice_${mat}" value="${config.materials[mat].priceKg}" step="1" />`;
-        matList.appendChild(row);
-      });
+      const matContainer = document.getElementById("materialsSettingsList");
+      matContainer.innerHTML = Object.keys(config.materials).map(mat => `
+        <div class="settings-grid-2">
+          <span>${mat}</span>
+          <input type="number" data-mat="${mat}" value="${config.materials[mat].priceKg}" step="1" min="0" />
+        </div>
+      `).join("");
 
-      const prtList = document.getElementById("printersSettingsList");
-      prtList.innerHTML = "";
-      Object.keys(config.printers).forEach((name, idx) => {
-        const row = document.createElement("div");
-        row.className = "settings-grid-2";
-        row.innerHTML = `<span>${name}</span><input type="number" id="prtWatts_${idx}" value="${config.printers[name].maxWatts}" step="10" />`;
-        prtList.appendChild(row);
-      });
+      const printContainer = document.getElementById("printersSettingsList");
+      printContainer.innerHTML = Object.keys(config.printers).map(p => `
+        <div class="settings-grid-2">
+          <span>${p}</span>
+          <input type="number" data-printer="${p}" value="${config.printers[p].maxWatts}" step="10" min="0" />
+        </div>
+      `).join("");
     }
 
     function saveSettings() {
@@ -584,146 +590,96 @@
       config.laborFixed = parseFloat(document.getElementById("setLabor").value) || 0;
       config.currency = document.getElementById("setCurrency").value.trim() || "RON";
 
-      Object.keys(config.materials).forEach(mat => {
-        const p = parseFloat(document.getElementById(`matPrice_${mat}`).value);
-        if (!isNaN(p)) config.materials[mat].priceKg = p;
+      document.querySelectorAll("#materialsSettingsList input").forEach(input => {
+        const mat = input.dataset.mat;
+        config.materials[mat].priceKg = parseFloat(input.value) || 0;
       });
 
-      Object.keys(config.printers).forEach((name, idx) => {
-        const w = parseFloat(document.getElementById(`prtWatts_${idx}`).value);
-        if (!isNaN(w)) config.printers[name].maxWatts = w;
+      document.querySelectorAll("#printersSettingsList input").forEach(input => {
+        const p = input.dataset.printer;
+        config.printers[p].maxWatts = parseFloat(input.value) || 0;
       });
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
       populatePrinterSelect();
-      toggleSettings();
       calculate();
       showToast(t.toastSettings);
+      toggleSettings();
     }
 
     function resetDefaultSettings() {
-      const currentLang = config.lang;
       config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-      config.lang = currentLang;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
       populatePrinterSelect();
       renderSettings();
-      applyLanguage();
       calculate();
+      showToast(I18N[config.lang].toastSettings);
     }
 
-    function saveDraftState() {
-      const draft = {
-        projectName: document.getElementById("projectName").value,
-        projectQty: document.getElementById("projectQty").value,
-        printerSelect: document.getElementById("printerSelect").value,
-        materialSelect: document.getElementById("materialSelect").value,
-        printHours: document.getElementById("printHours").value,
-        printMinutes: document.getElementById("printMinutes").value,
-        tvaToggle: document.getElementById("tvaToggle").checked,
-        tvaRate: document.getElementById("tvaRate").value,
-        layers: Array.from(document.querySelectorAll(".layer-row")).map(row => ({
-          colorIdx: row.querySelector(".layer-color").value,
-          grams: row.querySelector(".layer-grams").value,
-          waste: row.querySelector(".layer-waste").value
-        }))
-      };
-      localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
-    }
-
-    function loadDraftState() {
-      const draftStr = localStorage.getItem(DRAFT_KEY);
-      if (!draftStr) return;
-      try {
-        const draft = JSON.parse(draftStr);
-        if (draft.projectName) document.getElementById("projectName").value = draft.projectName;
-        if (draft.projectQty) document.getElementById("projectQty").value = draft.projectQty;
-        if (draft.printerSelect) document.getElementById("printerSelect").value = draft.printerSelect;
-        if (draft.materialSelect) document.getElementById("materialSelect").value = draft.materialSelect;
-        if (draft.printHours) document.getElementById("printHours").value = draft.printHours;
-        if (draft.printMinutes) document.getElementById("printMinutes").value = draft.printMinutes;
-        
-        document.getElementById("tvaToggle").checked = draft.tvaToggle || false;
-        if (draft.tvaRate) document.getElementById("tvaRate").value = draft.tvaRate;
-
-        if (draft.layers && draft.layers.length > 0) {
-          document.getElementById("layersContainer").innerHTML = "";
-          layerCount = 0;
-          draft.layers.forEach(l => {
-            addLayer(parseInt(l.colorIdx) || 0, l.grams, l.waste);
-          });
-        }
-      } catch (e) {
-        console.error("Eroare incarcare draft", e);
-      }
-    }
-
-    // ==========================================
-    // LOGICA REPARATA PENTRU CANTITATE
-    // ==========================================
     function calculate() {
-      saveDraftState();
-
       const t = I18N[config.lang];
       const projectName = document.getElementById("projectName").value.trim();
       const qty = Math.max(1, parseInt(document.getElementById("projectQty").value) || 1);
       const printerName = document.getElementById("printerSelect").value;
       const mat = document.getElementById("materialSelect").value;
-      const matConf = config.materials[mat] || { priceKg: 60 };
-      const printerConf = config.printers[printerName] || { maxWatts: 150 };
-
-      document.getElementById("infoPill").innerHTML = 
-        `<span>${t.infoPrice}: ${matConf.priceKg} ${config.currency}</span>` +
-        `<span>${t.infoMax}: ${printerConf.maxWatts} W</span>` +
-        `<span>${t.infoKwh}: ${config.kwhPrice} ${config.currency}/kWh</span>`;
-
       const h = parseInt(document.getElementById("printHours").value) || 0;
       const m = parseInt(document.getElementById("printMinutes").value) || 0;
-      const totalHoursDecimal = h + (m / 60);
 
-      let gramsLayers = 0, gramsWaste = 0, colorsUsedList = [];
+      const printerConf = config.printers[printerName] || { maxWatts: 1000 };
+      const matConf = config.materials[mat] || { priceKg: 60 };
+
+      document.getElementById("infoPill").innerHTML = `
+        <span>${t.infoPrice}: <strong>${matConf.priceKg} ${config.currency}</strong></span>
+        <span>${t.infoMax}: <strong>${printerConf.maxWatts}W</strong></span>
+        <span>${t.infoKwh}: <strong>${config.kwhPrice} ${config.currency}</strong></span>
+      `;
+
+      let unitGrams = 0;
+      let colorsUsedList = [];
 
       document.querySelectorAll(".layer-row").forEach(row => {
-        const cIdx = parseInt(row.querySelector(".layer-color").value);
         const g = parseFloat(row.querySelector(".layer-grams").value) || 0;
         const w = parseFloat(row.querySelector(".layer-waste").value) || 0;
-        if (g > 0) {
-          gramsLayers += g;
-          colorsUsedList.push(`${COLORS_LIST[cIdx][config.lang]} (${g}g)`);
+        const colorIdx = parseInt(row.querySelector(".layer-color").value);
+        if (g > 0 || w > 0) {
+          unitGrams += (g + w);
+          colorsUsedList.push(COLORS_LIST[colorIdx][config.lang]);
         }
-        if (w > 0) gramsWaste += w;
       });
 
-      // Gramajele si timpul calculate aici sunt pentru O SINGURA bucata
-      const totalGramsPerUnit = gramsLayers + gramsWaste;
+      const totalGrams = unitGrams * qty;
+      const totalHoursDecimal = h + (m / 60);
 
-      // Calculam costul pentru o singura bucata
-      const costMaterialPerUnit = (totalGramsPerUnit / 1000) * matConf.priceKg;
-      const costElectricityPerUnit = (printerConf.maxWatts / 1000) * totalHoursDecimal * config.kwhPrice;
-      const wearCostPerUnit = config.wearPerHour * totalHoursDecimal;
-      
-      // Costul de productie TOTAL (inmultim cu cantitatea)
-      const costProductionTotal = (costMaterialPerUnit + costElectricityPerUnit + wearCostPerUnit) * qty;
-      
-      // Manopera (se pune o singura data per comanda)
-      const laborCost = config.laborFixed;
+      // Costuri pe 1 bucată
+      const unitCostMaterial = (unitGrams / 1000) * matConf.priceKg;
+      const unitCostElectricity = (printerConf.maxWatts / 1000) * totalHoursDecimal * config.kwhPrice;
+      const unitWearCost = config.wearPerHour * totalHoursDecimal;
+      const unitCostProduction = unitCostMaterial + unitCostElectricity + unitWearCost;
+      const unitLaborCost = config.laborFixed;
+      const singleBaseOffer = (unitCostProduction + unitLaborCost) * config.defaultMarkup;
 
-      // Adaos (Markup) aplicat la costul total + manopera
-      const baseOfferTotal = (costProductionTotal + laborCost) * config.defaultMarkup;
+      // Costuri totale pentru cantitatea (qty) selectată
+      const costProduction = unitCostProduction * qty;
+      const laborCost = unitLaborCost * qty;
+      const baseOffer = singleBaseOffer * qty;
 
-      // TVA
       const tvaActive = document.getElementById("tvaToggle").checked;
       const tvaRateRow = document.getElementById("tvaRateRow");
       const resTvaLine = document.getElementById("resTvaLine");
+      const rate = parseFloat(document.getElementById("tvaRate").value) || 21;
+
+      let singleTvaVal = 0;
+      let singleFinalPrice = singleBaseOffer;
       let tvaVal = 0;
-      let finalPriceTotal = baseOfferTotal;
+      let finalPrice = baseOffer;
 
       if (tvaActive) {
         tvaRateRow.style.display = "block";
         resTvaLine.style.display = "flex";
-        const rate = parseFloat(document.getElementById("tvaRate").value) || 21;
-        tvaVal = baseOfferTotal * (rate / 100);
-        finalPriceTotal = baseOfferTotal + tvaVal;
+        singleTvaVal = singleBaseOffer * (rate / 100);
+        singleFinalPrice = singleBaseOffer + singleTvaVal;
+        tvaVal = baseOffer * (rate / 100);
+        finalPrice = baseOffer + tvaVal;
         document.getElementById("resTvaLabel").textContent = `TVA (${rate}%):`;
         document.getElementById("pLblTva").textContent = `TVA (${rate}%):`;
       } else {
@@ -731,20 +687,17 @@
         resTvaLine.style.display = "none";
       }
 
-      // Pretul unitar (Pretul total impartit la cantitate)
-      const unitPrice = finalPriceTotal / qty;
+      const unitPrice = singleFinalPrice;
 
-      // Update UI Rezultate
-      document.getElementById("resTotalGrams").textContent = `${totalGramsPerUnit * qty} g`; 
-      document.getElementById("resTotalTime").textContent = `${h * qty}h ${m * qty}m`; 
-      document.getElementById("resProdCost").textContent = `${costProductionTotal.toFixed(2)} ${config.currency}`;
+      document.getElementById("resTotalGrams").textContent = `${totalGrams} g`;
+      document.getElementById("resTotalTime").textContent = `${h}h ${m}m`;
+      document.getElementById("resProdCost").textContent = `${costProduction.toFixed(2)} ${config.currency}`;
       document.getElementById("resLaborCost").textContent = `${laborCost.toFixed(2)} ${config.currency}`;
-      document.getElementById("resBaseOffer").textContent = `${baseOfferTotal.toFixed(2)} ${config.currency}`;
+      document.getElementById("resBaseOffer").textContent = `${baseOffer.toFixed(2)} ${config.currency}`;
       document.getElementById("resTvaVal").textContent = `${tvaVal.toFixed(2)} ${config.currency}`;
       document.getElementById("resUnitPrice").textContent = `${unitPrice.toFixed(2)} ${config.currency} / ${t.unitSuffix}`;
-      document.getElementById("resFinalPrice").textContent = `${finalPriceTotal.toFixed(2)} ${config.currency}`;
+      document.getElementById("resFinalPrice").textContent = `${finalPrice.toFixed(2)} ${config.currency}`;
 
-      // Update Print Sheet Data
       document.getElementById("pStudio").textContent = config.studioName || "";
       document.getElementById("pContact").textContent = config.studioContact || "";
       document.getElementById("pDate").textContent = new Date().toLocaleDateString(config.lang === "ro" ? "ro-RO" : "en-US");
@@ -754,7 +707,7 @@
       document.getElementById("pValPrinter").textContent = printerName;
       document.getElementById("pValMat").textContent = mat;
       document.getElementById("pValColors").textContent = colorsUsedList.length > 0 ? colorsUsedList.join(", ") : "-";
-      document.getElementById("pValNet").textContent = `${baseOfferTotal.toFixed(2)} ${config.currency}`;
+      document.getElementById("pValNet").textContent = `${baseOffer.toFixed(2)} ${config.currency}`;
       document.getElementById("pValUnit").textContent = `${unitPrice.toFixed(2)} ${config.currency}`;
       
       const pRowTva = document.getElementById("pRowTva");
@@ -764,17 +717,72 @@
       } else {
         pRowTva.style.display = "none";
       }
-      document.getElementById("pValTotal").textContent = `${finalPriceTotal.toFixed(2)} ${config.currency}`;
+      document.getElementById("pValTotal").textContent = `${finalPrice.toFixed(2)} ${config.currency}`;
 
-      // Salvare date pentru istoric / whatsapp
       lastCalcData = {
         projectName, qty, printerName, matName: mat,
         colors: colorsUsedList.join(", "),
-        totalGrams: totalGramsPerUnit * qty, totalHoursDecimal: totalHoursDecimal * qty, 
-        costProduction: costProductionTotal, laborCost,
-        baseOffer: baseOfferTotal, tvaVal, finalPrice: finalPriceTotal, unitPrice, currency: config.currency,
-        tvaRate: parseFloat(document.getElementById("tvaRate").value) || 21, tvaActive
+        totalGrams, totalHoursDecimal, costProduction, laborCost,
+        baseOffer, tvaVal, finalPrice, unitPrice, currency: config.currency,
+        tvaRate: rate, tvaActive
       };
+
+      saveDraftState();
+    }
+
+    function saveDraftState() {
+      const draftState = {
+        projectName: document.getElementById("projectName")?.value || "",
+        qty: document.getElementById("projectQty")?.value || "1",
+        printer: document.getElementById("printerSelect")?.value || "",
+        material: document.getElementById("materialSelect")?.value || "",
+        hours: document.getElementById("printHours")?.value || "",
+        minutes: document.getElementById("printMinutes")?.value || "",
+        tvaActive: !!document.getElementById("tvaToggle")?.checked,
+        tvaRate: document.getElementById("tvaRate")?.value || "21"
+      };
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(draftState));
+    }
+
+    function loadDraftState() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+
+        if (d.projectName !== undefined && document.getElementById("projectName")) {
+          document.getElementById("projectName").value = d.projectName;
+        }
+        if (d.qty !== undefined && document.getElementById("projectQty")) {
+          document.getElementById("projectQty").value = d.qty;
+        }
+        if (d.printer && document.getElementById("printerSelect")) {
+          const pSel = document.getElementById("printerSelect");
+          const target = String(d.printer).trim();
+          const idx = [...pSel.options].findIndex(opt => opt.value.trim() === target);
+          if (idx >= 0) {
+            pSel.selectedIndex = idx;
+          }
+        }
+        if (d.material && document.getElementById("materialSelect")) {
+          const mSel = document.getElementById("materialSelect");
+          if ([...mSel.options].some(opt => opt.value === d.material)) {
+            mSel.value = d.material;
+          }
+        }
+        if (d.hours !== undefined && document.getElementById("printHours")) {
+          document.getElementById("printHours").value = d.hours;
+        }
+        if (d.minutes !== undefined && document.getElementById("printMinutes")) {
+          document.getElementById("printMinutes").value = d.minutes;
+        }
+        if (d.tvaActive !== undefined && document.getElementById("tvaToggle")) {
+          document.getElementById("tvaToggle").checked = d.tvaActive;
+        }
+        if (d.tvaRate && document.getElementById("tvaRate")) {
+          document.getElementById("tvaRate").value = d.tvaRate;
+        }
+      } catch (e) {}
     }
 
     function updateHistoryBadge() {
@@ -794,13 +802,13 @@
       list.innerHTML = historyData.map(h => `
         <div class="history-item">
           <div class="history-info">
-            <div class="history-title">${h.projectName || (config.lang === "ro" ? "Fara nume" : "Untitled")}</div>
-            <div class="history-meta">${h.date} - ${h.qty} ${t.unitSuffix}</div>
+            <div class="history-title">${h.projectName || (config.lang === "ro" ? "Fără nume" : "Untitled")}</div>
+            <div class="history-meta">${h.date} · ${h.qty} ${t.unitSuffix}</div>
           </div>
           <div class="history-price">${h.finalPrice.toFixed(2)} ${h.currency}</div>
           <div class="history-btns">
             <button class="btn-mini" onclick="loadQuote(${h.id})">${t.loadBtn}</button>
-            <button class="btn-mini btn-mini-del" onclick="deleteQuote(${h.id})">X</button>
+            <button class="btn-mini btn-mini-del" onclick="deleteQuote(${h.id})">✕</button>
           </div>
         </div>`).join("");
     }
@@ -827,10 +835,8 @@
       document.getElementById("projectQty").value = h.qty || 1;
       document.getElementById("printerSelect").value = h.printerName;
       document.getElementById("materialSelect").value = h.matName;
-      
-      // Timpul salvat este total, asa ca il impartim la bucati ca sa-l incarcam corect
-      document.getElementById("printHours").value = Math.floor(h.totalHoursDecimal / h.qty);
-      document.getElementById("printMinutes").value = Math.round(((h.totalHoursDecimal / h.qty) % 1) * 60);
+      document.getElementById("printHours").value = Math.floor(h.totalHoursDecimal);
+      document.getElementById("printMinutes").value = Math.round((h.totalHoursDecimal % 1) * 60);
       
       document.getElementById("layersContainer").innerHTML = "";
       layerCount = 0;
@@ -861,7 +867,7 @@
         `${t.pLblUnit} ${d.unitPrice.toFixed(2)} ${d.currency}\n` +
         `*${t.pLblTotal} ${d.finalPrice.toFixed(2)} ${d.currency}*`;
       navigator.clipboard.writeText(msg).then(() => showToast(t.toastWa)).catch(() => {
-        prompt("Copiaza oferta:", msg);
+        prompt("Copiază oferta:", msg);
       });
     }
 
@@ -877,7 +883,11 @@
     }
 
     function printQuote() {
-      window.print();
+      if (window.AndroidApp && typeof window.AndroidApp.printPage === "function") {
+        window.AndroidApp.printPage();
+      } else {
+        window.print();
+      }
     }
 
     window.onload = init;
