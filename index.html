@@ -425,16 +425,24 @@
     let historyData = JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
     let layerCount = 0;
     let lastCalcData = {};
-    function init() {
-      populatePrinterSelect();
-      applyLanguage();
-      renderSettings();
-      updateHistoryBadge();
-      updateUIMode();
-      loadDraftState();
-      addLayer(0, "", "");
-      calculate();
+   
+function init() {
+    populatePrinterSelect();
+    applyLanguage();
+    renderSettings();
+    updateHistoryBadge();
+    updateUIMode();
+
+    loadDraftState();
+
+    // Adaugă un singur rând doar dacă nu există deja
+    if (document.querySelectorAll("#layersContainer .layer-row").length === 0) {
+        addLayer(0, "", "");
+    } else {
+        calculate();
     }
+}
+
     function showToast(msg) {
       if (window.AndroidApp && typeof window.AndroidApp.showToast === "function") window.AndroidApp.showToast(msg);
       const toast = document.getElementById("toast");
