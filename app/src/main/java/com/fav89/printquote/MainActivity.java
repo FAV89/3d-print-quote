@@ -25,6 +25,7 @@ import java.io.IOException;
 public class MainActivity extends Activity {
 
     private WebView wv;
+    private ValueCallback<Uri[]> filePathCallback;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,7 +62,30 @@ public class MainActivity extends Activity {
                 return false;
             }
         });
+wv.setWebChromeClient(
+    new WebChromeClient() {
 
+        @Override
+        public boolean onShowFileChooser(
+                WebView webView,
+                ValueCallback<Uri[]> filePathCallback,
+                FileChooserParams fileChooserParams) {
+
+            MainActivity.this.filePathCallback =
+                    filePathCallback;
+
+            Intent intent =
+                    fileChooserParams.createIntent();
+
+            startActivityForResult(
+                    intent,
+                    1001
+            );
+
+            return true;
+        }
+    }
+);
         wv.setDownloadListener(new DownloadListener() {
             @Override
             public void onDownloadStart(String url, String userAgent, String contentDisposition, String mimetype, long contentLength) {
@@ -73,6 +97,41 @@ public class MainActivity extends Activity {
         wv.loadUrl("file:///android_asset/index.html");
     }
 
+    @Override
+protected void onActivityResult(
+        int requestCode,
+        int resultCode,
+        Intent data) {
+
+    super.onActivityResult(
+            requestCode,
+            resultCode,
+            data
+    );
+
+    if (requestCode == 1001) {
+
+        if (filePathCallback == null)
+            return;
+
+        Uri[] results = null;
+
+        if (resultCode == RESULT_OK &&
+                data != null &&
+                data.getData() != null) {
+
+            results = new Uri[]{
+                    data.getData()
+            };
+        }
+
+        filePathCallback.onReceiveValue(
+                results
+        );
+
+        filePathCallback = null;
+    }
+}
     public class AndroidBridge {
         @JavascriptInterface
         public void printPage() {
