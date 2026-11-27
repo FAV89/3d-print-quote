@@ -1,336 +1,317 @@
 <!DOCTYPE html>
 <html lang="ro">
-    <head>  
-        <meta charset="UTF-8" />  
-        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />  
-        <meta name="theme-color" content="#12151a" />  
-        <title>3D Print Quote Pro
-        </title>  
-        <style>    :root {       --bg: #12151a; --card: rgba(26,31,39,0.92); --card-light: #28303d;       --input-bg: #0f1216; --text: #f3f4f6; --muted: #9ca3af;       --accent: #00ae42; --accent-soft: rgba(0,174,66,0.14);       --blue: #38bdf8; --amber: #f59e0b; --danger: #ef4444; --border: #2e3746;       --pro-color: #f59e0b; --pro-bg: rgba(245,158,11,0.15);     }     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; }     body {       margin: 0; padding: 14px; color: var(--text); max-width: 520px;       margin-inline: auto; padding-bottom: 44px; background-color: var(--bg);       background-image:         radial-gradient(circle at 50% 0%, rgba(0,174,66,0.08) 0%, transparent 55%),         repeating-linear-gradient(0deg, rgba(255,255,255,0.028) 0px, rgba(255,255,255,0.028) 1px,           transparent 1px, transparent 3px, rgba(0,0,0,0.35) 3px, rgba(0,0,0,0.35) 4px);     }     header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }     .brand-wrap { display: flex; align-items: center; gap: 8px; }     h1 { font-size: 1.15rem; margin: 0; color: #fff; letter-spacing: -0.01em; }     .badge-pro { background: var(--pro-bg); border: 1px solid var(--pro-color); color: var(--pro-color); font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; text-transform: uppercase; display: none; }     .badge-free { background: var(--card-light); border: 1px solid var(--border); color: var(--muted); font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; text-transform: uppercase; }          .header-actions { display: flex; gap: 6px; }     .btn-top { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 10px; border-radius: 10px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: border-color 0.2s; display: flex; align-items: center; gap: 4px; }     .btn-top:hover { border-color: var(--accent); }          .card { background: var(--card); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-radius: 14px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--border); box-shadow: 0 6px 18px rgba(0,0,0,0.28); }     .card-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #4ade80; margin: 0 0 10px 0; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }          .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }     .grid-2-pm { display: grid; grid-template-columns: 1.55fr 0.75fr; gap: 8px; }     .grid-proj { display: grid; grid-template-columns: 1.7fr 0.65fr; gap: 8px; margin-bottom: 10px; }          .layer-row { display: flex; gap: 6px; margin-bottom: 8px; align-items: flex-end; }     .layer-col-color { flex: 1; min-width: 0; }     .layer-col-grams { flex: 0.72; min-width: 0; }     .layer-col-waste { flex: 0.72; min-width: 0; }     .mini-label { display: block; font-size: 0.7rem; color: var(--muted); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }     .layer-row select, .layer-row input[type="number"] { padding: 9px 7px; font-size: 0.9rem; }     .btn-remove-layer { background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.5); color: #fca5a5; border-radius: 10px; padding: 9px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; height: 39px; flex-shrink: 0; }          .btn-add-layer { width: 100%; padding: 9px; border-radius: 10px; border: 1px dashed var(--accent); background: var(--accent-soft); color: #4ade80; font-size: 0.85rem; font-weight: 600; cursor: pointer; margin-top: 4px; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; }     .btn-add-layer:hover { background: rgba(0,174,66,0.24); }          label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }     select, input[type="number"], input[type="text"] { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 0.94rem; outline: none; }     select:focus, input:focus { border-color: var(--accent); }          .info-pill { display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); background: rgba(15,18,22,0.75); border: 1px solid rgba(46,55,70,0.6); padding: 8px 10px; border-radius: 8px; margin-top: 8px; }     .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; }     .switch { position: relative; display: inline-block; width: 50px; height: 28px; }     .switch input { opacity: 0; width: 0; height: 0; }     .slider { position: absolute; cursor: pointer; inset: 0; background-color: var(--card-light); transition: .2s; border-radius: 28px; }     .slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 3px; bottom: 3px; background-color: white; transition: .2s; border-radius: 50%; }     input:checked + .slider { background-color: var(--accent); }     input:checked + .slider:before { transform: translateX(22px); }          .summary-line { display: flex; justify-content: space-between; padding: 7px 0; font-size: 0.93rem; border-bottom: 1px solid rgba(46,55,70,0.6); }     .summary-line:last-child { border-bottom: none; }     .total-box { background: linear-gradient(135deg, rgba(0,174,66,0.16), rgba(0,174,66,0.06)); border: 1px solid rgba(0,174,66,0.5); border-radius: 12px; padding: 12px 14px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; }     .total-label { font-size: 0.98rem; font-weight: 700; color: var(--text); }     .total-sub { font-size: 0.78rem; color: #86efac; margin-top: 2px; font-weight: 600; }     .total-price { font-size: 1.5rem; font-weight: 800; color: #4ade80; }          .action-buttons-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; margin-top: 10px; }     .action-buttons-2 { display: grid; grid-template-columns: 1fr; gap: 7px; margin-top: 7px; }     .btn-act { width: 100%; padding: 11px 8px; border-radius: 11px; font-size: 0.84rem; font-weight: 700; cursor: pointer; text-align: center; transition: all 0.25s ease; display: flex; justify-content: center; align-items: center; gap: 4px; }     .btn-act:active { opacity: 0.8; }     .btn-act:hover { transform: translateY(-2px); opacity: 0.92; filter: brightness(1.12); }     .btn-print { border: 1px solid rgba(56,189,248,0.5); background: rgba(56,189,248,0.14); color: #bae6fd; }     .btn-wa { border: 1px solid rgba(0,174,66,0.55); background: rgba(0,174,66,0.16); color: #86efac; }     .btn-save-quote { border: 1px solid rgba(245,158,11,0.5); background: rgba(245,158,11,0.14); color: #fde68a; }     .btn-reset { border: 1px solid rgba(239,68,68,0.5); background: rgba(239,68,68,0.12); color: #fca5a5; }          #historyPanel { display: none; }     .history-item { background: var(--input-bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }     .history-info { min-width: 0; flex: 1; }     .history-title { font-weight: 700; font-size: 0.92rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }     .history-meta { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }     .history-price { font-weight: 800; color: #4ade80; font-size: 0.92rem; }     .history-btns { display: flex; gap: 5px; }     .btn-mini { padding: 6px 9px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; border: 1px solid var(--border); background: var(--card-light); color: var(--text); }     .btn-mini-del { background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.4); color: #fca5a5; }          #settingsPanel { display: none; }     .settings-grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }     .settings-grid-2 span { font-weight: 600; font-size: 0.86rem; }     .settings-section-sub { color: #4ade80; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; margin: 14px 0 6px 0; font-weight: 700; border-top: 1px solid var(--border); padding-top: 10px; }     .btn-save { width: 100%; padding: 11px; border-radius: 10px; border: none; background: var(--accent); color: #052e16; font-weight: 800; font-size: 0.95rem; cursor: pointer; margin-top: 10px; display: flex; justify-content: center; align-items: center; gap: 6px; }     .btn-reset-settings { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-weight: 600; font-size: 0.8rem; cursor: pointer; margin-top: 6px; display: flex; justify-content: center; align-items: center; gap: 6px; }          .bmc-footer { text-align: center; margin-top: 16px; padding: 12px; border-radius: 12px; background: rgba(26,31,39,0.75); border: 1px dashed rgba(245,158,11,0.4); }     .bmc-text { font-size: 0.8rem; color: var(--muted); margin: 0 0 8px 0; }     .btn-bmc { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #ffdd00; color: #111827; text-decoration: none; font-weight: 800; font-size: 0.86rem; padding: 9px 16px; border-radius: 10px; box-shadow: 0 4px 12px rgba(255,221,0,0.2); }     .btn-bmc:hover { transform: scale(1.08); box-shadow: 0 10px 25px rgba(255,221,0,0.35); transition: all 0.2s ease; }     /* STILURI PENTRU ZONA PRO G-CODE */     .pro-zone { border: 1px dashed var(--pro-color); background: rgba(245,158,11,0.05); border-radius: 10px; padding: 12px; margin-bottom: 10px; position: relative; }     .pro-badge-mini { background: var(--pro-color); color: #000; font-size: 0.6rem; font-weight: 800; padding: 2px 5px; border-radius: 4px; position: absolute; top: -8px; right: 10px; }     .file-input-wrapper { display: flex; gap: 8px; align-items: center; }     .file-input-wrapper input[type="file"] { display: none; }     .btn-upload { background: var(--blue); color: #000; font-weight: 700; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: center; width: 100%; transition: 0.2s; border: none; }     .btn-upload:hover { filter: brightness(1.1); }     .lock-overlay { text-align: center; padding: 10px; color: var(--muted); font-size: 0.85rem; }     .lock-overlay strong { color: var(--pro-color); }          .btn-test-pro { background: transparent; border: 1px solid #444; color: #666; font-size: 0.7rem; padding: 5px 10px; border-radius: 5px; cursor: pointer; margin-top: 20px; width: 100%; transition: 0.2s; }     .btn-test-pro:hover { border-color: var(--pro-color); color: var(--pro-color); }     .btn-reset-pro { background: transparent; border: 1px solid var(--danger); color: var(--danger); font-size: 0.7rem; padding: 5px 10px; border-radius: 5px; cursor: pointer; margin-top: 5px; width: 100%; display: none; }          #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #00ae42; color: #fff; padding: 10px 18px; border-radius: 99px; font-size: 0.86rem; font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,0.45); display: none; z-index: 999; white-space: nowrap; }     #printSheet { display: none; }     @media print {       body > * { display:none !important; }       #printSheet {         display:block !important; width:100%; max-width:800px; margin:0 auto;         background:white; color:#111827; border:1px solid #d1d5db;         border-radius:12px; padding:24px;       }       .print-header { display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #111827; padding-bottom:12px; margin-bottom:20px; }       .print-title { font-size:1.4rem; font-weight:800; color:#111827; margin:0; }       .print-date { color:#4b5563; font-size:0.9rem; }       .print-row { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #e5e7eb; }       .print-total { display:flex; justify-content:space-between; margin-top:20px; padding:16px; background:#f3f4f6; border-radius:10px; font-size:1.35rem; font-weight:800; }       .print-note { margin-top:16px; font-size:0.82rem; color:#6b7280; text-align:center; }     }   
-        </style>  
-        <!-- SCRIPT PENTRU CITIREA ARHIVELOR .3MF (ZIP) -->  
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    </head>
-    <body>  
-        <header class="no-print">    
-            <div class="brand-wrap">      
-                <h1 id="appTitle">🖨️ 3D Print Quote</h1>      
-                <span class="badge-free" id="badgeStatusFree">FREE
-                </span>      
-                <span class="badge-pro" id="badgeStatusPro">PRO
-                </span>    
-            </div>    
-            <div class="header-actions">      
-                <button class="btn-top" id="historyBtn" onclick="toggleHistory()">📂 Istoric (0)
-                </button>      
-                <button class="btn-top" id="langBtn" onclick="toggleLang()">EN
-                </button>      
-                <button class="btn-top" id="settingsBtn" onclick="toggleSettings()">⚙️ Setări
-                </button>    
-            </div>  
-        </header>  
-        <!-- SETTINGS PANEL -->  
-        <div class="card no-print" id="settingsPanel">    
-            <div class="card-title" id="lblSettingsTitle">Setări Atelier, Costuri & Imprimante
-            </div>    
-            <div class="grid-2">      
-                <div>
-                    <label id="lblSetStudio">Nume Atelier / Firma (PDF)
-                    </label>
-                    <input type="text" id="setStudio" />
-                </div>      
-                <div>
-                    <label id="lblSetContact">Telefon / Email (PDF)
-                    </label>
-                    <input type="text" id="setContact" />
-                </div>      
-                <div>
-                    <label id="lblSetKwh">Preț curent (kWh)
-                    </label>
-                    <input type="number" id="setKwh" step="0.01" />
-                </div>      
-                <div>
-                    <label id="lblSetMarkup">Adaos (multiplicator, ex: 2)
-                    </label>
-                    <input type="number" id="setMarkup" step="0.1" min="1" />
-                </div>      
-                <div>
-                    <label id="lblSetWear">Uzură imprimantă / oră
-                    </label>
-                    <input type="number" id="setWear" step="0.1" min="0" />
-                </div>      
-                <div>
-                    <label id="lblSetLabor">Manoperă / pregătire (fix)
-                    </label>
-                    <input type="number" id="setLabor" step="0.1" min="0" />
-                </div>    
-            </div>    
-            <div style="margin-top:8px;">      
-                <label id="lblSetCurrency">Monedă (ex: RON, EUR, USD)
-                </label>      
-                <input type="text" id="setCurrency" maxlength="6" />    
-            </div>    
-            <div class="settings-section-sub" id="lblColMat">Materiale (Preț / kg)
-            </div>    
-            <div id="materialsSettingsList">
-            </div>    
-            <div class="settings-section-sub"      id="lblColPrinter"      style="text-align:center;">    Consum maxim imprimantă (W) 
-            </div>    
-            <div id="printersSettingsList">
-            </div>    
-            <button class="btn-save" id="btnSave" onclick="saveSettings()">💾 Salvează Setările
-            </button>    
-            <button class="btn-reset-settings" id="btnResetSettings" onclick="resetDefaultSettings()">↩️ Revino la setările implicite (RON)
-            </button>  
-        </div>  
-        <!-- HISTORY PANEL -->  
-        <div class="card no-print" id="historyPanel">    
-            <div class="card-title" id="lblHistoryTitle">Istoric Oferte Salvate
-            </div>    
-            <div id="historyList">
-            </div>  
-        </div>  
-        <!-- SEC 1 -->  
-        <div class="card no-print">    
-            <div class="card-title" id="lblSec1">1. Proiect, Imprimantă & Timp
-            </div>         
-            <!-- ZONA PRO: IMPORT 3MF / GCODE -->     
-            <div class="pro-zone" id="proImportZone">      
-                <span class="pro-badge-mini">PRO FEATURE
-                </span>      
-                <div id="gcodeLocked" class="lock-overlay">        🔒 <strong>Import G-Code / 3MF</strong> este o funcție PRO.
-                    <br>Economisește timp extrăgând automat datele din fișier.       
-                </div>      
-                <div id="gcodeUnlocked" style="display: none;">        
-                    <label>Importă fișier (.gcode.3mf, .gcode)
-                    </label>        
-                    <div class="file-input-wrapper">          
-                        <input type="file" id="modelFile" accept=".3mf, .gcode, .gco, .txt" onchange="parseModelFile(event)" />          
-                        <label for="modelFile" class="btn-upload">Alege fișier 3D
-                        </label>        
-                    </div>        
-                    <div id="gcodeStatus" style="font-size: 0.75rem; color: var(--muted); margin-top: 5px; line-height: 1.4;">
-                    </div>      
-                </div>    
-            </div>    
-            <div class="grid-proj">      
-                <div>
-                    <label id="lblProjName">Nume Proiect / Piesă (opțional)
-                    </label>
-                    <input type="text" id="projectName" placeholder="Ex: Suport perete..." oninput="calculate()" />
-                </div>      
-                <div>
-                    <label id="lblQty">Cantitate (buc.)
-                    </label>
-                    <input type="number" id="projectQty" value="1" min="1" oninput="calculate()" />
-                </div>    
-            </div>    
-            <div class="grid-2-pm">      
-                <div>
-                    <label id="lblPrinter">Imprimantă
-                    </label>
-                    <select id="printerSelect" onchange="saveDraftState(); calculate();">
-                    </select>
-                </div>      
-                <div>        
-                    <label id="lblMat">Material
-                    </label>        
-                    <select id="materialSelect" onchange="calculate()">          
-                        <option value="PLA" selected>PLA
-                        </option>          
-                        <option value="PET-G">PET-G
-                        </option>          
-                        <option value="ABS">ABS
-                        </option>          
-                        <option value="ASA">ASA
-                        </option>          
-                        <option value="TPU">TPU
-                        </option>        
-                    </select>      
-                </div>    
-            </div>    
-            <div class="grid-2" style="margin-top:10px;">      
-                <div>
-                    <label id="lblHours">Ore (per buc.)
-                    </label>
-                    <input type="number" id="printHours" placeholder="0" step="1" min="0" oninput="calculate()" />
-                </div>      
-                <div>
-                    <label id="lblMinutes">Minute (per buc.)
-                    </label>
-                    <input type="number" id="printMinutes" placeholder="0" step="1" min="0" max="59" oninput="calculate()" />
-                </div>    
-            </div>    
-            <div class="info-pill" id="infoPill">
-            </div>  
-        </div>  
-        <!-- SEC 2 -->  
-        <div class="card no-print">    
-            <div class="card-title" id="lblSec2">2. Culori & Layere (Grame per buc.)
-            </div>    
-            <div id="layersContainer">
-            </div>    
-            <button type="button" class="btn-add-layer" onclick="addLayer()">＋ 
-                <span id="lblAddLayerText">Adaugă Culoare / Layer
-                </span>
-            </button>  
-        </div>  
-        <!-- SEC 3 -->  
-        <div class="card no-print">    
-            <div class="card-title" id="lblSec3">3. Opțiuni TVA
-            </div>    
-            <div class="switch-row">      
-                <span id="lblIncludeTva">Include TVA
-                </span>      
-                <label class="switch">        
-                    <input type="checkbox" id="tvaToggle" onchange="calculate()" />        
-                    <span class="slider">
-                    </span>      
-                </label>    
-            </div>    
-            <div id="tvaRateRow" style="display: none; margin-top: 10px;">      
-                <label id="lblTvaRate">Cotă TVA (%)
-                </label>      
-                <input type="number" id="tvaRate" value="21" step="1" min="0" oninput="calculate()" />    
-            </div>  
-        </div>  
-        <!-- SEC 4 -->  
-        <div class="card no-print">    
-            <div class="card-title" id="lblSec4">Rezultat Ofertă
-            </div>    
-            <div class="summary-line">
-                <span id="lblResMat">Material Total:
-                </span>
-                <strong id="resTotalGrams">0 g</strong>
-            </div>    
-            <div class="summary-line">
-                <span id="lblResTime">Timp Total:
-                </span>
-                <strong id="resTotalTime">0h 0m</strong>
-            </div>    
-            <div class="summary-line">
-                <span id="lblResProd">Cost Producție (Total):
-                </span>
-                <strong id="resProdCost">0.00 RON</strong>
-            </div>    
-            <div class="summary-line">
-                <span id="lblResLabor">Manoperă / Pregătire (Fix):
-                </span>
-                <strong id="resLaborCost">0.00 RON</strong>
-            </div>    
-            <div class="summary-line">
-                <span id="lblResBase">Valoare Ofertă (fără TVA):
-                </span>
-                <strong id="resBaseOffer">0.00 RON</strong>
-            </div>    
-            <div class="summary-line" id="resTvaLine" style="display: none;">
-                <span id="resTvaLabel">TVA (21%):
-                </span>
-                <strong id="resTvaVal">0.00 RON</strong>
-            </div>         
-            <div class="total-box">      
-                <div>        
-                    <div class="total-label" id="lblFinalPrice">Preț de Vânzare
-                    </div>        
-                    <div class="total-sub" id="resUnitPrice">0.00 RON / buc.
-                    </div>      
-                </div>      
-                <div class="total-price" id="resFinalPrice">0.00 RON
-                </div>    
-            </div>         
-            <div class="action-buttons-3 no-print">      
-                <button class="btn-act btn-wa" id="btnWa" onclick="sendWhatsApp()">📋 WhatsApp
-                </button>      
-                <button class="btn-act btn-print" id="btnPrint" onclick="printQuote()">🖨️ PDF / Print
-                </button>      
-                <button class="btn-act btn-save-quote" id="btnSaveQuote" onclick="saveQuote()">⭐ Salvează
-                </button>    
-            </div>    
-            <div class="action-buttons-2 no-print">      
-                <button class="btn-act btn-reset" id="btnReset" onclick="resetForm()">🔄 RESETEAZĂ CALCULUL
-                </button>    
-            </div>  
-        </div>  
-        <!-- ZONA TA DE TEST FREE / PRO -->  
-        <div class="no-print" style="text-align: center;">    
-            <button class="btn-test-pro" id="btnActivatePro" onclick="promptProKey()">🔑 Introdu Cheie PRO
-            </button>    
-            <button class="btn-reset-pro" id="btnDeactivatePro" onclick="deactivatePro()">Deconectează PRO (Test FREE)
-            </button>  
-        </div>  
-        <div class="bmc-footer no-print">    
-            <p class="bmc-text" id="lblBmcFooter">Calculatoarele te ajută să îți crești afacerea 3D?
-            </p>    
-            <a class="btn-bmc" id="btnBmcFooter" href="https://buymeacoffee.com/VRG.FAV" target="_blank" rel="noopener noreferrer">☕ Susține proiectul (5€)</a>  
-        </div>  
-        <!-- PRINT SHEET -->  
-        <div id="printSheet">    
-            <div class="print-header">      
-                <div>        
-                    <h1 class="print-title" id="pTitle">Ofertă Printare 3D</h1>        
-                    <div class="print-studio" id="pStudio">
-                    </div>        
-                    <div class="print-studio" id="pContact">
-                    </div>      
-                </div>      
-                <div class="print-date" id="pDate">
-                </div>    
-            </div>    
-            <div class="print-row">
-                <span id="pLblProject">Proiect / Piesă:
-                </span>
-                <strong id="pProject">-</strong>
-            </div>    
-            <div class="print-row">
-                <span id="pLblQty">Cantitate:
-                </span>
-                <strong id="pQty">1 buc.</strong>
-            </div>    
-            <div class="print-row">
-                <span id="pLblPrinter">Imprimantă:
-                </span>
-                <strong id="pValPrinter">-</strong>
-            </div>    
-            <div class="print-row">
-                <span id="pLblMat">Material:
-                </span>
-                <strong id="pValMat">-</strong>
-            </div>    
-            <div class="print-row" id="pRowColors">
-                <span id="pLblColors">Culori / Layere:
-                </span>
-                <strong id="pValColors">-</strong>
-            </div>    
-            <div class="print-row">
-                <span id="pLblNet">Preț (fără TVA):
-                </span>
-                <strong id="pValNet">0.00 RON</strong>
-            </div>    
-            <div class="print-row" id="pRowTva" style="display: none;">
-                <span id="pLblTva">TVA (21%):
-                </span>
-                <strong id="pValTva">0.00 RON</strong>
-            </div>    
-            <div class="print-row">
-                <span id="pLblUnit">Preț / bucată:
-                </span>
-                <strong id="pValUnit">0.00 RON</strong>
-            </div>    
-            <div class="print-total">
-                <span id="pLblTotal">Preț Final:
-                </span>
-                <span id="pValTotal">0.00 RON
-                </span>
-            </div>    
-            <div class="print-note" id="pNote">Ofertă generată cu 3D Print Quote Pro. Valabilă 15 zile.
-            </div>  
-        </div>  
-        <div id="toast">
-        </div>  
-<script>
-    // CHEIA TA SECRETĂ PENTRU PRO (O poți schimba oricând)
-    const LICENSES_URL = "licenses.json";
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#12151a" />
+  <title>3D Print Quote Pro</title>
+  <style>
+    :root {
+      --bg: #12151a; --card: rgba(26,31,39,0.92); --card-light: #28303d;
+      --input-bg: #0f1216; --text: #f3f4f6; --muted: #9ca3af;
+      --accent: #00ae42; --accent-soft: rgba(0,174,66,0.14);
+      --blue: #38bdf8; --amber: #f59e0b; --danger: #ef4444; --border: #2e3746;
+      --pro-color: #f59e0b; --pro-bg: rgba(245,158,11,0.15);
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; }
+    body {
+      margin: 0; padding: 14px; color: var(--text); max-width: 520px;
+      margin-inline: auto; padding-bottom: 44px; background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(0,174,66,0.08) 0%, transparent 55%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.028) 0px, rgba(255,255,255,0.028) 1px,
+          transparent 1px, transparent 3px, rgba(0,0,0,0.35) 3px, rgba(0,0,0,0.35) 4px);
+    }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+    .brand-wrap { display: flex; align-items: center; gap: 8px; }
+    h1 { font-size: 1.15rem; margin: 0; color: #fff; letter-spacing: -0.01em; }
+    .badge-pro { background: var(--pro-bg); border: 1px solid var(--pro-color); color: var(--pro-color); font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; text-transform: uppercase; display: none; }
+    .badge-free { background: var(--card-light); border: 1px solid var(--border); color: var(--muted); font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; text-transform: uppercase; }
+    
+    .header-actions { display: flex; gap: 6px; }
+    .btn-top { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 10px; border-radius: 10px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: border-color 0.2s; display: flex; align-items: center; gap: 4px; }
+    .btn-top:hover { border-color: var(--accent); }
+    
+    .card { background: var(--card); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-radius: 14px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--border); box-shadow: 0 6px 18px rgba(0,0,0,0.28); }
+    .card-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #4ade80; margin: 0 0 10px 0; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+    
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-2-pm { display: grid; grid-template-columns: 1.55fr 0.75fr; gap: 8px; }
+    .grid-proj { display: grid; grid-template-columns: 1.7fr 0.65fr; gap: 8px; margin-bottom: 10px; }
+    
+    .layer-row { display: flex; gap: 6px; margin-bottom: 8px; align-items: flex-end; }
+    .layer-col-color { flex: 1; min-width: 0; }
+    .layer-col-grams { flex: 0.72; min-width: 0; }
+    .layer-col-waste { flex: 0.72; min-width: 0; }
+    .mini-label { display: block; font-size: 0.7rem; color: var(--muted); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .layer-row select, .layer-row input[type="number"] { padding: 9px 7px; font-size: 0.9rem; }
+    .btn-remove-layer { background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.5); color: #fca5a5; border-radius: 10px; padding: 9px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; height: 39px; flex-shrink: 0; }
+    
+    .btn-add-layer { width: 100%; padding: 9px; border-radius: 10px; border: 1px dashed var(--accent); background: var(--accent-soft); color: #4ade80; font-size: 0.85rem; font-weight: 600; cursor: pointer; margin-top: 4px; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; }
+    .btn-add-layer:hover { background: rgba(0,174,66,0.24); }
+    
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    select, input[type="number"], input[type="text"] { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 0.94rem; outline: none; }
+    select:focus, input:focus { border-color: var(--accent); }
+    
+    .info-pill { display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); background: rgba(15,18,22,0.75); border: 1px solid rgba(46,55,70,0.6); padding: 8px 10px; border-radius: 8px; margin-top: 8px; }
+    .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; }
+    .switch { position: relative; display: inline-block; width: 50px; height: 28px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background-color: var(--card-light); transition: .2s; border-radius: 28px; }
+    .slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 3px; bottom: 3px; background-color: white; transition: .2s; border-radius: 50%; }
+    input:checked + .slider { background-color: var(--accent); }
+    input:checked + .slider:before { transform: translateX(22px); }
+    
+    .summary-line { display: flex; justify-content: space-between; padding: 7px 0; font-size: 0.93rem; border-bottom: 1px solid rgba(46,55,70,0.6); }
+    .summary-line:last-child { border-bottom: none; }
+    .total-box { background: linear-gradient(135deg, rgba(0,174,66,0.16), rgba(0,174,66,0.06)); border: 1px solid rgba(0,174,66,0.5); border-radius: 12px; padding: 12px 14px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .total-label { font-size: 0.98rem; font-weight: 700; color: var(--text); }
+    .total-sub { font-size: 0.78rem; color: #86efac; margin-top: 2px; font-weight: 600; }
+    .total-price { font-size: 1.5rem; font-weight: 800; color: #4ade80; }
+    
+    .action-buttons-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; margin-top: 10px; }
+    .action-buttons-2 { display: grid; grid-template-columns: 1fr; gap: 7px; margin-top: 7px; }
+    .btn-act { width: 100%; padding: 11px 8px; border-radius: 11px; font-size: 0.84rem; font-weight: 700; cursor: pointer; text-align: center; transition: all 0.25s ease; display: flex; justify-content: center; align-items: center; gap: 4px; }
+    .btn-act:active { opacity: 0.8; }
+    .btn-act:hover { transform: translateY(-2px); opacity: 0.92; filter: brightness(1.12); }
+
+    .btn-print { border: 1px solid rgba(56,189,248,0.5); background: rgba(56,189,248,0.14); color: #bae6fd; }
+    .btn-wa { border: 1px solid rgba(0,174,66,0.55); background: rgba(0,174,66,0.16); color: #86efac; }
+    .btn-save-quote { border: 1px solid rgba(245,158,11,0.5); background: rgba(245,158,11,0.14); color: #fde68a; }
+    .btn-reset { border: 1px solid rgba(239,68,68,0.5); background: rgba(239,68,68,0.12); color: #fca5a5; }
+    
+    #historyPanel { display: none; }
+    .history-item { background: var(--input-bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .history-info { min-width: 0; flex: 1; }
+    .history-title { font-weight: 700; font-size: 0.92rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .history-meta { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .history-price { font-weight: 800; color: #4ade80; font-size: 0.92rem; }
+    .history-btns { display: flex; gap: 5px; }
+    .btn-mini { padding: 6px 9px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; border: 1px solid var(--border); background: var(--card-light); color: var(--text); }
+    .btn-mini-del { background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.4); color: #fca5a5; }
+    
+    #settingsPanel { display: none; }
+    .settings-grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .settings-grid-2 span { font-weight: 600; font-size: 0.86rem; }
+    .settings-section-sub { color: #4ade80; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; margin: 14px 0 6px 0; font-weight: 700; border-top: 1px solid var(--border); padding-top: 10px; }
+    .btn-save { width: 100%; padding: 11px; border-radius: 10px; border: none; background: var(--accent); color: #052e16; font-weight: 800; font-size: 0.95rem; cursor: pointer; margin-top: 10px; display: flex; justify-content: center; align-items: center; gap: 6px; }
+    .btn-reset-settings { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-weight: 600; font-size: 0.8rem; cursor: pointer; margin-top: 6px; display: flex; justify-content: center; align-items: center; gap: 6px; }
+    
+    .bmc-footer { text-align: center; margin-top: 16px; padding: 12px; border-radius: 12px; background: rgba(26,31,39,0.75); border: 1px dashed rgba(245,158,11,0.4); }
+    .bmc-text { font-size: 0.8rem; color: var(--muted); margin: 0 0 8px 0; }
+    .btn-bmc { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #ffdd00; color: #111827; text-decoration: none; font-weight: 800; font-size: 0.86rem; padding: 9px 16px; border-radius: 10px; box-shadow: 0 4px 12px rgba(255,221,0,0.2); }
+    .btn-bmc:hover { transform: scale(1.08); box-shadow: 0 10px 25px rgba(255,221,0,0.35); transition: all 0.2s ease; }
+
+    .pro-zone { border: 1px dashed var(--pro-color); background: rgba(245,158,11,0.05); border-radius: 10px; padding: 12px; margin-bottom: 10px; position: relative; }
+    .pro-badge-mini { background: var(--pro-color); color: #000; font-size: 0.6rem; font-weight: 800; padding: 2px 5px; border-radius: 4px; position: absolute; top: -8px; right: 10px; }
+    .file-input-wrapper { display: flex; gap: 8px; align-items: center; }
+    .file-input-wrapper input[type="file"] { display: none; }
+    .btn-upload { background: var(--blue); color: #000; font-weight: 700; padding: 10px 14px; border-radius: 8px; cursor: pointer; text-align: center; width: 100%; transition: 0.2s; border: none; }
+    .btn-upload:hover { filter: brightness(1.1); }
+    .lock-overlay { text-align: center; padding: 10px; color: var(--muted); font-size: 0.85rem; }
+    .lock-overlay strong { color: var(--pro-color); }
+    
+    .btn-test-pro { background: transparent; border: 1px solid #444; color: #666; font-size: 0.7rem; padding: 5px 10px; border-radius: 5px; cursor: pointer; margin-top: 20px; width: 100%; transition: 0.2s; }
+    .btn-test-pro:hover { border-color: var(--pro-color); color: var(--pro-color); }
+    .btn-reset-pro { background: transparent; border: 1px solid var(--danger); color: var(--danger); font-size: 0.7rem; padding: 5px 10px; border-radius: 5px; cursor: pointer; margin-top: 5px; width: 100%; display: none; }
+    
+    #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #00ae42; color: #fff; padding: 10px 18px; border-radius: 99px; font-size: 0.86rem; font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,0.45); display: none; z-index: 999; white-space: nowrap; }
+    #printSheet { display: none; }
+
+    @media print {
+      body > * { display:none !important; }
+      #printSheet {
+        display:block !important; width:100%; max-width:800px; margin:0 auto;
+        background:white; color:#111827; border:1px solid #d1d5db;
+        border-radius:12px; padding:24px;
+      }
+      .print-header { display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #111827; padding-bottom:12px; margin-bottom:20px; }
+      .print-title { font-size:1.4rem; font-weight:800; color:#111827; margin:0; }
+      .print-date { color:#4b5563; font-size:0.9rem; }
+      .print-row { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #e5e7eb; }
+      .print-total { display:flex; justify-content:space-between; margin-top:20px; padding:16px; background:#f3f4f6; border-radius:10px; font-size:1.35rem; font-weight:800; }
+      .print-note { margin-top:16px; font-size:0.82rem; color:#6b7280; text-align:center; }
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+
+  <header class="no-print">
+    <div class="brand-wrap">
+      <h1 id="appTitle">🖨️ 3D Print Quote</h1>
+      <span class="badge-free" id="badgeStatusFree">FREE</span>
+      <span class="badge-pro" id="badgeStatusPro">PRO</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn-top" id="historyBtn" onclick="toggleHistory()">📂 Istoric (0)</button>
+      <button class="btn-top" id="langBtn" onclick="toggleLang()">EN</button>
+      <button class="btn-top" id="settingsBtn" onclick="toggleSettings()">⚙️ Setări</button>
+    </div>
+  </header>
+
+  <!-- SETTINGS PANEL -->
+  <div class="card no-print" id="settingsPanel">
+    <div class="card-title" id="lblSettingsTitle">Setări Atelier, Costuri & Imprimante</div>
+    
+    <div class="grid-2">
+      <div><label id="lblSetStudio">Nume Atelier / Firma (PDF)</label><input type="text" id="setStudio" /></div>
+      <div><label id="lblSetContact">Telefon / Email (PDF)</label><input type="text" id="setContact" /></div>
+      <div><label id="lblSetKwh">Preț curent (kWh)</label><input type="number" id="setKwh" step="0.01" /></div>
+      <div><label id="lblSetMarkup">Adaos (multiplicator, ex: 2)</label><input type="number" id="setMarkup" step="0.1" min="1" /></div>
+      <div><label id="lblSetWear">Uzură imprimantă / oră</label><input type="number" id="setWear" step="0.1" min="0" /></div>
+      <div><label id="lblSetLabor">Manoperă / pregătire (fix)</label><input type="number" id="setLabor" step="0.1" min="0" /></div>
+    </div>
+    <div style="margin-top:8px;">
+      <label id="lblSetCurrency">Monedă (ex: RON, EUR, USD)</label>
+      <input type="text" id="setCurrency" maxlength="6" />
+    </div>
+
+    <div class="settings-section-sub" id="lblColMat">Materiale (Preț / kg)</div>
+    <div id="materialsSettingsList"></div>
+
+    <div class="settings-section-sub" id="lblColPrinter">Imprimante (Putere maximă W)</div>
+    <div id="printersSettingsList"></div>
+    <div style="font-size: 0.7rem; color: var(--muted); margin-top: 5px; line-height: 1.3;">
+      <i>Introduceți puterea maximă (W) specificată de producător. Aplicația estimează automat consumul real folosind modelul de încălzire și imprimare.</i>
+    </div>
+
+    <button class="btn-save" id="btnSave" onclick="saveSettings()">💾 Salvează Setările</button>
+    <button class="btn-reset-settings" id="btnResetSettings" onclick="resetDefaultSettings()">↩️ Revino la setările implicite (RON)</button>
+  </div>
+
+  <!-- HISTORY PANEL -->
+  <div class="card no-print" id="historyPanel">
+    <div class="card-title" id="lblHistoryTitle">Istoric Oferte Salvate</div>
+    <div id="historyList"></div>
+  </div>
+
+  <!-- SEC 1 -->
+  <div class="card no-print">
+    <div class="card-title" id="lblSec1">1. Proiect, Imprimantă & Timp</div>
+    
+    <div class="pro-zone" id="proImportZone">
+      <span class="pro-badge-mini">PRO FEATURE</span>
+      <div id="gcodeLocked" class="lock-overlay">
+        🔒 <strong>Import G-Code / Sliced 3MF</strong> este o funcție PRO.<br>Economisește timp extrăgând automat datele din fișier.
+      </div>
+
+      <div id="gcodeUnlocked" style="display: none;">
+        <label>Importă fișier (.gcode, .gcode.3mf)</label>
+        <div class="file-input-wrapper">
+          <input type="file" id="modelFile" accept=".3mf, .gcode, .gco, .txt" onchange="parseModelFile(event)" />
+          <label for="modelFile" class="btn-upload">Alege fișier 3D</label>
+        </div>
+        <div id="gcodeStatus" style="font-size: 0.75rem; color: var(--muted); margin-top: 5px; line-height: 1.4;"></div>
+      </div>
+    </div>
+
+    <div class="grid-proj">
+      <div><label id="lblProjName">Nume Proiect / Piesă (opțional)</label><input type="text" id="projectName" placeholder="Ex: Suport perete..." oninput="calculate()" /></div>
+      <div><label id="lblQty">Cantitate (buc.)</label><input type="number" id="projectQty" value="1" min="1" oninput="calculate()" /></div>
+    </div>
+    <div class="grid-2-pm">
+      <div><label id="lblPrinter">Imprimantă</label><select id="printerSelect" onchange="saveDraftState(); calculate();"></select></div>
+      <div><label id="lblMat">Material</label><select id="materialSelect" onchange="calculate()"></select></div>
+    </div>
+    <div class="grid-2" style="margin-top:10px;">
+      <div><label id="lblHours">Ore (per buc.)</label><input type="number" id="printHours" placeholder="0" step="1" min="0" oninput="calculate()" /></div>
+      <div><label id="lblMinutes">Minute (per buc.)</label><input type="number" id="printMinutes" placeholder="0" step="1" min="0" max="59" oninput="calculate()" /></div>
+    </div>
+    <div class="info-pill" id="infoPill"></div>
+  </div>
+
+  <!-- SEC 2 -->
+  <div class="card no-print">
+    <div class="card-title" id="lblSec2">2. Culori & Layere (Grame per buc.)</div>
+    <div id="layersContainer"></div>
+    <button type="button" class="btn-add-layer" onclick="addLayer()">＋ <span id="lblAddLayerText">Adaugă Culoare / Layer</span></button>
+  </div>
+
+  <!-- SEC 3 -->
+  <div class="card no-print">
+    <div class="card-title" id="lblSec3">3. Opțiuni TVA</div>
+    <div class="switch-row">
+      <span id="lblIncludeTva">Include TVA</span>
+      <label class="switch">
+        <input type="checkbox" id="tvaToggle" onchange="calculate()" />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div id="tvaRateRow" style="display: none; margin-top: 10px;">
+      <label id="lblTvaRate">Cotă TVA (%)</label>
+      <input type="number" id="tvaRate" value="21" step="1" min="0" oninput="calculate()" />
+    </div>
+  </div>
+
+  <!-- SEC 4 -->
+  <div class="card no-print">
+    <div class="card-title" id="lblSec4">Rezultat Ofertă</div>
+    <div class="summary-line"><span id="lblResMat">Material Total:</span><strong id="resTotalGrams">0 g</strong></div>
+    <div class="summary-line"><span id="lblResTime">Timp Total:</span><strong id="resTotalTime">0h 0m</strong></div>
+    <div class="summary-line"><span id="lblResProd">Cost Producție (Total):</span><strong id="resProdCost">0.00 RON</strong></div>
+    <div class="summary-line"><span id="lblResLabor">Manoperă / Pregătire (Fix):</span><strong id="resLaborCost">0.00 RON</strong></div>
+    <div class="summary-line"><span id="lblResBase">Valoare Ofertă (fără TVA):</span><strong id="resBaseOffer">0.00 RON</strong></div>
+    <div class="summary-line" id="resTvaLine" style="display: none;"><span id="resTvaLabel">TVA (21%):</span><strong id="resTvaVal">0.00 RON</strong></div>
+    
+    <div class="total-box">
+      <div>
+        <div class="total-label" id="lblFinalPrice">Preț de Vânzare</div>
+        <div class="total-sub" id="resUnitPrice">0.00 RON / buc.</div>
+      </div>
+      <div class="total-price" id="resFinalPrice">0.00 RON</div>
+    </div>
+    
+    <div class="action-buttons-3 no-print">
+      <button class="btn-act btn-wa" id="btnWa" onclick="sendWhatsApp()">📋 WhatsApp</button>
+      <button class="btn-act btn-print" id="btnPrint" onclick="printQuote()">🖨️ PDF / Print</button>
+      <button class="btn-act btn-save-quote" id="btnSaveQuote" onclick="saveQuote()">⭐ Salvează</button>
+    </div>
+    <div class="action-buttons-2 no-print">
+      <button class="btn-act btn-reset" id="btnReset" onclick="resetForm()">🔄 RESETEAZĂ CALCULUL</button>
+    </div>
+  </div>
+
+  <div class="no-print" style="text-align: center;">
+    <button class="btn-test-pro" id="btnActivatePro" onclick="promptProKey()">🔑 Introdu Cheie PRO</button>
+    <button class="btn-reset-pro" id="btnDeactivatePro" onclick="deactivatePro()">Deconectează PRO (Test FREE)</button>
+  </div>
+
+  <div class="bmc-footer no-print">
+    <p class="bmc-text" id="lblBmcFooter">Calculatoarele te ajută să îți crești afacerea 3D?</p>
+    <a class="btn-bmc" id="btnBmcFooter" href="https://buymeacoffee.com/VRG.FAV" target="_blank" rel="noopener noreferrer">☕ Susține proiectul (5€)</a>
+  </div>
+
+  <!-- PRINT SHEET -->
+  <div id="printSheet">
+    <div class="print-header">
+      <div>
+        <h1 class="print-title" id="pTitle">Ofertă Printare 3D</h1>
+        <div class="print-studio" id="pStudio"></div>
+        <div class="print-studio" id="pContact"></div>
+      </div>
+      <div class="print-date" id="pDate"></div>
+    </div>
+    <div class="print-row"><span id="pLblProject">Proiect / Piesă:</span><strong id="pProject">-</strong></div>
+    <div class="print-row"><span id="pLblQty">Cantitate:</span><strong id="pQty">1 buc.</strong></div>
+    <div class="print-row"><span id="pLblPrinter">Imprimantă:</span><strong id="pValPrinter">-</strong></div>
+    <div class="print-row"><span id="pLblMat">Material:</span><strong id="pValMat">-</strong></div>
+    <div class="print-row" id="pRowColors"><span id="pLblColors">Culori / Layere:</span><strong id="pValColors">-</strong></div>
+    <div class="print-row"><span id="pLblNet">Preț (fără TVA):</span><strong id="pValNet">0.00 RON</strong></div>
+    <div class="print-row" id="pRowTva" style="display: none;"><span id="pLblTva">TVA (21%):</span><strong id="pValTva">0.00 RON</strong></div>
+    <div class="print-row"><span id="pLblUnit">Preț / bucată:</span><strong id="pValUnit">0.00 RON</strong></div>
+    <div class="print-total"><span id="pLblTotal">Preț Final:</span><span id="pValTotal">0.00 RON</span></div>
+    <div class="print-note" id="pNote">Ofertă generată cu 3D Print Quote Pro. Valabilă 15 zile.</div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    // AICI ESTE LEGATURA CU CLOUDFLARE WORKERS
+    const CLOUDFLARE_WORKER_URL = "https://3d-print-quote.3dquote.workers.dev/api/check"; 
     let isPro = localStorage.getItem("calc3d_is_pro") === "true";
+
     const STORAGE_KEY = "calc3d_pro_v2_fixed";
     const HISTORY_KEY = "calc3d_pro_history_v2_fixed";
     const DRAFT_KEY = "calc3d_pro_draft_v1";
@@ -343,6 +324,7 @@
       { ro: "Auriu", en: "Gold" }, { ro: "Argintiu", en: "Silver" },
       { ro: "Transparent", en: "Transparent" }, { ro: "Fosforescent", en: "Glow-in-the-dark" }
     ];
+
     const I18N = {
       ro: {
         historyBtn: "📂 Istoric", historyTitle: "Istoric Oferte Salvate", historyEmpty: "Nu ai nicio ofertă salvată încă.", loadBtn: "Încarcă",
@@ -351,7 +333,7 @@
         setKwh: "Preț curent (kWh)", setMarkup: "Adaos (multiplicator, ex: 2)",
         setWear: "Uzură imprimantă / oră", setLabor: "Manoperă / pregătire (fix)",
         setCurrency: "Monedă (ex: RON, EUR, USD)", colMat: "Material", colPrice: "Preț / kg",
-        colPrinter: "Consum maxim imprimantă (W)", colWatts: "Consum max (W)",
+        colPrinter: "Imprimantă", colWatts: "Putere maximă (W)",
         btnSave: "💾 Salvează Setările", btnResetSettings: "↩️ Revino la setările implicite (RON)",
         sec1: "1. Proiect, Imprimantă & Timp", projName: "Nume Proiect / Piesă (opțional)",
         projPlaceholder: "Ex: Suport perete, Carcasă...", qty: "Cantitate (buc.)",
@@ -379,7 +361,7 @@
         setKwh: "Electricity price (kWh)", setMarkup: "Markup (multiplier, e.g. 2)",
         setWear: "Printer wear / hour", setLabor: "Labor / setup fee (fixed)",
         setCurrency: "Currency (e.g. RON, EUR, USD)", colMat: "Material", colPrice: "Price / kg",
-        colPrinter: "Maximum Printer Power (W)", colWatts: "Max Power (W)",
+        colPrinter: "Printer", colWatts: "Max Power (W)",
         btnSave: "💾 Save Settings", btnResetSettings: "↩️ Reset to default settings (RON)",
         sec1: "1. Project, Printer & Time", projName: "Project / Part Name (optional)",
         projPlaceholder: "E.g. Wall mount, Enclosure...", qty: "Quantity (pcs)",
@@ -401,6 +383,7 @@
         toastWa: "Quote copied for WhatsApp!", toastSaved: "Quote saved to History!", toastSettings: "Settings saved!"
       }
     };
+
     const DEFAULT_CONFIG = {
       lang: "ro", studioName: "", studioContact: "", currency: "RON",
       kwhPrice: 1.5, defaultMarkup: 2, wearPerHour: 0, laborFixed: 0,
@@ -417,6 +400,7 @@
         "Prusa MK3S": { maxWatts: 120 }
       }
     };
+
     let config = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_CONFIG));
     if (!config.printers) config.printers = JSON.parse(JSON.stringify(DEFAULT_CONFIG.printers));
     if (typeof config.wearPerHour === "undefined") config.wearPerHour = 0;
@@ -425,23 +409,23 @@
     let historyData = JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
     let layerCount = 0;
     let lastCalcData = {};
-   
-function init() {
-    populatePrinterSelect();
-    applyLanguage();
-    renderSettings();
-    updateHistoryBadge();
-    updateUIMode();
 
-    loadDraftState();
-
-    // Adaugă un singur rând doar dacă nu există deja
-    if (document.querySelectorAll("#layersContainer .layer-row").length === 0) {
-        addLayer(0, "", "");
-    } else {
-        calculate();
+    function init() {
+      populatePrinterSelect();
+      populateMaterialSelect();
+      applyLanguage();
+      renderSettings();
+      updateHistoryBadge();
+      updateUIMode();
+      loadDraftState();
+      
+      // Adaugă un singur rând doar dacă nu există deja
+      if (document.querySelectorAll("#layersContainer .layer-row").length === 0) {
+          addLayer(0, "", "");
+      } else {
+          calculate();
+      }
     }
-}
 
     function showToast(msg) {
       if (window.AndroidApp && typeof window.AndroidApp.showToast === "function") window.AndroidApp.showToast(msg);
@@ -451,17 +435,16 @@ function init() {
       clearTimeout(toast._timer);
       toast._timer = setTimeout(() => { toast.style.display = "none"; }, 3000);
     }
+
     // ==========================================
-    // LOGICA DE SECURITATE (FREE vs PRO)
+    // LOGICA DE SECURITATE (FREE vs PRO) PRIN CLOUDFLARE
     // ==========================================
-      async function promptProKey() {
+    async function promptProKey() {
       const key = prompt("Introdu cheia de licență PRO:");
       if (key === null || key.trim() === "") return;
 
       try {
-        const response = await fetch(
-          `https://3d-print-quote.3dquote.workers.dev/api/check?key=${encodeURIComponent(key.trim())}`
-        );
+        const response = await fetch(`${CLOUDFLARE_WORKER_URL}?key=${encodeURIComponent(key.trim())}`);
         const data = await response.json();
 
         if (data.valid) {
@@ -474,7 +457,7 @@ function init() {
           alert("Cheie incorectă!");
         }
       } catch (err) {
-        alert("Nu s-a putut verifica licența.");
+        alert("Nu s-a putut verifica licența. Verifică conexiunea la internet.");
       }
     }
 
@@ -484,6 +467,7 @@ function init() {
       updateUIMode();
       showToast("Ai trecut pe modul FREE.");
     }
+
     function updateUIMode() {
       if (isPro) {
         document.getElementById("badgeStatusFree").style.display = "none";
@@ -501,53 +485,74 @@ function init() {
         document.getElementById("btnDeactivatePro").style.display = "none";
       }
     }
+
     // ==========================================
     // FUNCTII DE IMPORT G-CODE / 3MF
     // ==========================================
+    function clearFileInput() {
+      const fileInput = document.getElementById("modelFile");
+      if (fileInput) fileInput.value = "";
+    }
+
     function parseModelFile(event) {
-      if (!isPro) { showToast("Această funcție necesită PRO!"); return; }
+      if (!isPro) { showToast("Această funcție necesită PRO!"); clearFileInput(); return; }
       const file = event.target.files[0];
       if (!file) return;
+
       const statusEl = document.getElementById("gcodeStatus");
       statusEl.textContent = "Se citește fișierul...";
       statusEl.style.color = "var(--muted)";
-      if (file.name.toLowerCase().endsWith(".3mf")) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          const zip = new JSZip();
-          zip.loadAsync(e.target.result).then(function(zippedFiles) {
-            let configFileName = null;
-            zippedFiles.forEach((relativePath, zipEntry) => {
-              if (relativePath.includes("Metadata") && (relativePath.endsWith(".config") || relativePath.endsWith(".xml"))) {
-                if (relativePath.includes("slice_info") || relativePath.includes("Slic3r_PE_model")) configFileName = relativePath;
-              }
-            });
-            if (configFileName) {
-              zippedFiles.file(configFileName).async("string").then(function(content) {
-                processFileContent(content, true);
+
+      try {
+        if (file.name.toLowerCase().endsWith(".3mf")) {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            const zip = new JSZip();
+            zip.loadAsync(e.target.result).then(function(zippedFiles) {
+              let configFileName = null;
+              
+              zippedFiles.forEach((relativePath, zipEntry) => {
+                if (relativePath.includes("Metadata") && (relativePath.endsWith(".config") || relativePath.endsWith(".xml"))) {
+                  if (relativePath.includes("slice_info") || relativePath.includes("Slic3r_PE_model")) {
+                    configFileName = relativePath;
+                  }
+                }
               });
-            } else {
-              statusEl.textContent = "❌ Nu am găsit datele de printare în .3mf.";
+              
+              if (configFileName) {
+                zippedFiles.file(configFileName).async("string").then(function(content) {
+                  processFileContent(content, true);
+                });
+              } else {
+                statusEl.textContent = "❌ Nu am găsit datele de printare în .3mf.";
+                statusEl.style.color = "var(--danger)";
+                clearFileInput();
+              }
+            }).catch(err => {
+              statusEl.textContent = "❌ Eroare la citirea arhivei .3mf.";
               statusEl.style.color = "var(--danger)";
-            }
-          }).catch(err => {
-            statusEl.textContent = "❌ Eroare la citirea arhivei .3mf.";
-            statusEl.style.color = "var(--danger)";
-          });
-        };
-        reader.readAsArrayBuffer(file);
-      } else {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          const fullText = e.target.result;
-          const fileLength = fullText.length;
-          const startChunk = fullText.substring(0, 30000);
-          const endChunk = fullText.substring(Math.max(0, fileLength - 10000)); 
-          processFileContent(startChunk + "\n" + endChunk, false);
-        };
-        reader.readAsText(file);
+              clearFileInput();
+            });
+          };
+          reader.readAsArrayBuffer(file);
+        } else {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            const fullText = e.target.result;
+            const fileLength = fullText.length;
+            const startChunk = fullText.substring(0, 30000);
+            const endChunk = fullText.substring(Math.max(0, fileLength - 10000)); 
+            processFileContent(startChunk + "\n" + endChunk, false);
+          };
+          reader.readAsText(file);
+        }
+      } catch (err) {
+        statusEl.textContent = "❌ Eroare la procesare.";
+        statusEl.style.color = "var(--danger)";
+        clearFileInput();
       }
     }
+
     function processFileContent(content, is3mfXml) {
       const statusEl = document.getElementById("gcodeStatus");
       let timeInSeconds = 0;
@@ -570,6 +575,7 @@ function init() {
         } else if (timeCura) {
           timeInSeconds = parseInt(timeCura[1]);
         }
+
         const gramsBambu = content.match(/total filament weight \[g\]\s*:\s*([\d.]+)/i);
         const gramsPrusa = content.match(/Plastic weight:\s*([\d.]+)\s*g/i);
         const gramsCura = content.match(/;Filament used:\s*([\d.]+)g/i);
@@ -586,6 +592,7 @@ function init() {
           }
         }
       }
+
       let statusMsg = "✅ Extras: ";
       
       if (timeInSeconds > 0) {
@@ -595,10 +602,12 @@ function init() {
         document.getElementById("printMinutes").value = m;
         statusMsg += `${h}h ${m}m, `;
       }
+
       if (grams > 0) {
         document.getElementById("gramsInput").value = Math.round(grams);
         statusMsg += `${Math.round(grams)}g, `;
       }
+
       if (timeInSeconds === 0 && grams === 0) {
         statusEl.innerHTML = "❌ Nu am găsit datele.<br><span style='font-size:0.65rem;color:var(--muted)'>Fișierul nu conține informațiile standard.</span>";
         statusEl.style.color = "var(--danger)";
@@ -608,7 +617,9 @@ function init() {
         calculate(); 
         showToast("Date importate cu succes!");
       }
+      clearFileInput();
     }
+
     // ==========================================
     // RESTUL FUNCTIILOR APLICATIEI
     // ==========================================
@@ -627,11 +638,28 @@ function init() {
       });
       if (currentVal && !hasSelected) sel.selectedIndex = 0;
     }
+
+    function populateMaterialSelect() {
+      const sel = document.getElementById("materialSelect");
+      const currentVal = sel.value;
+      sel.innerHTML = "";
+      let hasSelected = false;
+      Object.keys(config.materials).forEach((name) => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        if (name === currentVal) { opt.selected = true; hasSelected = true; }
+        sel.appendChild(opt);
+      });
+      if (currentVal && !hasSelected) sel.selectedIndex = 0;
+    }
+
     function getColorOptionsHTML(selectedIndex = 0) {
       return COLORS_LIST.map((c, idx) =>
         `<option value="${idx}" ${idx === selectedIndex ? "selected" : ""}>${c[config.lang]}</option>`
       ).join("");
     }
+
     function addLayer(defaultColorIndex = 0, defaultGrams = "", defaultWaste = "") {
       layerCount++;
       const t = I18N[config.lang];
@@ -652,7 +680,7 @@ function init() {
         </div>
         <div class="layer-col-grams">
           <span class="mini-label lbl-mini-grams">${t.miniGrams}</span>
-          <input type="number" id="gramsInput" class="layer-grams" placeholder="0 g" step="1" min="0" value="${defaultGrams}" oninput="calculate()" />
+          <input type="number" class="layer-grams" placeholder="0 g" step="1" min="0" value="${defaultGrams}" oninput="calculate()" />
         </div>
         <div class="layer-col-waste">
           <span class="mini-label lbl-mini-waste">${t.miniWaste}</span>
@@ -663,15 +691,18 @@ function init() {
       container.appendChild(row);
       calculate();
     }
+
     function removeLayer(rowId) {
       const row = document.getElementById(rowId);
       if (row) { row.remove(); calculate(); }
     }
+
     function toggleSettings() {
       document.getElementById("historyPanel").style.display = "none";
       const panel = document.getElementById("settingsPanel");
       panel.style.display = panel.style.display === "block" ? "none" : "block";
     }
+
     function toggleHistory() {
       document.getElementById("settingsPanel").style.display = "none";
       const panel = document.getElementById("historyPanel");
@@ -679,6 +710,7 @@ function init() {
       panel.style.display = isOpening ? "block" : "none";
       if (isOpening) renderHistory();
     }
+
     function toggleLang() {
       config.lang = config.lang === "ro" ? "en" : "ro";
       localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
@@ -696,6 +728,7 @@ function init() {
       renderSettings();
       calculate();
     }
+
     function applyLanguage() {
       const t = I18N[config.lang];
       document.getElementById("langBtn").textContent = config.lang === "ro" ? "EN" : "RO";
@@ -757,6 +790,7 @@ function init() {
       setText("lblBmcFooter", t.bmcFooter);
       setText("btnBmcFooter", t.bmcBtn);
     }
+
     function renderSettings() {
       document.getElementById("setStudio").value = config.studioName || "";
       document.getElementById("setContact").value = config.studioContact || "";
@@ -765,6 +799,7 @@ function init() {
       document.getElementById("setWear").value = config.wearPerHour;
       document.getElementById("setLabor").value = config.laborFixed;
       document.getElementById("setCurrency").value = config.currency;
+
       const matList = document.getElementById("materialsSettingsList");
       matList.innerHTML = "";
       Object.keys(config.materials).forEach(mat => {
@@ -773,6 +808,7 @@ function init() {
         row.innerHTML = `<span>${mat}</span><input type="number" id="matPrice_${mat}" value="${config.materials[mat].priceKg}" step="1" />`;
         matList.appendChild(row);
       });
+
       const prtList = document.getElementById("printersSettingsList");
       prtList.innerHTML = "";
       Object.keys(config.printers).forEach((name, idx) => {
@@ -782,6 +818,7 @@ function init() {
         prtList.appendChild(row);
       });
     }
+
     function saveSettings() {
       const t = I18N[config.lang];
       config.studioName = document.getElementById("setStudio").value.trim();
@@ -791,30 +828,36 @@ function init() {
       config.wearPerHour = parseFloat(document.getElementById("setWear").value) || 0;
       config.laborFixed = parseFloat(document.getElementById("setLabor").value) || 0;
       config.currency = document.getElementById("setCurrency").value.trim() || "RON";
+
       Object.keys(config.materials).forEach(mat => {
         const p = parseFloat(document.getElementById(`matPrice_${mat}`).value);
         if (!isNaN(p)) config.materials[mat].priceKg = p;
       });
+
       Object.keys(config.printers).forEach((name, idx) => {
         const w = parseFloat(document.getElementById(`prtWatts_${idx}`).value);
         if (!isNaN(w)) config.printers[name].maxWatts = w;
       });
+
       localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
       populatePrinterSelect();
       toggleSettings();
       calculate();
       showToast(t.toastSettings);
     }
+
     function resetDefaultSettings() {
       const currentLang = config.lang;
       config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
       config.lang = currentLang;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
       populatePrinterSelect();
+      populateMaterialSelect();
       renderSettings();
       applyLanguage();
       calculate();
     }
+
     function saveDraftState() {
       const draft = {
         projectName: document.getElementById("projectName").value,
@@ -833,6 +876,7 @@ function init() {
       };
       localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
     }
+
     function loadDraftState() {
       const draftStr = localStorage.getItem(DRAFT_KEY);
       if (!draftStr) return;
@@ -846,6 +890,7 @@ function init() {
         if (draft.printMinutes) document.getElementById("printMinutes").value = draft.printMinutes;
         document.getElementById("tvaToggle").checked = draft.tvaToggle || false;
         if (draft.tvaRate) document.getElementById("tvaRate").value = draft.tvaRate;
+
         if (draft.layers && draft.layers.length > 0) {
           document.getElementById("layersContainer").innerHTML = "";
           layerCount = 0;
@@ -853,8 +898,9 @@ function init() {
         }
       } catch (e) { console.error("Eroare incarcare draft", e); }
     }
+
     // ==========================================
-    // LOGICA DE CALCUL (Per bucată vs Total)
+    // LOGICA DE CALCUL AVANSATA (Energy Model)
     // ==========================================
     function calculate() {
       saveDraftState();
@@ -865,14 +911,18 @@ function init() {
       const mat = document.getElementById("materialSelect").value;
       const matConf = config.materials[mat] || { priceKg: 60 };
       const printerConf = config.printers[printerName] || { maxWatts: 150 };
+
       document.getElementById("infoPill").innerHTML = 
         `<span>${t.infoPrice}: ${matConf.priceKg} ${config.currency}</span>` +
         `<span>${t.infoMax}: ${printerConf.maxWatts} W</span>` +
         `<span>${t.infoKwh}: ${config.kwhPrice} ${config.currency}/kWh</span>`;
+
       const h = parseInt(document.getElementById("printHours").value) || 0;
       const m = parseInt(document.getElementById("printMinutes").value) || 0;
       const totalHoursDecimal = h + (m / 60);
+
       let gramsLayers = 0, gramsWaste = 0, colorsUsedList = [];
+
       document.querySelectorAll(".layer-row").forEach(row => {
         const cIdx = parseInt(row.querySelector(".layer-color").value);
         const g = parseFloat(row.querySelector(".layer-grams").value) || 0;
@@ -883,25 +933,35 @@ function init() {
         }
         if (w > 0) gramsWaste += w;
       });
-      // Gramajele si timpul sunt PER BUCATA
+
       const totalGramsPerUnit = gramsLayers + gramsWaste;
       const costMaterialPerUnit = (totalGramsPerUnit / 1000) * matConf.priceKg;
-      const costElectricityPerUnit = (printerConf.maxWatts / 1000) * totalHoursDecimal * config.kwhPrice;
+      
+      // NOUL MODEL DE ENERGIE (Energy Model)
+      const warmupHours = 5 / 60; // 5 minute
+      let printFactor = 0.25; // 25% default (PLA, PETG, TPU)
+      if (mat.includes('ABS') || mat.includes('ASA') || mat.includes('PC')) {
+        printFactor = 0.45; // 45% pentru ABS/ASA/PC
+      }
+
+      const peakKw = printerConf.maxWatts / 1000;
+      const warmupEnergy = peakKw * Math.min(totalHoursDecimal, warmupHours);
+      const printEnergy = peakKw * printFactor * Math.max(0, totalHoursDecimal - warmupHours);
+      const totalKwhPerUnit = warmupEnergy + printEnergy;
+      
+      const costElectricityPerUnit = totalKwhPerUnit * config.kwhPrice;
       const wearCostPerUnit = config.wearPerHour * totalHoursDecimal;
       
-      // Costul de productie TOTAL (inmultit cu cantitatea)
       const costProductionTotal = (costMaterialPerUnit + costElectricityPerUnit + wearCostPerUnit) * qty;
-      
-      // Manopera (per comanda)
       const laborCost = config.laborFixed;
-      // Adaos (Markup) aplicat la costul total + manopera
       const baseOfferTotal = (costProductionTotal + laborCost) * config.defaultMarkup;
-      // TVA
+
       const tvaActive = document.getElementById("tvaToggle").checked;
       const tvaRateRow = document.getElementById("tvaRateRow");
       const resTvaLine = document.getElementById("resTvaLine");
       let tvaVal = 0;
       let finalPriceTotal = baseOfferTotal;
+
       if (tvaActive) {
         tvaRateRow.style.display = "block";
         resTvaLine.style.display = "flex";
@@ -914,8 +974,9 @@ function init() {
         tvaRateRow.style.display = "none";
         resTvaLine.style.display = "none";
       }
-      // Pretul unitar (Pret total / cantitate)
+
       const unitPrice = finalPriceTotal / qty;
+
       document.getElementById("resTotalGrams").textContent = `${totalGramsPerUnit * qty} g`; 
       document.getElementById("resTotalTime").textContent = `${h * qty}h ${m * qty}m`; 
       document.getElementById("resProdCost").textContent = `${costProductionTotal.toFixed(2)} ${config.currency}`;
@@ -924,6 +985,7 @@ function init() {
       document.getElementById("resTvaVal").textContent = `${tvaVal.toFixed(2)} ${config.currency}`;
       document.getElementById("resUnitPrice").textContent = `${unitPrice.toFixed(2)} ${config.currency} / ${t.unitSuffix}`;
       document.getElementById("resFinalPrice").textContent = `${finalPriceTotal.toFixed(2)} ${config.currency}`;
+
       document.getElementById("pStudio").textContent = config.studioName || "";
       document.getElementById("pContact").textContent = config.studioContact || "";
       document.getElementById("pDate").textContent = new Date().toLocaleDateString(config.lang === "ro" ? "ro-RO" : "en-US");
@@ -944,6 +1006,7 @@ function init() {
         pRowTva.style.display = "none";
       }
       document.getElementById("pValTotal").textContent = `${finalPriceTotal.toFixed(2)} ${config.currency}`;
+
       lastCalcData = {
         projectName, qty, printerName, matName: mat,
         colors: colorsUsedList.join(", "),
@@ -953,12 +1016,14 @@ function init() {
         tvaRate: parseFloat(document.getElementById("tvaRate").value) || 21, tvaActive
       };
     }
+
     function updateHistoryBadge() {
       const btn = document.getElementById("historyBtn");
       if (!btn) return;
       const t = I18N[config.lang];
       btn.textContent = `${t.historyBtn} (${historyData.length})`;
     }
+
     function renderHistory() {
       const t = I18N[config.lang];
       const list = document.getElementById("historyList");
@@ -979,6 +1044,7 @@ function init() {
           </div>
         </div>`).join("");
     }
+
     function saveQuote() {
       const t = I18N[config.lang];
       if (!lastCalcData.finalPrice) return;
@@ -993,6 +1059,7 @@ function init() {
       showToast(t.toastSaved);
       if (document.getElementById("historyPanel").style.display === "block") renderHistory();
     }
+
     function loadQuote(id) {
       const h = historyData.find(x => x.id === id);
       if (!h) return;
@@ -1010,12 +1077,14 @@ function init() {
       toggleHistory();
       calculate();
     }
+
     function deleteQuote(id) {
       historyData = historyData.filter(x => x.id !== id);
       localStorage.setItem(HISTORY_KEY, JSON.stringify(historyData));
       updateHistoryBadge();
       renderHistory();
     }
+
     function sendWhatsApp() {
       const t = I18N[config.lang];
       const d = lastCalcData;
@@ -1033,6 +1102,7 @@ function init() {
         prompt("Copiaza oferta:", msg);
       });
     }
+
     function resetForm() {
       document.getElementById("projectName").value = "";
       document.getElementById("projectQty").value = "1";
@@ -1043,10 +1113,17 @@ function init() {
       addLayer(0, "", "");
       calculate();
     }
+
+    // FIX PENTRU PRINT ÎN APK
     function printQuote() {
-      window.print();
+      if (window.AndroidApp && typeof window.AndroidApp.printPage === "function") {
+        window.AndroidApp.printPage();
+      } else {
+        window.print();
+      }
     }
+
     window.onload = init;
   </script>
-    </body>
+</body>
 </html>
