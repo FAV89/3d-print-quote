@@ -118,7 +118,32 @@
 
     /* STILURI PENTRU POP-UP-UL DE LICENTA */
     .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
-    .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; width: 100%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center; }
+    .modal-box {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    text-align: center;
+}
+    .modal-close {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 22px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.modal-close:hover {
+    color: #fff;
+}
     .modal-title { font-size: 1.1rem; font-weight: 800; color: #fff; margin: 0 0 10px 0; }
     .modal-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 15px; }
     .modal-input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 1rem; margin-bottom: 15px; text-align: center; }
@@ -162,8 +187,14 @@
   </header>
 
   <!-- POP-UP LICENTA -->
-  <div id="licenseModal" class="modal-overlay">
+ <div id="licenseModal" class="modal-overlay">
     <div class="modal-box">
+
+        <button
+            class="modal-close"
+            onclick="closeLicensePopup()">
+            ✕
+        </button>
       <div id="licModalFreeView">
         <h2 class="modal-title">🔑 Activare Licență PRO</h2>
         <p class="modal-desc">Introdu cheia de licență primită pentru a debloca funcțiile avansate (Import G-Code, Logo PDF etc).</p>
