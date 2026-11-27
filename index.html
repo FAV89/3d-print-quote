@@ -697,9 +697,17 @@
       }
 
       if (grams > 0) {
-        document.getElementById("gramsInput").value = Math.round(grams);
-        statusMsg += `${Math.round(grams)}g, `;
-      }
+
+    const firstLayer =
+        document.querySelector(".layer-grams");
+
+    if (firstLayer) {
+        firstLayer.value =
+            Math.round(grams);
+    }
+
+    statusMsg += `${Math.round(grams)}g, `;
+}
 
       if (timeInSeconds === 0 && grams === 0) {
         statusEl.innerHTML = "❌ Nu am găsit datele.<br><span style='font-size:0.65rem;color:var(--muted)'>Fișierul nu conține informațiile standard.</span>";
