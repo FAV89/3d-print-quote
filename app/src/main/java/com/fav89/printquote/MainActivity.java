@@ -82,12 +82,19 @@ wv.setWebChromeClient(
 ).show();
 
             Intent intent =
-                    fileChooserParams.createIntent();
+        new Intent(Intent.ACTION_OPEN_DOCUMENT);
 
-            startActivityForResult(
-                    intent,
-                    1001
-            );
+intent.addCategory(
+        Intent.CATEGORY_OPENABLE
+);
+
+intent.setType("*/*");
+
+startActivityForResult(
+        intent,
+        1001
+);
+
 
             return true;
         }
