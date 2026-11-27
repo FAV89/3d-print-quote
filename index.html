@@ -454,39 +454,30 @@ function init() {
     // ==========================================
     // LOGICA DE SECURITATE (FREE vs PRO)
     // ==========================================
-   async function promptProKey() {
-  const key = prompt(
-    "Introdu cheia de licență PRO:"
-  );
-  if (key === null) return;
-  try {
-    const response = await fetch(
-      "licenses.json?t=" + Date.now()
-    );
-    const data = await response.json();
-    if (data.licenses.includes(key.trim())) {
-      isPro = true;
-      localStorage.setItem(
-        "calc3d_is_pro",
-        "true"
-      );
-      localStorage.setItem(
-        "calc3d_pro_key",
-        key.trim()
-      );
-      updateUIMode();
-      showToast(
-        "Licență PRO activată cu succes!"
-      );
-    } else {
-      alert("Cheie incorectă!");
+      async function promptProKey() {
+      const key = prompt("Introdu cheia de licență PRO:");
+      if (key === null || key.trim() === "") return;
+
+      try {
+        const response = await fetch(
+          `https://3d-print-quote.NUMELE_TAU_SCURT.workers.dev/api/check?key=${encodeURIComponent(key.trim())}`
+        );
+        const data = await response.json();
+
+        if (data.valid) {
+          isPro = true;
+          localStorage.setItem("calc3d_is_pro", "true");
+          localStorage.setItem("calc3d_pro_key", key.trim());
+          updateUIMode();
+          showToast("Licență PRO activată cu succes!");
+        } else {
+          alert("Cheie incorectă!");
+        }
+      } catch (err) {
+        alert("Nu s-a putut verifica licența.");
+      }
     }
-  } catch (err) {
-    alert(
-      "Nu s-a putut verifica licența."
-    );
-  }
-}
+
     function deactivatePro() {
       isPro = false;
       localStorage.setItem("calc3d_is_pro", "false");
