@@ -22,15 +22,16 @@
         repeating-linear-gradient(0deg, rgba(255,255,255,0.028) 0px, rgba(255,255,255,0.028) 1px,
           transparent 1px, transparent 3px, rgba(0,0,0,0.35) 3px, rgba(0,0,0,0.35) 4px);
     }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; flex-wrap: wrap; }
     .brand-wrap { display: flex; align-items: center; gap: 8px; }
     h1 { font-size: 1.15rem; margin: 0; color: #fff; letter-spacing: -0.01em; }
     .badge-pro { background: var(--pro-bg); border: 1px solid var(--pro-color); color: var(--pro-color); font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; text-transform: uppercase; display: none; }
     .badge-free { background: var(--card-light); border: 1px solid var(--border); color: var(--muted); font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; text-transform: uppercase; }
     
-    .header-actions { display: flex; gap: 6px; }
+    .header-actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .btn-top { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 10px; border-radius: 10px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: border-color 0.2s; display: flex; align-items: center; gap: 4px; }
     .btn-top:hover { border-color: var(--accent); }
+    .btn-pro-lic { background: var(--pro-bg); border: 1px solid var(--pro-color); color: var(--pro-color); font-weight: 700; }
     
     .card { background: var(--card); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-radius: 14px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--border); box-shadow: 0 6px 18px rgba(0,0,0,0.28); }
     .card-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #4ade80; margin: 0 0 10px 0; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
@@ -112,12 +113,20 @@
     .lock-overlay { text-align: center; padding: 10px; color: var(--muted); font-size: 0.85rem; }
     .lock-overlay strong { color: var(--pro-color); }
     
-    .btn-test-pro { background: transparent; border: 1px solid #444; color: #666; font-size: 0.7rem; padding: 5px 10px; border-radius: 5px; cursor: pointer; margin-top: 20px; width: 100%; transition: 0.2s; }
-    .btn-test-pro:hover { border-color: var(--pro-color); color: var(--pro-color); }
-    .btn-reset-pro { background: transparent; border: 1px solid var(--danger); color: var(--danger); font-size: 0.7rem; padding: 5px 10px; border-radius: 5px; cursor: pointer; margin-top: 5px; width: 100%; display: none; }
-    
     #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #00ae42; color: #fff; padding: 10px 18px; border-radius: 99px; font-size: 0.86rem; font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,0.45); display: none; z-index: 999; white-space: nowrap; }
     #printSheet { display: none; }
+
+    /* STILURI PENTRU POP-UP-UL DE LICENTA */
+    .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
+    .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; width: 100%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center; }
+    .modal-title { font-size: 1.1rem; font-weight: 800; color: #fff; margin: 0 0 10px 0; }
+    .modal-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 15px; }
+    .modal-input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 1rem; margin-bottom: 15px; text-align: center; }
+    .modal-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-modal { padding: 10px; border-radius: 10px; font-weight: 700; cursor: pointer; border: none; }
+    .btn-modal-cancel { background: var(--card-light); color: var(--text); }
+    .btn-modal-submit { background: var(--pro-color); color: #000; }
+    .btn-modal-logout { background: transparent; border: 1px solid var(--danger); color: var(--danger); padding: 8px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; width: 100%; margin-top: 15px; }
 
     @media print {
       body > * { display:none !important; }
@@ -148,8 +157,30 @@
       <button class="btn-top" id="historyBtn" onclick="toggleHistory()">📂 Istoric (0)</button>
       <button class="btn-top" id="langBtn" onclick="toggleLang()">EN</button>
       <button class="btn-top" id="settingsBtn" onclick="toggleSettings()">⚙️ Setări</button>
+      <button class="btn-top btn-pro-lic" id="licBtn" onclick="showLicensePopup()">🔑 Licență PRO</button>
     </div>
   </header>
+
+  <!-- POP-UP LICENTA -->
+  <div id="licenseModal" class="modal-overlay">
+    <div class="modal-box">
+      <div id="licModalFreeView">
+        <h2 class="modal-title">🔑 Activare Licență PRO</h2>
+        <p class="modal-desc">Introdu cheia de licență primită pentru a debloca funcțiile avansate (Import G-Code, Logo PDF etc).</p>
+        <input type="text" id="licKeyInput" class="modal-input" placeholder="Ex: VRG-PRO-2024" />
+        <div class="modal-btns">
+          <button class="btn-modal btn-modal-cancel" onclick="closeLicensePopup()">Anulează</button>
+          <button class="btn-modal btn-modal-submit" onclick="verifyLicenseKey()">Activează</button>
+        </div>
+      </div>
+      <div id="licModalProView" style="display: none;">
+        <h2 class="modal-title" style="color: var(--pro-color);">✅ Licență PRO Activă</h2>
+        <p class="modal-desc">Mulțumim pentru susținere! Ai acces la toate funcțiile avansate.</p>
+        <!-- Butonul de deconectare este vizibil doar pentru tine, ca să poți testa modul FREE -->
+        <button class="btn-modal-logout" onclick="deactivatePro()">Deconectează (Testare FREE)</button>
+      </div>
+    </div>
+  </div>
 
   <!-- SETTINGS PANEL -->
   <div class="card no-print" id="settingsPanel">
@@ -273,11 +304,6 @@
     </div>
   </div>
 
-  <div class="no-print" style="text-align: center;">
-    <button class="btn-test-pro" id="btnActivatePro" onclick="promptProKey()">🔑 Introdu Cheie PRO</button>
-    <button class="btn-reset-pro" id="btnDeactivatePro" onclick="deactivatePro()">Deconectează PRO (Test FREE)</button>
-  </div>
-
   <div class="bmc-footer no-print">
     <p class="bmc-text" id="lblBmcFooter">Calculatoarele te ajută să îți crești afacerea 3D?</p>
     <a class="btn-bmc" id="btnBmcFooter" href="https://buymeacoffee.com/VRG.FAV" target="_blank" rel="noopener noreferrer">☕ Susține proiectul (5€)</a>
@@ -308,7 +334,6 @@
   <div id="toast"></div>
 
   <script>
-    // AICI ESTE LEGATURA CU CLOUDFLARE WORKERS
     const CLOUDFLARE_WORKER_URL = "https://3d-print-quote.3dquote.workers.dev/api/check"; 
     let isPro = localStorage.getItem("calc3d_is_pro") === "true";
 
@@ -419,7 +444,6 @@
       updateUIMode();
       loadDraftState();
       
-      // Adaugă un singur rând doar dacă nu există deja
       if (document.querySelectorAll("#layersContainer .layer-row").length === 0) {
           addLayer(0, "", "");
       } else {
@@ -437,27 +461,55 @@
     }
 
     // ==========================================
-    // LOGICA DE SECURITATE (FREE vs PRO) PRIN CLOUDFLARE
+    // LOGICA DE POP-UP PENTRU LICENTA
     // ==========================================
-    async function promptProKey() {
-      const key = prompt("Introdu cheia de licență PRO:");
-      if (key === null || key.trim() === "") return;
+    function showLicensePopup() {
+      document.getElementById("licenseModal").style.display = "flex";
+      if (isPro) {
+        document.getElementById("licModalFreeView").style.display = "none";
+        document.getElementById("licModalProView").style.display = "block";
+      } else {
+        document.getElementById("licModalFreeView").style.display = "block";
+        document.getElementById("licModalProView").style.display = "none";
+        document.getElementById("licKeyInput").value = "";
+      }
+    }
+
+    function closeLicensePopup() {
+      document.getElementById("licenseModal").style.display = "none";
+    }
+
+    async function verifyLicenseKey() {
+      const key = document.getElementById("licKeyInput").value.trim();
+      if (!key) {
+        alert("Te rog introdu o cheie!");
+        return;
+      }
+
+      const btn = document.querySelector(".btn-modal-submit");
+      const originalText = btn.textContent;
+      btn.textContent = "Se verifică...";
+      btn.disabled = true;
 
       try {
-        const response = await fetch(`${CLOUDFLARE_WORKER_URL}?key=${encodeURIComponent(key.trim())}`);
+        const response = await fetch(`${CLOUDFLARE_WORKER_URL}?key=${encodeURIComponent(key)}`);
         const data = await response.json();
 
         if (data.valid) {
           isPro = true;
           localStorage.setItem("calc3d_is_pro", "true");
-          localStorage.setItem("calc3d_pro_key", key.trim());
+          localStorage.setItem("calc3d_pro_key", key);
           updateUIMode();
+          closeLicensePopup();
           showToast("Licență PRO activată cu succes!");
         } else {
-          alert("Cheie incorectă!");
+          alert("Cheie incorectă! Te rog verifică datele.");
         }
       } catch (err) {
         alert("Nu s-a putut verifica licența. Verifică conexiunea la internet.");
+      } finally {
+        btn.textContent = originalText;
+        btn.disabled = false;
       }
     }
 
@@ -465,24 +517,34 @@
       isPro = false;
       localStorage.setItem("calc3d_is_pro", "false");
       updateUIMode();
+      closeLicensePopup();
       showToast("Ai trecut pe modul FREE.");
     }
 
     function updateUIMode() {
+      const licBtn = document.getElementById("licBtn");
       if (isPro) {
         document.getElementById("badgeStatusFree").style.display = "none";
         document.getElementById("badgeStatusPro").style.display = "inline-block";
         document.getElementById("gcodeLocked").style.display = "none";
         document.getElementById("gcodeUnlocked").style.display = "block";
-        document.getElementById("btnActivatePro").style.display = "none";
-        document.getElementById("btnDeactivatePro").style.display = "block";
+        
+        // Actualizam butonul de licenta
+        licBtn.textContent = "✅ Licență PRO Activă";
+        licBtn.style.color = "var(--accent)";
+        licBtn.style.borderColor = "var(--accent)";
+        licBtn.style.background = "var(--accent-soft)";
       } else {
         document.getElementById("badgeStatusFree").style.display = "inline-block";
         document.getElementById("badgeStatusPro").style.display = "none";
         document.getElementById("gcodeLocked").style.display = "block";
         document.getElementById("gcodeUnlocked").style.display = "none";
-        document.getElementById("btnActivatePro").style.display = "block";
-        document.getElementById("btnDeactivatePro").style.display = "none";
+        
+        // Resetam butonul de licenta
+        licBtn.textContent = "🔑 Licență PRO";
+        licBtn.style.color = "var(--pro-color)";
+        licBtn.style.borderColor = "var(--pro-color)";
+        licBtn.style.background = "var(--pro-bg)";
       }
     }
 
@@ -899,9 +961,6 @@
       } catch (e) { console.error("Eroare incarcare draft", e); }
     }
 
-    // ==========================================
-    // LOGICA DE CALCUL AVANSATA (Energy Model)
-    // ==========================================
     function calculate() {
       saveDraftState();
       const t = I18N[config.lang];
@@ -937,11 +996,10 @@
       const totalGramsPerUnit = gramsLayers + gramsWaste;
       const costMaterialPerUnit = (totalGramsPerUnit / 1000) * matConf.priceKg;
       
-      // NOUL MODEL DE ENERGIE (Energy Model)
-      const warmupHours = 5 / 60; // 5 minute
-      let printFactor = 0.25; // 25% default (PLA, PETG, TPU)
+      const warmupHours = 5 / 60; 
+      let printFactor = 0.25; 
       if (mat.includes('ABS') || mat.includes('ASA') || mat.includes('PC')) {
-        printFactor = 0.45; // 45% pentru ABS/ASA/PC
+        printFactor = 0.45;
       }
 
       const peakKw = printerConf.maxWatts / 1000;
@@ -1114,7 +1172,6 @@
       calculate();
     }
 
-    // FIX PENTRU PRINT ÎN APK
     function printQuote() {
       if (window.AndroidApp && typeof window.AndroidApp.printPage === "function") {
         window.AndroidApp.printPage();
