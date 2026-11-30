@@ -366,7 +366,8 @@
 
   <script>
     const CLOUDFLARE_WORKER_URL = "https://3d-print-quote.3dquote.workers.dev/api/check"; 
-    let isPro = localStorage.getItem("calc3d_is_pro") === "true";
+    let isPro = false;
+    let isRestoringDraft = false;
 
     const STORAGE_KEY = "calc3d_pro_v2_fixed";
     const HISTORY_KEY = "calc3d_pro_history_v2_fixed";
