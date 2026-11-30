@@ -467,21 +467,24 @@
     let layerCount = 0;
     let lastCalcData = {};
 
-    function init() {
-      populatePrinterSelect();
-      populateMaterialSelect();
-      applyLanguage();
-      renderSettings();
-      updateHistoryBadge();
-      updateUIMode();
-      loadDraftState();
-      
-      if (document.querySelectorAll("#layersContainer .layer-row").length === 0) {
-          addLayer(0, "", "");
-      } else {
-          calculate();
-      }
-    }
+    async function init() {
+  populatePrinterSelect();
+  populateMaterialSelect();
+  applyLanguage();
+  renderSettings();
+  updateHistoryBadge();
+
+  loadDraftState();
+
+  if (document.querySelectorAll("#layersContainer .layer-row").length === 0) {
+    addLayer(0, "", "");
+  } else {
+    calculate();
+  }
+
+  await restoreProLicense();
+  updateUIMode();
+}
 
     function showToast(msg) {
       if (window.AndroidApp && typeof window.AndroidApp.showToast === "function") window.AndroidApp.showToast(msg);
