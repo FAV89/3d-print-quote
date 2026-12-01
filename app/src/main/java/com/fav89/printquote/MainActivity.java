@@ -75,11 +75,6 @@ wv.setWebChromeClient(
 
             MainActivity.this.filePathCallback =
                     filePathCallback;
-            Toast.makeText(
-        MainActivity.this,
-        "FILE PICKER",
-        Toast.LENGTH_LONG
-).show();
 
             Intent intent =
         new Intent(Intent.ACTION_OPEN_DOCUMENT);
