@@ -746,15 +746,12 @@ if (!response.ok) throw new Error(`HTTP ${response.status}`);
       }
 
       if (grams > 0) {
-  const container = document.getElementById("layersContainer");
-  container.replaceChildren();
-  layerCount = 0;
-  addLayer(0, Math.round(grams), "");
-  statusMsg += `${Math.round(grams)}g, `;
-}
-
-    statusMsg += `${Math.round(grams)}g, `;
-}
+        const container = document.getElementById("layersContainer");
+        container.replaceChildren();
+        layerCount = 0;
+        addLayer(0, Math.round(grams), "");
+        statusMsg += `${Math.round(grams)}g, `;
+      }
 
       if (timeInSeconds === 0 && grams === 0) {
         statusEl.innerHTML = "❌ Nu am găsit datele.<br><span style='font-size:0.65rem;color:var(--muted)'>Fișierul nu conține informațiile standard.</span>";
