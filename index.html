@@ -513,7 +513,38 @@
     function closeLicensePopup() {
       document.getElementById("licenseModal").style.display = "none";
     }
+async function restoreProLicense() {
+  const savedKey = localStorage.getItem("calc3d_pro_key");
+  if (!savedKey) {
+    isPro = false;
+    localStorage.setItem("calc3d_is_pro", "false");
+    return;
+  }
 
+  try {
+    const response = await fetch(CLOUDFLARE_WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      cache: "no-store",
+      body: JSON.stringify({ key: savedKey })
+    });
+
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+
+    isPro = data.valid === true;
+    localStorage.setItem("calc3d_is_pro", String(isPro));
+
+    if (!isPro) {
+      localStorage.removeItem("calc3d_pro_key");
+    }
+  } catch (error) {
+    // Fail closed: dacă serverul nu poate valida cheia, PRO rămâne blocat.
+    isPro = false;
+    localStorage.setItem("calc3d_is_pro", "false");
+    console.error("Verificarea licenței PRO a eșuat:", error);
+  }
+}
     async function verifyLicenseKey() {
       const key = document.getElementById("licKeyInput").value.trim();
       if (!key) {
@@ -527,7 +558,13 @@
       btn.disabled = true;
 
       try {
-        const response = await fetch(`${CLOUDFLARE_WORKER_URL}?key=${encodeURIComponent(key)}`);
+        const response = await fetch(CLOUDFLARE_WORKER_URL, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  cache: "no-store",
+  body: JSON.stringify({ key })
+});
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
 
         if (data.valid) {
@@ -549,12 +586,13 @@
     }
 
     function deactivatePro() {
-      isPro = false;
-      localStorage.setItem("calc3d_is_pro", "false");
-      updateUIMode();
-      closeLicensePopup();
-      showToast("Ai trecut pe modul FREE.");
-    }
+  isPro = false;
+  localStorage.setItem("calc3d_is_pro", "false");
+  localStorage.removeItem("calc3d_pro_key");
+  updateUIMode();
+  closeLicensePopup();
+  showToast("Ai trecut pe modul FREE.");
+}
 
     function updateUIMode() {
       const licBtn = document.getElementById("licBtn");
@@ -595,6 +633,13 @@
       if (!isPro) { showToast("Această funcție necesită PRO!"); clearFileInput(); return; }
       const file = event.target.files[0];
       if (!file) return;
+      if (file.size > 50 * 1024 * 1024) {
+  const statusEl = document.getElementById("gcodeStatus");
+  statusEl.textContent = "❌ Fișierul depășește limita de 50 MB.";
+  statusEl.style.color = "var(--danger)";
+  clearFileInput();
+  return;
+}
 
       const statusEl = document.getElementById("gcodeStatus");
       statusEl.textContent = "Se citește fișierul...";
@@ -701,14 +746,12 @@
       }
 
       if (grams > 0) {
-
-    const firstLayer =
-        document.querySelector(".layer-grams");
-
-    if (firstLayer) {
-        firstLayer.value =
-            Math.round(grams);
-    }
+  const container = document.getElementById("layersContainer");
+  container.replaceChildren();
+  layerCount = 0;
+  addLayer(0, Math.round(grams), "");
+  statusMsg += `${Math.round(grams)}g, `;
+}
 
     statusMsg += `${Math.round(grams)}g, `;
 }
@@ -983,29 +1026,48 @@
     }
 
     function loadDraftState() {
-      const draftStr = localStorage.getItem(DRAFT_KEY);
-      if (!draftStr) return;
-      try {
-        const draft = JSON.parse(draftStr);
-        if (draft.projectName) document.getElementById("projectName").value = draft.projectName;
-        if (draft.projectQty) document.getElementById("projectQty").value = draft.projectQty;
-        if (draft.printerSelect) document.getElementById("printerSelect").value = draft.printerSelect;
-        if (draft.materialSelect) document.getElementById("materialSelect").value = draft.materialSelect;
-        if (draft.printHours) document.getElementById("printHours").value = draft.printHours;
-        if (draft.printMinutes) document.getElementById("printMinutes").value = draft.printMinutes;
-        document.getElementById("tvaToggle").checked = draft.tvaToggle || false;
-        if (draft.tvaRate) document.getElementById("tvaRate").value = draft.tvaRate;
+  const draftStr = localStorage.getItem(DRAFT_KEY);
+  if (!draftStr) return;
 
-        if (draft.layers && draft.layers.length > 0) {
-          document.getElementById("layersContainer").innerHTML = "";
-          layerCount = 0;
-          draft.layers.forEach(l => { addLayer(parseInt(l.colorIdx) || 0, l.grams, l.waste); });
-        }
-      } catch (e) { console.error("Eroare incarcare draft", e); }
-    }
+  try {
+    const draft = JSON.parse(draftStr);
+    if (!draft || typeof draft !== "object") return;
+
+    isRestoringDraft = true;
+
+    document.getElementById("projectName").value = draft.projectName ?? "";
+    document.getElementById("projectQty").value = draft.projectQty ?? "1";
+
+    if (draft.printerSelect) document.getElementById("printerSelect").value = draft.printerSelect;
+    if (draft.materialSelect) document.getElementById("materialSelect").value = draft.materialSelect;
+
+    document.getElementById("printHours").value = draft.printHours ?? "";
+    document.getElementById("printMinutes").value = draft.printMinutes ?? "";
+    document.getElementById("tvaToggle").checked = draft.tvaToggle === true;
+    document.getElementById("tvaRate").value = draft.tvaRate ?? "21";
+
+    const container = document.getElementById("layersContainer");
+    container.replaceChildren();
+    layerCount = 0;
+
+    const layers = Array.isArray(draft.layers) ? draft.layers : [];
+    layers.forEach(layer => {
+      addLayer(
+        Number.parseInt(layer.colorIdx, 10) || 0,
+        layer.grams ?? "",
+        layer.waste ?? ""
+      );
+    });
+  } catch (error) {
+    console.error("Eroare la încărcarea draftului:", error);
+  } finally {
+    isRestoringDraft = false;
+  }
+}
 
     function calculate() {
       saveDraftState();
+      if (isRestoringDraft) return;
       const t = I18N[config.lang];
       const projectName = document.getElementById("projectName").value.trim();
       const qty = Math.max(1, parseInt(document.getElementById("projectQty").value) || 1);
@@ -1079,7 +1141,10 @@
       const unitPrice = finalPriceTotal / qty;
 
       document.getElementById("resTotalGrams").textContent = `${totalGramsPerUnit * qty} g`; 
-      document.getElementById("resTotalTime").textContent = `${h * qty}h ${m * qty}m`; 
+      const totalMinutes = (h * 60 + m) * qty;
+const totalHours = Math.floor(totalMinutes / 60);
+const remainingMinutes = totalMinutes % 60;
+document.getElementById("resTotalTime").textContent = `${totalHours}h ${remainingMinutes}m`;
       document.getElementById("resProdCost").textContent = `${costProductionTotal.toFixed(2)} ${config.currency}`;
       document.getElementById("resLaborCost").textContent = `${laborCost.toFixed(2)} ${config.currency}`;
       document.getElementById("resBaseOffer").textContent = `${baseOfferTotal.toFixed(2)} ${config.currency}`;
@@ -1126,26 +1191,75 @@
     }
 
     function renderHistory() {
-      const t = I18N[config.lang];
-      const list = document.getElementById("historyList");
-      if (historyData.length === 0) {
-        list.innerHTML = `<p style="color:var(--muted);font-size:0.86rem;text-align:center;padding:10px;">${t.historyEmpty}</p>`;
-        return;
-      }
-      list.innerHTML = historyData.map(h => `
-        <div class="history-item">
-          <div class="history-info">
-            <div class="history-title">${h.projectName || (config.lang === "ro" ? "Fara nume" : "Untitled")}</div>
-            <div class="history-meta">${h.date} - ${h.qty} ${t.unitSuffix}</div>
-          </div>
-          <div class="history-price">${h.finalPrice.toFixed(2)} ${h.currency}</div>
-          <div class="history-btns">
-            <button class="btn-mini" onclick="loadQuote(${h.id})">${t.loadBtn}</button>
-            <button class="btn-mini btn-mini-del" onclick="deleteQuote(${h.id})">X</button>
-          </div>
-        </div>`).join("");
-    }
+  const t = I18N[config.lang];
+  const list = document.getElementById("historyList");
+  list.replaceChildren();
 
+  if (!historyData.length) {
+    const empty = document.createElement("p");
+    empty.style.cssText = "color:var(--muted);font-size:0.86rem;text-align:center;padding:10px;";
+    empty.textContent = t.historyEmpty;
+    list.appendChild(empty);
+    return;
+  }
+
+  historyData.forEach(quote => {
+    const item = document.createElement("div");
+    item.className = "history-item";
+
+    const info = document.createElement("div");
+    info.className = "history-info";
+
+    const title = document.createElement("div");
+    title.className = "history-title";
+    title.textContent = quote.projectName || (config.lang === "ro" ? "Fără nume" : "Untitled");
+
+    const meta = document.createElement("div");
+    meta.className = "history-meta";
+    meta.textContent = `${quote.date || ""} - ${quote.qty || 1} ${t.unitSuffix}`;
+
+    const price = document.createElement("div");
+    price.className = "history-price";
+    const amount = Number(quote.finalPrice);
+    price.textContent = `${Number.isFinite(amount) ? amount.toFixed(2) : "0.00"} ${quote.currency || config.currency}`;
+
+    const buttons = document.createElement("div");
+    buttons.className = "history-btns";
+
+    const loadButton = document.createElement("button");
+    loadButton.className = "btn-mini";
+    loadButton.textContent = t.loadBtn;
+    loadButton.addEventListener("click", () => loadQuote(quote.id));
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "btn-mini btn-mini-del";
+    deleteButton.textContent = "X";
+    deleteButton.setAttribute("aria-label", config.lang === "ro" ? "Șterge oferta" : "Delete quote");
+    deleteButton.addEventListener("click", () => deleteQuote(quote.id));
+
+    info.append(title, meta);
+    buttons.append(loadButton, deleteButton);
+    item.append(info, price, buttons);
+    list.appendChild(item);
+  });
+}
+function getQuoteFormSnapshot() {
+  return {
+    projectName: document.getElementById("projectName").value,
+    qty: Math.max(1, parseInt(document.getElementById("projectQty").value, 10) || 1),
+    printerName: document.getElementById("printerSelect").value,
+    matName: document.getElementById("materialSelect").value,
+    printHours: document.getElementById("printHours").value,
+    printMinutes: document.getElementById("printMinutes").value,
+    tvaActive: document.getElementById("tvaToggle").checked,
+    tvaRate: document.getElementById("tvaRate").value,
+    layers: Array.from(document.querySelectorAll("#layersContainer .layer-row")).map(row => ({
+      colorIdx: row.querySelector(".layer-color").value,
+      grams: row.querySelector(".layer-grams").value,
+      waste: row.querySelector(".layer-waste").value
+    }))
+  };
+}
     function saveQuote() {
       const t = I18N[config.lang];
       if (!lastCalcData.finalPrice) return;
@@ -1162,22 +1276,53 @@
     }
 
     function loadQuote(id) {
-      const h = historyData.find(x => x.id === id);
-      if (!h) return;
-      document.getElementById("projectName").value = h.projectName || "";
-      document.getElementById("projectQty").value = h.qty || 1;
-      document.getElementById("printerSelect").value = h.printerName;
-      document.getElementById("materialSelect").value = h.matName;
-      document.getElementById("printHours").value = Math.floor(h.totalHoursDecimal / h.qty);
-      document.getElementById("printMinutes").value = Math.round(((h.totalHoursDecimal / h.qty) % 1) * 60);
-      
-      document.getElementById("layersContainer").innerHTML = "";
-      layerCount = 0;
-      addLayer(0, "", ""); 
-      
-      toggleHistory();
-      calculate();
+  const quote = historyData.find(item => item.id === id);
+  if (!quote) return;
+
+  document.getElementById("projectName").value = quote.projectName || "";
+  document.getElementById("projectQty").value = quote.qty || 1;
+  document.getElementById("printerSelect").value = quote.printerName || "";
+  document.getElementById("materialSelect").value = quote.matName || "";
+
+  const snapshot = quote.formSnapshot;
+
+  if (snapshot) {
+    document.getElementById("printHours").value = snapshot.printHours ?? "";
+    document.getElementById("printMinutes").value = snapshot.printMinutes ?? "";
+    document.getElementById("tvaToggle").checked = snapshot.tvaActive === true;
+    document.getElementById("tvaRate").value = snapshot.tvaRate ?? quote.tvaRate ?? "21";
+
+    const container = document.getElementById("layersContainer");
+    container.replaceChildren();
+    layerCount = 0;
+
+    const layers = Array.isArray(snapshot.layers) ? snapshot.layers : [];
+    if (layers.length) {
+      layers.forEach(layer => addLayer(
+        Number.parseInt(layer.colorIdx, 10) || 0,
+        layer.grams ?? "",
+        layer.waste ?? ""
+      ));
+    } else {
+      addLayer(0, "", "");
     }
+  } else {
+    // Compatibilitate cu ofertele salvate în versiuni mai vechi.
+    const qty = Math.max(1, Number(quote.qty) || 1);
+    const totalMinutes = Math.round((Number(quote.totalHoursDecimal) || 0) * 60 / qty);
+    document.getElementById("printHours").value = Math.floor(totalMinutes / 60);
+    document.getElementById("printMinutes").value = totalMinutes % 60;
+    document.getElementById("tvaToggle").checked = quote.tvaActive === true;
+    document.getElementById("tvaRate").value = quote.tvaRate || "21";
+
+    document.getElementById("layersContainer").replaceChildren();
+    layerCount = 0;
+    addLayer(0, "", "");
+  }
+
+  toggleHistory();
+  calculate();
+}
 
     function deleteQuote(id) {
       historyData = historyData.filter(x => x.id !== id);
