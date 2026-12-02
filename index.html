@@ -1036,15 +1036,19 @@ async function restoreProLicense() {
       calculate();
     }
 
-    function applyLanguage() {
+   function applyLanguage() {
       const t = I18N[config.lang];
+
+      const setText = (id, txt) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
       document.getElementById("langBtn").textContent = config.lang === "ro" ? "EN" : "RO";
-     document.getElementById("settingsBtn").textContent = t.settingsBtn;
-  setText("licBtn", t.licButton);
-updateHistoryBadge();
-      
-      const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setText("settingsBtn", t.settingsBtn);
       setText("licBtn", t.licButton);
+
+      updateHistoryBadge();
       
       setText("lblHistoryTitle", t.historyTitle);
       setText("lblSettingsTitle", t.settingsTitle);
