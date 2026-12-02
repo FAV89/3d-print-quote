@@ -119,7 +119,12 @@ public class MainActivity extends Activity {
         }
     }
 
-    public class AndroidBridge {
+       public class AndroidBridge {
+        @JavascriptInterface
+        public String getDeviceId() {
+            return Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
+        }
+
         @JavascriptInterface
         public void printPage() {
             runOnUiThread(new Runnable() {
@@ -133,6 +138,8 @@ public class MainActivity extends Activity {
                 }
             });
         }
+        // ... restul metodelor tale (showToast, saveTextFile, saveBase64File) rămân la fel
+
 
         @JavascriptInterface
         public void showToast(final String msg) {
