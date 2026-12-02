@@ -577,38 +577,59 @@
     function closeLicensePopup() {
       document.getElementById("licenseModal").style.display = "none";
     }
+
 async function restoreProLicense() {
   const savedKey = localStorage.getItem("calc3d_pro_key");
+
   if (!savedKey) {
     isPro = false;
     localStorage.setItem("calc3d_is_pro", "false");
     return;
   }
 
+  const deviceId = getOrCreateDeviceId();
+
   try {
-    const response = await fetch(CLOUDFLARE_WORKER_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      cache: "no-store",
-      body: JSON.stringify({ key: savedKey })
+    const url = new URL(
+      "https://3d-print-quote.3dquote.workers.dev/api/check"
+    );
+
+    url.searchParams.set("key", savedKey);
+    url.searchParams.set("deviceId", deviceId);
+
+    const response = await fetch(url.toString(), {
+      method: "GET",
+      cache: "no-store"
     });
 
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
     const data = await response.json();
 
-    isPro = data.valid === true;
-    localStorage.setItem("calc3d_is_pro", String(isPro));
+    if (data.valid === true) {
+      isPro = true;
+      localStorage.setItem("calc3d_is_pro", "true");
 
-    if (!isPro) {
-      localStorage.removeItem("calc3d_pro_key");
+      if (data.name) {
+        localStorage.setItem("calc3d_pro_name", data.name);
+      }
+    } else {
+      isPro = false;
+      localStorage.setItem("calc3d_is_pro", "false");
+      console.error("Licența nu a fost validată.");
     }
+
   } catch (error) {
-    // Fail closed: dacă serverul nu poate valida cheia, PRO rămâne blocat.
     isPro = false;
     localStorage.setItem("calc3d_is_pro", "false");
-    console.error("Verificarea licenței PRO a eșuat:", error);
+    console.error("Eroare la restaurarea licenței:", error);
   }
+
+  updateUIMode();
 }
+
     async function verifyLicenseKey() {
   const name = document.getElementById("licNameInput").value.trim();
   const key = document.getElementById("licKeyInput").value.trim();
