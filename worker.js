@@ -89,6 +89,51 @@ if (request.method === "OPTIONS") {
       }
     }
 
+
+    // === ADMIN - ELIMINARE UN SINGUR DISPOZITIV ===
+if (url.pathname === "/api/admin/remove-device") {
+  const secret = url.searchParams.get("secret");
+  const key = url.searchParams.get("key");
+  const deviceId = url.searchParams.get("deviceId");
+
+  if (secret !== env.ADMIN_SECRET) {
+    return new Response(JSON.stringify({
+      valid: false,
+      error: "Acces interzis."
+    }), { headers: cors });
+  }
+
+  if (!key || !deviceId) {
+    return new Response(JSON.stringify({
+      valid: false,
+      error: "Lipsește cheia sau ID-ul dispozitivului."
+    }), { headers: cors });
+  }
+
+  const licenseData = await env.LICENSES_KV.get(key);
+
+  if (!licenseData) {
+    return new Response(JSON.stringify({
+      valid: false,
+      error: "Licența nu există."
+    }), { headers: cors });
+  }
+
+  const license = JSON.parse(licenseData);
+
+  license.devices = (license.devices || []).filter(
+    id => id !== deviceId
+  );
+
+  await env.LICENSES_KV.put(key, JSON.stringify(license));
+
+  return new Response(JSON.stringify({
+    valid: true,
+    message: "Dispozitiv eliminat.",
+    remainingDevices: license.devices.length
+  }), { headers: cors });
+}
+    
     // === 3. ADMIN - RESET DEVICES (protejat cu secret) ===
     // Exemplu: https://3d-print-quote.3dquote.workers.dev/api/admin/reset?secret=PAROLA_TA&key=FAV-PRO-160J-267G
     if (url.pathname === "/api/admin/reset") {
