@@ -620,16 +620,19 @@ en: {
     // ==========================================
     // LOGICA DE POP-UP PENTRU LICENTA
     // ==========================================
-    function showLicensePopup() {
+    
+function showLicensePopup() {
+  const t = I18N[config.lang];
   document.getElementById("licenseModal").style.display = "flex";
   if (isPro) {
     document.getElementById("licModalFreeView").style.display = "none";
     document.getElementById("licModalProView").style.display = "block";
-    
     const savedName = localStorage.getItem("calc3d_pro_name") || "utilizator";
     const devicesInfo = localStorage.getItem("calc3d_pro_devices") || "-";
-    document.getElementById("licProWelcome").textContent = `Bun venit, ${savedName}! Ai acces la toate funcțiile avansate.`;
-    document.getElementById("licDeviceInfo").textContent = `Dispozitive folosite: ${devicesInfo}`;
+    document.getElementById("licProWelcome").textContent =
+      t.licWelcome.replace("{name}", savedName);
+    document.getElementById("licDeviceInfo").textContent =
+      t.licDevices.replace("{devices}", devicesInfo);
   } else {
     document.getElementById("licModalFreeView").style.display = "block";
     document.getElementById("licModalProView").style.display = "none";
@@ -637,6 +640,7 @@ en: {
     document.getElementById("licNameInput").value = "";
   }
 }
+
 
 
     function closeLicensePopup() {
