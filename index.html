@@ -198,8 +198,8 @@
  <div class="modal-box">
     <button type="button" class="modal-close" onclick="closeLicensePopup()" aria-label="Close">×</button>
     <div id="licModalFreeView">
-     <h2 class="modal-title" id="licProTitle" style="color: var(--pro-color);">✅ Licență PRO Activă</h2>
-      <p class="modal-desc" id="licModalDesc">Introdu numele tău și cheia de licență primită la donație</p>
+    <h2 class="modal-title" id="licModalTitle">🔑 Activare Licență PRO</h2>
+      <p class="modal-desc" id="licModalDesc">Introdu numele tău și cheia de licență primită la donație.</p>
       
       <label id="licNameLabel" style="text-align:left; display:block; font-size:0.8rem; margin-bottom:4px;">Nume / Poreclă</label>
       <input type="text" id="licNameInput" class="modal-input" placeholder="Ex: Ion Popescu" />
@@ -219,7 +219,7 @@
     </div>
     
     <div id="licModalProView" style="display: none;">
-      <h2 class="modal-title" style="color: var(--pro-color);">✅ Licență PRO Activă</h2>
+      <h2 class="modal-title" id="licProTitle" style="color: var(--pro-color);">✅ Licență PRO Activă</h2>
       <p class="modal-desc" id="licProWelcome">Mulțumim pentru susținere! Ai acces la toate funcțiile avansate.</p>
       <p class="modal-desc" id="licDeviceInfo" style="font-size:0.75rem; margin-top:8px;"></p>
       <button id="licLogoutBtn" class="btn-modal-logout" onclick="deactivatePro()">Deconectează (Testare FREE)</button>
@@ -432,7 +432,7 @@ ro: {
     proImportLabel: "Importă fișier (.gcode, .gcode.3mf)",
     proChooseFile: "Alege fișier 3D",
     licTitle: "🔑 Activare Licență PRO",
-    licDesc: "Introdu numele tău și cheia de licență primită la achiziție.",
+    licDesc: "Introdu numele tău și cheia de licență primită la donație.",
     licName: "Nume / Poreclă",
     licKey: "Cheie Licență PRO",
     licCancel: "Anulează",
@@ -478,7 +478,7 @@ en: {
     proImportLabel: "Import file (.gcode, .gcode.3mf)",
     proChooseFile: "Choose 3D file",
     licTitle: "🔑 Activate PRO License",
-    licDesc: "Enter your name and the license key you received with your purchase.",
+    licDesc: "Enter your name and the license key received with your donation.",
     licName: "Name / Nickname",
     licKey: "PRO License Key",
     licCancel: "Cancel",
