@@ -42,23 +42,68 @@ public class MainActivity extends Activity {
 
         wv.addJavascriptInterface(new AndroidBridge(), "AndroidApp");
 
-        wv.setWebViewClient(new WebViewClient() {
-            @Override
-            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                String url = request.getUrl().toString();
-                if (url.startsWith("http://") || url.startsWith("https://")) {
-                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-                    startActivity(intent);
-                    return true;
-                }
-                return false;
-            }
-            webView.setWebViewClient(new WebViewClient() {
+       wv.setWebViewClient(new WebViewClient() {
+
     @Override
     public void onPageFinished(WebView view, String url) {
         super.onPageFinished(view, url);
-        String androidId = Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
-        view.evaluateJavascript("window.NATIVE_DEVICE_ID = '" + androidId + "';", null);
+
+        String androidId =
+                Settings.Secure.getString(
+                        getContentResolver(),
+                        Settings.Secure.ANDROID_ID
+                );
+
+        view.evaluateJavascript(
+                "window.NATIVE_DEVICE_ID='" +
+                        androidId +
+                        "';",
+                null
+        );
+    }
+
+    @Override
+    public boolean shouldOverrideUrlLoading(
+            WebView view,
+            WebResourceRequest request) {
+
+        String url = request.getUrl().toString();
+
+        if (url.startsWith("http://") ||
+                url.startsWith("https://")) {
+
+            Intent intent =
+                    new Intent(
+                            Intent.ACTION_VIEW,
+                            Uri.parse(url)
+                    );
+
+            startActivity(intent);
+            return true;
+        }
+
+        return false;
+    }
+
+    @Override
+    public boolean shouldOverrideUrlLoading(
+            WebView view,
+            String url) {
+
+        if (url.startsWith("http://") ||
+                url.startsWith("https://")) {
+
+            Intent intent =
+                    new Intent(
+                            Intent.ACTION_VIEW,
+                            Uri.parse(url)
+                    );
+
+            startActivity(intent);
+            return true;
+        }
+
+        return false;
     }
 });
 
