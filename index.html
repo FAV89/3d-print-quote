@@ -428,6 +428,7 @@ ro: {
     pNote: "Ofertă generată cu 3D Print Quote Pro. Valabilă 15 zile.",
     bmcFooter: "Aplicația îți este utilă? Susține dezvoltarea ei printr-o donație de 10 € și primește o cheie de activare PRO, cu acces la toate funcțiile avansate.",
     bmcBtn: "☕ Donează 10 € – Primește PRO",
+    licButton: "🔑 Licență PRO",
     toastWa: "Ofertă copiată pentru WhatsApp!", toastSaved: "Ofertă salvată în Istoric!", toastSettings: "Setări salvate!",
     gcodeLockedText: "este o funcție PRO. Economisește timp extrăgând automat datele din fișier.",
     proImportLabel: "Importă fișier (.gcode, .gcode.3mf)",
@@ -474,6 +475,7 @@ en: {
     pNote: "Quote generated with 3D Print Quote Pro. Valid for 15 days.",
     bmcFooter: "Is this app useful to you? Support its development with a €10 donation and receive a PRO activation key, unlocking all advanced features.",
     bmcBtn: "☕ Donate €10 – Get PRO",
+    licButton: "🔑 PRO License",
     toastWa: "Quote copied for WhatsApp!", toastSaved: "Quote saved to History!", toastSettings: "Settings saved!",
     gcodeLockedText: "is a PRO feature. Save time by automatically extracting data from your file.",
     proImportLabel: "Import file (.gcode, .gcode.3mf)",
@@ -1037,10 +1039,12 @@ async function restoreProLicense() {
     function applyLanguage() {
       const t = I18N[config.lang];
       document.getElementById("langBtn").textContent = config.lang === "ro" ? "EN" : "RO";
-      document.getElementById("settingsBtn").textContent = t.settingsBtn;
-      updateHistoryBadge();
+     document.getElementById("settingsBtn").textContent = t.settingsBtn;
+  setText("licBtn", t.licButton);
+updateHistoryBadge();
       
       const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setText("licBtn", t.licButton);
       
       setText("lblHistoryTitle", t.historyTitle);
       setText("lblSettingsTitle", t.settingsTitle);
