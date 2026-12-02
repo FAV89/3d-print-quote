@@ -470,43 +470,55 @@
     let layerCount = 0;
     let lastCalcData = {};
 
-    async function init() {
+        async function init() {
+      // 1. Citim starea salvată în telefon/browser la pornire!
+      const savedPro = localStorage.getItem("calc3d_is_pro") === "true";
+      const savedKey = localStorage.getItem("calc3d_pro_key");
+
+      if (savedPro && savedKey) {
+        isPro = true;
+      }
+
       async function silentCheckLicense() {
-  if (!isPro) return;
-  const key = localStorage.getItem("calc3d_pro_key");
-  if (!key) return;
+        if (!isPro) return;
+        const key = localStorage.getItem("calc3d_pro_key");
+        if (!key) return;
 
-  const lastCheck = parseInt(localStorage.getItem("calc3d_last_check") || "0");
-  const sevenDays = 7 * 24 * 60 * 60 * 1000;
-  if (Date.now() - lastCheck < sevenDays) return;
+        const lastCheck = parseInt(localStorage.getItem("calc3d_last_check") || "0");
+        const sevenDays = 7 * 24 * 60 * 60 * 1000;
+        if (Date.now() - lastCheck < sevenDays) return;
 
-  const deviceId = getOrCreateDeviceId();
-  try {
-    const response = await fetch(`https://3d-print-quote.3dquote.workers.dev/api/check?key=${encodeURIComponent(key)}&deviceId=${encodeURIComponent(deviceId)}`);
-    const data = await response.json();
-    
-    if (!data.valid) {
-      // Licența a fost revocată sau dispozitivul șters
-      isPro = false;
-      localStorage.setItem("calc3d_is_pro", "false");
-      updateUIMode();
-      showToast("Licența PRO a expirat sau a fost revocată.");
-    } else {
-      localStorage.setItem("calc3d_last_check", Date.now().toString());
-    }
-  } catch (err) {
-    // Dacă nu există internet, lăsăm utilizatorul să continue
-    console.log("Nu s-a putut verifica licența acum.");
-  }
-}
+        const deviceId = getOrCreateDeviceId();
+        try {
+          const response = await fetch(`https://3d-print-quote.3dquote.workers.dev/api/check?key=${encodeURIComponent(key)}&deviceId=${encodeURIComponent(deviceId)}`);
+          const data = await response.json();
+          
+          if (!data.valid) {
+            isPro = false;
+            localStorage.setItem("calc3d_is_pro", "false");
+            updateUIMode();
+            showToast("Licența PRO a expirat sau a fost revocată.");
+          } else {
+            localStorage.setItem("calc3d_last_check", Date.now().toString());
+          }
+        } catch (err) {
+          console.log("Nu s-a putut verifica licența acum.");
+        }
+      }
 
-  populatePrinterSelect();
-  populateMaterialSelect();
-  applyLanguage();
-  renderSettings();
-  updateHistoryBadge();
+      // 2. Actualizăm interfața imediat pe PRO (dacă era salvat) și verificăm în fundal
+      if (typeof updateUIMode === "function") {
+        updateUIMode();
+      }
+      silentCheckLicense();
 
-  loadDraftState();
+      populatePrinterSelect();
+      populateMaterialSelect();
+      applyLanguage();
+      renderSettings();
+      updateHistoryBadge();
+
+      loadDraftState();
 
   if (document.querySelectorAll("#layersContainer .layer-row").length === 0) {
     addLayer(0, "", "");
