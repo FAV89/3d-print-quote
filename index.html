@@ -31,7 +31,14 @@
     .header-actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .btn-top { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 10px; border-radius: 10px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: border-color 0.2s; display: flex; align-items: center; gap: 4px; }
     .btn-top:hover { border-color: var(--accent); }
-    .btn-pro-lic { background: var(--pro-bg); border: 1px solid var(--pro-color); color: var(--pro-color); font-weight: 700; }
+    .btn-pro-lic {
+    background: var(--pro-bg);
+    border: 1px solid var(--pro-color);
+    color: var(--pro-color);
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
     
     .card { background: var(--card); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-radius: 14px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--border); box-shadow: 0 6px 18px rgba(0,0,0,0.28); }
     .card-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #4ade80; margin: 0 0 10px 0; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
@@ -203,7 +210,11 @@
         <button class="btn-modal btn-modal-cancel" onclick="closeLicensePopup()">Anulează</button>
         <button class="btn-modal btn-modal-submit" onclick="verifyLicenseKey()">Activează</button>
       </div>
-      <p style="font-size:0.72rem; color: var(--muted); margin-top: 12px;">Nu ai o cheie? <a href="https://buymeacoffee.com/VRG.FAV" target="_blank" style="color: var(--pro-color);">Cumpără licență PRO (10€)</a></p>
+      <p style="font-size:0.72rem; color: var(--muted); margin-top: 12px;">
+  <a id="btnDonateModal" href="https://buymeacoffee.com/VRG.FAV" target="_blank" rel="noopener noreferrer" style="color: var(--pro-color);">
+    Nu ai o cheie? ☕ Donează 10 € și primește PRO
+  </a>
+</p>
     </div>
     
     <div id="licModalProView" style="display: none;">
@@ -339,8 +350,8 @@
   </div>
 
   <div class="bmc-footer no-print">
-    <p class="bmc-text" id="lblBmcFooter">Calculatoarele te ajută să îți crești afacerea 3D?</p>
-    <a class="btn-bmc" id="btnBmcFooter" href="https://buymeacoffee.com/VRG.FAV" target="_blank" rel="noopener noreferrer">☕ Susține proiectul (5€)</a>
+   <p class="bmc-text" id="lblBmcFooter">Aplicația îți este utilă? Susține dezvoltarea ei printr-o donație de 10 € și primește o cheie de activare PRO, cu acces la toate funcțiile avansate.</p>
+    <a class="btn-bmc" id="btnBmcFooter" href="https://buymeacoffee.com/VRG.FAV" target="_blank" rel="noopener noreferrer">☕ Susține proiectul (10€)</a>
   </div>
 
   <!-- PRINT SHEET -->
@@ -407,11 +418,13 @@
         resBase: "Valoare Ofertă (fără TVA):", finalPrice: "Preț de Vânzare",
         unitSuffix: "buc.", btnWa: "📋 WhatsApp", btnPrint: "🖨️ PDF / Print",
         btnSaveQuote: "⭐ Salvează", btnReset: "🔄 RESETEAZĂ CALCULUL",
+        modalDonate: "Nu ai o cheie? ☕ Donează 10 € și primește PRO",
         pTitle: "Ofertă Printare 3D", pLblProject: "Proiect / Piesă:", pLblQty: "Cantitate:",
         pLblPrinter: "Imprimantă:", pLblMat: "Material:", pLblColors: "Culori / Layere:",
         pLblNet: "Preț (fără TVA):", pLblUnit: "Preț / bucată:", pLblTotal: "Preț Final:",
         pNote: "Ofertă generată cu 3D Print Quote Pro. Valabilă 15 zile.",
-        bmcFooter: "Calculatoarele te ajută să îți crești afacerea 3D?", bmcBtn: "☕ Susține proiectul (5€)",
+        bmcFooter: "Aplicația îți este utilă? Susține dezvoltarea ei printr-o donație de 10 € și primește o cheie de activare PRO, cu acces la toate funcțiile avansate.",
+        bmcBtn: "☕ Donează 10 € – Primește PRO",
         toastWa: "Ofertă copiată pentru WhatsApp!", toastSaved: "Ofertă salvată în Istoric!", toastSettings: "Setări salvate!"
       },
       en: {
@@ -435,11 +448,13 @@
         resBase: "Quote Value (excl. VAT):", finalPrice: "Selling Price",
         unitSuffix: "pc.", btnWa: "📋 WhatsApp", btnPrint: "🖨️ PDF / Print",
         btnSaveQuote: "⭐ Save", btnReset: "🔄 RESET CALCULATION",
+        modalDonate: "Don't have a key? ☕ Donate €10 – Get PRO",
         pTitle: "3D Printing Quote", pLblProject: "Project / Part:", pLblQty: "Quantity:",
         pLblPrinter: "Printer:", pLblMat: "Material:", pLblColors: "Colors / Layers:",
         pLblNet: "Price (excl. VAT):", pLblUnit: "Price / unit:", pLblTotal: "Final Price:",
         pNote: "Quote generated with 3D Print Quote Pro. Valid for 15 days.",
-        bmcFooter: "Does this calculator help grow your 3D business?", bmcBtn: "☕ Support the project (5€)",
+        bmcFooter: "Is this app useful to you? Support its development with a €10 donation and receive a PRO activation key, unlocking all advanced features.",
+bmcBtn: "☕ Donate €10 – Get PRO",
         toastWa: "Quote copied for WhatsApp!", toastSaved: "Quote saved to History!", toastSettings: "Settings saved!"
       }
     };
@@ -1041,6 +1056,7 @@ async function restoreProLicense() {
       setText("pNote", t.pNote);
       setText("lblBmcFooter", t.bmcFooter);
       setText("btnBmcFooter", t.bmcBtn);
+      setText("btnDonateModal", t.modalDonate);
     }
 
     function renderSettings() {
