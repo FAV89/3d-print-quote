@@ -1,5 +1,5 @@
 package com.fav89.printquote;
-import android.provider.Settings;
+
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -9,16 +9,17 @@ import android.os.Environment;
 import android.print.PrintAttributes;
 import android.print.PrintDocumentAdapter;
 import android.print.PrintManager;
+import android.provider.Settings;
 import android.util.Base64;
 import android.webkit.DownloadListener;
 import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
-import android.webkit.ValueCallback;
-import android.webkit.WebChromeClient;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -42,71 +43,24 @@ public class MainActivity extends Activity {
 
         wv.addJavascriptInterface(new AndroidBridge(), "AndroidApp");
 
-       wv.setWebViewClient(new WebViewClient() {
+        wv.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                String androidId = Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
+                view.evaluateJavascript("window.NATIVE_DEVICE_ID = '" + androidId + "';", null);
+            }
 
-    @Override
-    public void onPageFinished(WebView view, String url) {
-        super.onPageFinished(view, url);
-
-        String androidId =
-                Settings.Secure.getString(
-                        getContentResolver(),
-                        Settings.Secure.ANDROID_ID
-                );
-
-        view.evaluateJavascript(
-                "window.NATIVE_DEVICE_ID='" +
-                        androidId +
-                        "';",
-                null
-        );
-    }
-
-    @Override
-    public boolean shouldOverrideUrlLoading(
-            WebView view,
-            WebResourceRequest request) {
-
-        String url = request.getUrl().toString();
-
-        if (url.startsWith("http://") ||
-                url.startsWith("https://")) {
-
-            Intent intent =
-                    new Intent(
-                            Intent.ACTION_VIEW,
-                            Uri.parse(url)
-                    );
-
-            startActivity(intent);
-            return true;
-        }
-
-        return false;
-    }
-
-    @Override
-    public boolean shouldOverrideUrlLoading(
-            WebView view,
-            String url) {
-
-        if (url.startsWith("http://") ||
-                url.startsWith("https://")) {
-
-            Intent intent =
-                    new Intent(
-                            Intent.ACTION_VIEW,
-                            Uri.parse(url)
-                    );
-
-            startActivity(intent);
-            return true;
-        }
-
-        return false;
-    }
-});
-
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                String url = request.getUrl().toString();
+                if (url.startsWith("http://") || url.startsWith("https://")) {
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                    startActivity(intent);
+                    return true;
+                }
+                return false;
+            }
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
@@ -118,37 +72,25 @@ public class MainActivity extends Activity {
                 return false;
             }
         });
-wv.setWebChromeClient(
-    new WebChromeClient() {
 
-        @Override
-        public boolean onShowFileChooser(
-                WebView webView,
-                ValueCallback<Uri[]> filePathCallback,
-                FileChooserParams fileChooserParams) {
+        wv.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(
+                    WebView webView,
+                    ValueCallback<Uri[]> filePathCallback,
+                    FileChooserParams fileChooserParams) {
 
-            MainActivity.this.filePathCallback =
-                    filePathCallback;
+                MainActivity.this.filePathCallback = filePathCallback;
 
-            Intent intent =
-        new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                intent.setType("*/*");
 
-intent.addCategory(
-        Intent.CATEGORY_OPENABLE
-);
+                startActivityForResult(intent, 1001);
+                return true;
+            }
+        });
 
-intent.setType("*/*");
-
-startActivityForResult(
-        intent,
-        1001
-);
-
-
-            return true;
-        }
-    }
-);
         wv.setDownloadListener(new DownloadListener() {
             @Override
             public void onDownloadStart(String url, String userAgent, String contentDisposition, String mimetype, long contentLength) {
@@ -161,40 +103,22 @@ startActivityForResult(
     }
 
     @Override
-protected void onActivityResult(
-        int requestCode,
-        int resultCode,
-        Intent data) {
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
 
-    super.onActivityResult(
-            requestCode,
-            resultCode,
-            data
-    );
+        if (requestCode == 1001) {
+            if (filePathCallback == null) return;
 
-    if (requestCode == 1001) {
+            Uri[] results = null;
+            if (resultCode == RESULT_OK && data != null && data.getData() != null) {
+                results = new Uri[]{ data.getData() };
+            }
 
-        if (filePathCallback == null)
-            return;
-
-        Uri[] results = null;
-
-        if (resultCode == RESULT_OK &&
-                data != null &&
-                data.getData() != null) {
-
-            results = new Uri[]{
-                    data.getData()
-            };
+            filePathCallback.onReceiveValue(results);
+            filePathCallback = null;
         }
-
-        filePathCallback.onReceiveValue(
-                results
-        );
-
-        filePathCallback = null;
     }
-}
+
     public class AndroidBridge {
         @JavascriptInterface
         public void printPage() {
@@ -209,6 +133,7 @@ protected void onActivityResult(
                 }
             });
         }
+
         @JavascriptInterface
         public void showToast(final String msg) {
             runOnUiThread(new Runnable() {
