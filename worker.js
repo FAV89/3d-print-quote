@@ -1,10 +1,20 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const cors = {
-      "Access-Control-Allow-Origin": "*",
-      "Content-Type": "application/json"
-    };
+   const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+  "Access-Control-Max-Age": "86400",
+  "Content-Type": "application/json"
+};
+    // Permitem verificarea CORS pentru browser și Android APK
+if (request.method === "OPTIONS") {
+  return new Response(null, {
+    status: 204,
+    headers: cors
+  });
+}
 
     // === 1. ACTIVARE (prima dată - trimite Nume + Cheie + Device ID) ===
     if (url.pathname === "/api/activate" && request.method === "POST") {
