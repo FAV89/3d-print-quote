@@ -538,17 +538,34 @@
       clearTimeout(toast._timer);
       toast._timer = setTimeout(() => { toast.style.display = "none"; }, 3000);
     }
-    function getOrCreateDeviceId() {
-  // 1. Dacă rulăm în APK, folosim ID-ul nativ Android (mai sigur)
+   function getOrCreateDeviceId() {
+  // APK Android: folosim ID-ul nativ, stabil între porniri
+  if (
+    window.AndroidApp &&
+    typeof window.AndroidApp.getDeviceId === "function"
+  ) {
+    const androidId = window.AndroidApp.getDeviceId();
+
+    if (androidId) {
+      return "android-" + androidId;
+    }
+  }
+
+  // Compatibilitate cu injectarea veche
   if (window.NATIVE_DEVICE_ID) {
     return "android-" + window.NATIVE_DEVICE_ID;
   }
-  // 2. Fallback pentru Web
+
+  // Browser: păstrăm ID-ul în localStorage
   let id = localStorage.getItem("calc3d_device_id");
+
   if (!id) {
-    id = "web-" + Math.random().toString(36).substring(2, 11) + "-" + Date.now().toString(36);
+    id = "web-" + Math.random().toString(36).substring(2, 11)
+      + "-" + Date.now().toString(36);
+
     localStorage.setItem("calc3d_device_id", id);
   }
+
   return id;
 }
 
@@ -611,6 +628,7 @@ async function restoreProLicense() {
     if (data.valid === true) {
       isPro = true;
       localStorage.setItem("calc3d_is_pro", "true");
+      localStorage.setItem("calc3d_last_check", Date.now().toString());
 
       if (data.name) {
         localStorage.setItem("calc3d_pro_name", data.name);
@@ -621,11 +639,13 @@ async function restoreProLicense() {
       console.error("Licența nu a fost validată.");
     }
 
-  } catch (error) {
-    isPro = false;
-    localStorage.setItem("calc3d_is_pro", "false");
-    console.error("Eroare la restaurarea licenței:", error);
-  }
+ } catch (error) {
+  console.error("Eroare la restaurarea licenței:", error);
+
+  // Nu revocăm PRO pentru o simplă eroare de conexiune.
+  // Păstrăm cheia și starea salvată.
+  isPro = localStorage.getItem("calc3d_is_pro") === "true";
+}
 
   updateUIMode();
 }
