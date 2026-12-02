@@ -271,8 +271,9 @@
     <div class="pro-zone" id="proImportZone">
       <span class="pro-badge-mini">PRO FEATURE</span>
       <div id="gcodeLocked" class="lock-overlay">
-        🔒 <strong>Import G-Code / Sliced 3MF</strong> este o funcție PRO.<br>Economisește timp extrăgând automat datele din fișier.
-      </div>
+  🔒 <strong>Import G-Code / Sliced 3MF</strong>
+  <span id="gcodeLockedText">este o funcție PRO. Economisește timp extrăgând automat datele din fișier.</span>
+</div>
 
       <div id="gcodeUnlocked" style="display: none;">
         <label id="proImportLabel">Importă fișier (.gcode, .gcode.3mf)</label>
@@ -428,7 +429,7 @@ ro: {
     bmcFooter: "Aplicația îți este utilă? Susține dezvoltarea ei printr-o donație de 10 € și primește o cheie de activare PRO, cu acces la toate funcțiile avansate.",
     bmcBtn: "☕ Donează 10 € – Primește PRO",
     toastWa: "Ofertă copiată pentru WhatsApp!", toastSaved: "Ofertă salvată în Istoric!", toastSettings: "Setări salvate!",
-
+    gcodeLockedText: "este o funcție PRO. Economisește timp extrăgând automat datele din fișier.",
     proImportLabel: "Importă fișier (.gcode, .gcode.3mf)",
     proChooseFile: "Alege fișier 3D",
     licTitle: "🔑 Activare Licență PRO",
@@ -474,7 +475,7 @@ en: {
     bmcFooter: "Is this app useful to you? Support its development with a €10 donation and receive a PRO activation key, unlocking all advanced features.",
     bmcBtn: "☕ Donate €10 – Get PRO",
     toastWa: "Quote copied for WhatsApp!", toastSaved: "Quote saved to History!", toastSettings: "Settings saved!",
-
+    gcodeLockedText: "is a PRO feature. Save time by automatically extracting data from your file.",
     proImportLabel: "Import file (.gcode, .gcode.3mf)",
     proChooseFile: "Choose 3D file",
     licTitle: "🔑 Activate PRO License",
@@ -1097,6 +1098,7 @@ async function restoreProLicense() {
       // PRO G-Code import translations
       setText("proImportLabel", t.proImportLabel);
       setText("proChooseFile", t.proChooseFile);
+      setText("gcodeLockedText", t.gcodeLockedText);
       // PRO License modal translations
       setText("licModalTitle", t.licTitle);
       setText("licModalDesc", t.licDesc);
