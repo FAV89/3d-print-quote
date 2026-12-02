@@ -187,31 +187,34 @@
   </header>
 
   <!-- POP-UP LICENTA -->
- <div id="licenseModal" class="modal-overlay">
-    <div class="modal-box">
-
-        <button
-            class="modal-close"
-            onclick="closeLicensePopup()">
-            ✕
-        </button>
-      <div id="licModalFreeView">
-        <h2 class="modal-title">🔑 Activare Licență PRO</h2>
-        <p class="modal-desc">Introdu cheia de licență primită pentru a debloca funcțiile avansate (Import G-Code, Logo PDF etc).</p>
-        <input type="text" id="licKeyInput" class="modal-input" placeholder="Ex: VRG-PRO-2024" />
-        <div class="modal-btns">
-          <button class="btn-modal btn-modal-cancel" onclick="closeLicensePopup()">Anulează</button>
-          <button class="btn-modal btn-modal-submit" onclick="verifyLicenseKey()">Activează</button>
-        </div>
+<div id="licenseModal" class="modal-overlay">
+  <div class="modal-box">
+    <div id="licModalFreeView">
+      <h2 class="modal-title">🔑 Activare Licență PRO</h2>
+      <p class="modal-desc">Introdu numele tău și cheia de licență primită la achiziție.</p>
+      
+      <label style="text-align:left; display:block; font-size:0.8rem; margin-bottom:4px;">Nume / Poreclă</label>
+      <input type="text" id="licNameInput" class="modal-input" placeholder="Ex: Ion Popescu" />
+      
+      <label style="text-align:left; display:block; font-size:0.8rem; margin-bottom:4px;">Cheie Licență PRO</label>
+      <input type="text" id="licKeyInput" class="modal-input" placeholder="Ex: FAV-PRO-160J-267G" />
+      
+      <div class="modal-btns">
+        <button class="btn-modal btn-modal-cancel" onclick="closeLicensePopup()">Anulează</button>
+        <button class="btn-modal btn-modal-submit" onclick="verifyLicenseKey()">Activează</button>
       </div>
-      <div id="licModalProView" style="display: none;">
-        <h2 class="modal-title" style="color: var(--pro-color);">✅ Licență PRO Activă</h2>
-        <p class="modal-desc">Mulțumim pentru susținere! Ai acces la toate funcțiile avansate.</p>
-        <!-- Butonul de deconectare este vizibil doar pentru tine, ca să poți testa modul FREE -->
-        <button class="btn-modal-logout" onclick="deactivatePro()">Deconectează (Testare FREE)</button>
-      </div>
+      <p style="font-size:0.72rem; color: var(--muted); margin-top: 12px;">Nu ai o cheie? <a href="https://buymeacoffee.com/VRG.FAV" target="_blank" style="color: var(--pro-color);">Cumpără licență PRO (10€)</a></p>
+    </div>
+    
+    <div id="licModalProView" style="display: none;">
+      <h2 class="modal-title" style="color: var(--pro-color);">✅ Licență PRO Activă</h2>
+      <p class="modal-desc" id="licProWelcome">Mulțumim pentru susținere! Ai acces la toate funcțiile avansate.</p>
+      <p class="modal-desc" id="licDeviceInfo" style="font-size:0.75rem; margin-top:8px;"></p>
+      <button class="btn-modal-logout" onclick="deactivatePro()">Deconectează (Testare FREE)</button>
     </div>
   </div>
+</div>
+
 
   <!-- SETTINGS PANEL -->
   <div class="card no-print" id="settingsPanel">
@@ -468,6 +471,35 @@
     let lastCalcData = {};
 
     async function init() {
+      async function silentCheckLicense() {
+  if (!isPro) return;
+  const key = localStorage.getItem("calc3d_pro_key");
+  if (!key) return;
+
+  const lastCheck = parseInt(localStorage.getItem("calc3d_last_check") || "0");
+  const sevenDays = 7 * 24 * 60 * 60 * 1000;
+  if (Date.now() - lastCheck < sevenDays) return;
+
+  const deviceId = getOrCreateDeviceId();
+  try {
+    const response = await fetch(`https://3d-print-quote.3dquote.workers.dev/api/check?key=${encodeURIComponent(key)}&deviceId=${encodeURIComponent(deviceId)}`);
+    const data = await response.json();
+    
+    if (!data.valid) {
+      // Licența a fost revocată sau dispozitivul șters
+      isPro = false;
+      localStorage.setItem("calc3d_is_pro", "false");
+      updateUIMode();
+      showToast("Licența PRO a expirat sau a fost revocată.");
+    } else {
+      localStorage.setItem("calc3d_last_check", Date.now().toString());
+    }
+  } catch (err) {
+    // Dacă nu există internet, lăsăm utilizatorul să continue
+    console.log("Nu s-a putut verifica licența acum.");
+  }
+}
+
   populatePrinterSelect();
   populateMaterialSelect();
   applyLanguage();
@@ -494,21 +526,41 @@
       clearTimeout(toast._timer);
       toast._timer = setTimeout(() => { toast.style.display = "none"; }, 3000);
     }
+    function getOrCreateDeviceId() {
+  // 1. Dacă rulăm în APK, folosim ID-ul nativ Android (mai sigur)
+  if (window.NATIVE_DEVICE_ID) {
+    return "android-" + window.NATIVE_DEVICE_ID;
+  }
+  // 2. Fallback pentru Web
+  let id = localStorage.getItem("calc3d_device_id");
+  if (!id) {
+    id = "web-" + Math.random().toString(36).substring(2, 11) + "-" + Date.now().toString(36);
+    localStorage.setItem("calc3d_device_id", id);
+  }
+  return id;
+}
 
     // ==========================================
     // LOGICA DE POP-UP PENTRU LICENTA
     // ==========================================
     function showLicensePopup() {
-      document.getElementById("licenseModal").style.display = "flex";
-      if (isPro) {
-        document.getElementById("licModalFreeView").style.display = "none";
-        document.getElementById("licModalProView").style.display = "block";
-      } else {
-        document.getElementById("licModalFreeView").style.display = "block";
-        document.getElementById("licModalProView").style.display = "none";
-        document.getElementById("licKeyInput").value = "";
-      }
-    }
+  document.getElementById("licenseModal").style.display = "flex";
+  if (isPro) {
+    document.getElementById("licModalFreeView").style.display = "none";
+    document.getElementById("licModalProView").style.display = "block";
+    
+    const savedName = localStorage.getItem("calc3d_pro_name") || "utilizator";
+    const devicesInfo = localStorage.getItem("calc3d_pro_devices") || "-";
+    document.getElementById("licProWelcome").textContent = `Bun venit, ${savedName}! Ai acces la toate funcțiile avansate.`;
+    document.getElementById("licDeviceInfo").textContent = `Dispozitive folosite: ${devicesInfo}`;
+  } else {
+    document.getElementById("licModalFreeView").style.display = "block";
+    document.getElementById("licModalProView").style.display = "none";
+    document.getElementById("licKeyInput").value = "";
+    document.getElementById("licNameInput").value = "";
+  }
+}
+
 
     function closeLicensePopup() {
       document.getElementById("licenseModal").style.display = "none";
@@ -546,44 +598,46 @@ async function restoreProLicense() {
   }
 }
     async function verifyLicenseKey() {
-      const key = document.getElementById("licKeyInput").value.trim();
-      if (!key) {
-        alert("Te rog introdu o cheie!");
-        return;
-      }
+  const name = document.getElementById("licNameInput").value.trim();
+  const key = document.getElementById("licKeyInput").value.trim();
 
-      const btn = document.querySelector(".btn-modal-submit");
-      const originalText = btn.textContent;
-      btn.textContent = "Se verifică...";
-      btn.disabled = true;
+  if (!name) { alert("Te rog introdu numele tău."); return; }
+  if (!key) { alert("Te rog introdu cheia de licență."); return; }
 
-      try {
-        const response = await fetch(CLOUDFLARE_WORKER_URL, {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  cache: "no-store",
-  body: JSON.stringify({ key })
-});
-if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const data = await response.json();
+  const btn = document.querySelector(".btn-modal-submit");
+  const originalText = btn.textContent;
+  btn.textContent = "Se verifică...";
+  btn.disabled = true;
 
-        if (data.valid) {
-          isPro = true;
-          localStorage.setItem("calc3d_is_pro", "true");
-          localStorage.setItem("calc3d_pro_key", key);
-          updateUIMode();
-          closeLicensePopup();
-          showToast("Licență PRO activată cu succes!");
-        } else {
-          alert("Cheie incorectă! Te rog verifică datele.");
-        }
-      } catch (err) {
-        alert("Nu s-a putut verifica licența. Verifică conexiunea la internet.");
-      } finally {
-        btn.textContent = originalText;
-        btn.disabled = false;
-      }
+  const deviceId = getOrCreateDeviceId();
+
+  try {
+    const response = await fetch("https://3d-print-quote.3dquote.workers.dev/api/activate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, key, deviceId })
+    });
+    const data = await response.json();
+
+    if (data.valid) {
+      isPro = true;
+      localStorage.setItem("calc3d_is_pro", "true");
+      localStorage.setItem("calc3d_pro_key", key);
+      localStorage.setItem("calc3d_pro_name", data.name);
+      localStorage.setItem("calc3d_pro_devices", data.deviceCount + "/" + data.maxDevices);
+      updateUIMode();
+      closeLicensePopup();
+      showToast(`Bun venit, ${data.name}! Licență PRO activă.`);
+    } else {
+      alert(data.error || "Cheie incorectă!");
     }
+  } catch (err) {
+    alert("Nu s-a putut verifica licența. Verifică conexiunea la internet.");
+  } finally {
+    btn.textContent = originalText;
+    btn.disabled = false;
+  }
+}
 
     function deactivatePro() {
   isPro = false;
