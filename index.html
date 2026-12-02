@@ -398,67 +398,99 @@
     ];
 
     const I18N = {
-      ro: {
-        historyBtn: "📂 Istoric", historyTitle: "Istoric Oferte Salvate", historyEmpty: "Nu ai nicio ofertă salvată încă.", loadBtn: "Încarcă",
-        settingsBtn: "⚙️ Setări", settingsTitle: "Setări Atelier, Costuri & Imprimante",
-        setStudio: "Nume Atelier / Firma (PDF)", setContact: "Telefon / Email (PDF)",
-        setKwh: "Preț curent (kWh)", setMarkup: "Adaos (multiplicator, ex: 2)",
-        setWear: "Uzură imprimantă / oră", setLabor: "Manoperă / pregătire (fix)",
-        setCurrency: "Monedă (ex: RON, EUR, USD)", colMat: "Material", colPrice: "Preț / kg",
-        colPrinter: "Imprimantă", colWatts: "Putere maximă (W)",
-        btnSave: "💾 Salvează Setările", btnResetSettings: "↩️ Revino la setările implicite (RON)",
-        sec1: "1. Proiect, Imprimantă & Timp", projName: "Nume Proiect / Piesă (opțional)",
-        projPlaceholder: "Ex: Suport perete, Carcasă...", qty: "Cantitate (buc.)",
-        printer: "Imprimantă", mat: "Material", hours: "Ore (per buc.)", minutes: "Minute (per buc.)",
-        infoPrice: "Preț/kg", infoMax: "Max", infoKwh: "Curent",
-        sec2: "2. Culori & Layere (Grame per buc.)", addLayerText: "Adaugă Culoare / Layer",
-        miniColor: "Culoare", miniGrams: "Grame", miniWaste: "Pierdere (g)",
-        sec3: "3. Opțiuni TVA", includeTva: "Include TVA", tvaRate: "Cotă TVA (%)",
-        sec4: "Rezultat Ofertă", resMat: "Material Total:", resTime: "Timp Total:",
-        resProd: "Cost Producție (Total):", resLabor: "Manoperă / Pregătire (Fix):",
-        resBase: "Valoare Ofertă (fără TVA):", finalPrice: "Preț de Vânzare",
-        unitSuffix: "buc.", btnWa: "📋 WhatsApp", btnPrint: "🖨️ PDF / Print",
-        btnSaveQuote: "⭐ Salvează", btnReset: "🔄 RESETEAZĂ CALCULUL",
-        modalDonate: "Nu ai o cheie? ☕ Donează 10 € și primește PRO",
-        pTitle: "Ofertă Printare 3D", pLblProject: "Proiect / Piesă:", pLblQty: "Cantitate:",
-        pLblPrinter: "Imprimantă:", pLblMat: "Material:", pLblColors: "Culori / Layere:",
-        pLblNet: "Preț (fără TVA):", pLblUnit: "Preț / bucată:", pLblTotal: "Preț Final:",
-        pNote: "Ofertă generată cu 3D Print Quote Pro. Valabilă 15 zile.",
-        bmcFooter: "Aplicația îți este utilă? Susține dezvoltarea ei printr-o donație de 10 € și primește o cheie de activare PRO, cu acces la toate funcțiile avansate.",
-        bmcBtn: "☕ Donează 10 € – Primește PRO",
-        toastWa: "Ofertă copiată pentru WhatsApp!", toastSaved: "Ofertă salvată în Istoric!", toastSettings: "Setări salvate!"
-      },
-      en: {
-        historyBtn: "📂 History", historyTitle: "Saved Quotes History", historyEmpty: "No saved quotes yet.", loadBtn: "Load",
-        settingsBtn: "⚙️ Settings", settingsTitle: "Workshop, Costs & Printers Settings",
-        setStudio: "Studio / Company Name (PDF)", setContact: "Phone / Email (PDF)",
-        setKwh: "Electricity price (kWh)", setMarkup: "Markup (multiplier, e.g. 2)",
-        setWear: "Printer wear / hour", setLabor: "Labor / setup fee (fixed)",
-        setCurrency: "Currency (e.g. RON, EUR, USD)", colMat: "Material", colPrice: "Price / kg",
-        colPrinter: "Printer", colWatts: "Max Power (W)",
-        btnSave: "💾 Save Settings", btnResetSettings: "↩️ Reset to default settings (RON)",
-        sec1: "1. Project, Printer & Time", projName: "Project / Part Name (optional)",
-        projPlaceholder: "E.g. Wall mount, Enclosure...", qty: "Quantity (pcs)",
-        printer: "Printer", mat: "Material", hours: "Hours (per pc.)", minutes: "Minutes (per pc.)",
-        infoPrice: "Price/kg", infoMax: "Max", infoKwh: "Energy",
-        sec2: "2. Colors & Layers (Grams per pc.)", addLayerText: "Add Color / Layer",
-        miniColor: "Color", miniGrams: "Grams", miniWaste: "Waste (g)",
-        sec3: "3. VAT Options", includeTva: "Include VAT", tvaRate: "VAT Rate (%)",
-        sec4: "Quote Summary", resMat: "Total Material:", resTime: "Total Time:",
-        resProd: "Production Cost (Total):", resLabor: "Labor / Setup Fee (Fix):",
-        resBase: "Quote Value (excl. VAT):", finalPrice: "Selling Price",
-        unitSuffix: "pc.", btnWa: "📋 WhatsApp", btnPrint: "🖨️ PDF / Print",
-        btnSaveQuote: "⭐ Save", btnReset: "🔄 RESET CALCULATION",
-        modalDonate: "Don't have a key? ☕ Donate €10 – Get PRO",
-        pTitle: "3D Printing Quote", pLblProject: "Project / Part:", pLblQty: "Quantity:",
-        pLblPrinter: "Printer:", pLblMat: "Material:", pLblColors: "Colors / Layers:",
-        pLblNet: "Price (excl. VAT):", pLblUnit: "Price / unit:", pLblTotal: "Final Price:",
-        pNote: "Quote generated with 3D Print Quote Pro. Valid for 15 days.",
-        bmcFooter: "Is this app useful to you? Support its development with a €10 donation and receive a PRO activation key, unlocking all advanced features.",
-bmcBtn: "☕ Donate €10 – Get PRO",
-        toastWa: "Quote copied for WhatsApp!", toastSaved: "Quote saved to History!", toastSettings: "Settings saved!"
-      }
-    };
+      
+ro: {
+    historyBtn: "📂 Istoric", historyTitle: "Istoric Oferte Salvate", historyEmpty: "Nu ai nicio ofertă salvată încă.", loadBtn: "Încarcă",
+    settingsBtn: "⚙️ Setări", settingsTitle: "Setări Atelier, Costuri & Imprimante",
+    setStudio: "Nume Atelier / Firma (PDF)", setContact: "Telefon / Email (PDF)",
+    setKwh: "Preț curent (kWh)", setMarkup: "Adaos (multiplicator, ex: 2)",
+    setWear: "Uzură imprimantă / oră", setLabor: "Manoperă / pregătire (fix)",
+    setCurrency: "Monedă (ex: RON, EUR, USD)", colMat: "Material", colPrice: "Preț / kg",
+    colPrinter: "Imprimantă", colWatts: "Putere maximă (W)",
+    btnSave: "💾 Salvează Setările", btnResetSettings: "↩️ Revino la setările implicite (RON)",
+    sec1: "1. Proiect, Imprimantă & Timp", projName: "Nume Proiect / Piesă (opțional)",
+    projPlaceholder: "Ex: Suport perete, Carcasă...", qty: "Cantitate (buc.)",
+    printer: "Imprimantă", mat: "Material", hours: "Ore (per buc.)", minutes: "Minute (per buc.)",
+    infoPrice: "Preț/kg", infoMax: "Max", infoKwh: "Curent",
+    sec2: "2. Culori & Layere (Grame per buc.)", addLayerText: "Adaugă Culoare / Layer",
+    miniColor: "Culoare", miniGrams: "Grame", miniWaste: "Pierdere (g)",
+    sec3: "3. Opțiuni TVA", includeTva: "Include TVA", tvaRate: "Cotă TVA (%)",
+    sec4: "Rezultat Ofertă", resMat: "Material Total:", resTime: "Timp Total:",
+    resProd: "Cost Producție (Total):", resLabor: "Manoperă / Pregătire (Fix):",
+    resBase: "Valoare Ofertă (fără TVA):", finalPrice: "Preț de Vânzare",
+    unitSuffix: "buc.", btnWa: "📋 WhatsApp", btnPrint: "🖨️ PDF / Print",
+    btnSaveQuote: "⭐ Salvează", btnReset: "🔄 RESETEAZĂ CALCULUL",
+    modalDonate: "Nu ai o cheie? ☕ Donează 10 € și primește PRO",
+    pTitle: "Ofertă Printare 3D", pLblProject: "Proiect / Piesă:", pLblQty: "Cantitate:",
+    pLblPrinter: "Imprimantă:", pLblMat: "Material:", pLblColors: "Culori / Layere:",
+    pLblNet: "Preț (fără TVA):", pLblUnit: "Preț / bucată:", pLblTotal: "Preț Final:",
+    pNote: "Ofertă generată cu 3D Print Quote Pro. Valabilă 15 zile.",
+    bmcFooter: "Aplicația îți este utilă? Susține dezvoltarea ei printr-o donație de 10 € și primește o cheie de activare PRO, cu acces la toate funcțiile avansate.",
+    bmcBtn: "☕ Donează 10 € – Primește PRO",
+    toastWa: "Ofertă copiată pentru WhatsApp!", toastSaved: "Ofertă salvată în Istoric!", toastSettings: "Setări salvate!",
+
+    proImportLabel: "Importă fișier (.gcode, .gcode.3mf)",
+    proChooseFile: "Alege fișier 3D",
+    licTitle: "🔑 Activare Licență PRO",
+    licDesc: "Introdu numele tău și cheia de licență primită la achiziție.",
+    licName: "Nume / Poreclă",
+    licKey: "Cheie Licență PRO",
+    licCancel: "Anulează",
+    licActivate: "Activează",
+    licProTitle: "✅ Licență PRO Activă",
+    licWelcome: "Bun venit, {name}! Ai acces la toate funcțiile avansate.",
+    licDevices: "Dispozitive folosite: {devices}",
+    licLogout: "Deconectează (Testare FREE)",
+    licNamePlaceholder: "Ex: Ion Popescu",
+},
+
+      
+en: {
+    historyBtn: "📂 History", historyTitle: "Saved Quotes History", historyEmpty: "No saved quotes yet.", loadBtn: "Load",
+    settingsBtn: "⚙️ Settings", settingsTitle: "Workshop, Costs & Printers Settings",
+    setStudio: "Studio / Company Name (PDF)", setContact: "Phone / Email (PDF)",
+    setKwh: "Electricity price (kWh)", setMarkup: "Markup (multiplier, e.g. 2)",
+    setWear: "Printer wear / hour", setLabor: "Labor / setup fee (fixed)",
+    setCurrency: "Currency (e.g. RON, EUR, USD)", colMat: "Material", colPrice: "Price / kg",
+    colPrinter: "Printer", colWatts: "Max Power (W)",
+    btnSave: "💾 Save Settings", btnResetSettings: "↩️ Reset to default settings (RON)",
+    sec1: "1. Project, Printer & Time", projName: "Project / Part Name (optional)",
+    projPlaceholder: "E.g. Wall mount, Enclosure...", qty: "Quantity (pcs)",
+    printer: "Printer", mat: "Material", hours: "Hours (per pc.)", minutes: "Minutes (per pc.)",
+    infoPrice: "Price/kg", infoMax: "Max", infoKwh: "Energy",
+    sec2: "2. Colors & Layers (Grams per pc.)", addLayerText: "Add Color / Layer",
+    miniColor: "Color", miniGrams: "Grams", miniWaste: "Waste (g)",
+    sec3: "3. VAT Options", includeTva: "Include VAT", tvaRate: "VAT Rate (%)",
+    sec4: "Quote Summary", resMat: "Total Material:", resTime: "Total Time:",
+    resProd: "Production Cost (Total):", resLabor: "Labor / Setup Fee (Fixed):",
+    resBase: "Quote Value (excl. VAT):", finalPrice: "Selling Price",
+    unitSuffix: "pc.", btnWa: "📋 WhatsApp", btnPrint: "🖨️ PDF / Print",
+    btnSaveQuote: "⭐ Save", btnReset: "🔄 RESET CALCULATION",
+    modalDonate: "Don't have a key? ☕ Donate €10 – Get PRO",
+    pTitle: "3D Printing Quote", pLblProject: "Project / Part:", pLblQty: "Quantity:",
+    pLblPrinter: "Printer:", pLblMat: "Material:", pLblColors: "Colors / Layers:",
+    pLblNet: "Price (excl. VAT):", pLblUnit: "Price / unit:", pLblTotal: "Final Price:",
+    pNote: "Quote generated with 3D Print Quote Pro. Valid for 15 days.",
+    bmcFooter: "Is this app useful to you? Support its development with a €10 donation and receive a PRO activation key, unlocking all advanced features.",
+    bmcBtn: "☕ Donate €10 – Get PRO",
+    toastWa: "Quote copied for WhatsApp!", toastSaved: "Quote saved to History!", toastSettings: "Settings saved!",
+
+    proImportLabel: "Import file (.gcode, .gcode.3mf)",
+    proChooseFile: "Choose 3D file",
+    licTitle: "🔑 Activate PRO License",
+    licDesc: "Enter your name and the license key you received with your purchase.",
+    licName: "Name / Nickname",
+    licKey: "PRO License Key",
+    licCancel: "Cancel",
+    licActivate: "Activate",
+    licProTitle: "✅ PRO License Active",
+    licWelcome: "Welcome, {name}! You have access to all advanced features.",
+    licDevices: "Devices used: {devices}",
+    licLogout: "Deactivate (Switch to FREE)",
+    licNamePlaceholder: "E.g. John Smith",
+}
+};
+
 
     const DEFAULT_CONFIG = {
       lang: "ro", studioName: "", studioContact: "", currency: "RON",
@@ -1058,7 +1090,22 @@ async function restoreProLicense() {
       setText("lblBmcFooter", t.bmcFooter);
       setText("btnBmcFooter", t.bmcBtn);
       setText("btnDonateModal", t.modalDonate);
+      // PRO G-Code import translations
+      setText("proImportLabel", t.proImportLabel);
+      setText("proChooseFile", t.proChooseFile);
+      // PRO License modal translations
+      setText("licModalTitle", t.licTitle);
+      setText("licModalDesc", t.licDesc);
+      setText("licNameLabel", t.licName);
+      setText("licKeyLabel", t.licKey);
+      setText("licCancelBtn", t.licCancel);
+      setText("licActivateBtn", t.licActivate);
+      setText("licProTitle", t.licProTitle);
+      setText("licLogoutBtn", t.licLogout);
+      const nameInput = document.getElementById("licNameInput");
+      if (nameInput) nameInput.placeholder = t.licNamePlaceholder;
     }
+
 
     function renderSettings() {
       document.getElementById("setStudio").value = config.studioName || "";
