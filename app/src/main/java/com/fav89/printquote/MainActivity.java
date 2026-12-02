@@ -1,5 +1,5 @@
 package com.fav89.printquote;
-
+import android.provider.Settings;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -53,6 +53,15 @@ public class MainActivity extends Activity {
                 }
                 return false;
             }
+            webView.setWebViewClient(new WebViewClient() {
+    @Override
+    public void onPageFinished(WebView view, String url) {
+        super.onPageFinished(view, url);
+        String androidId = Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
+        view.evaluateJavascript("window.NATIVE_DEVICE_ID = '" + androidId + "';", null);
+    }
+});
+
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
