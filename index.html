@@ -565,7 +565,7 @@ en: {
 }
 
     function showToast(msg) {
-      if (window.AndroidApp && typeof window.AndroidApp.showToast === "function") window.AndroidApp.showToast(msg);
+      if (window.AndroidBridge && typeof window.AndroidBridge.showToast === "function") window.AndroidBridge.showToast(msg);
       const toast = document.getElementById("toast");
       toast.textContent = msg;
       toast.style.display = "block";
@@ -573,21 +573,18 @@ en: {
       toast._timer = setTimeout(() => { toast.style.display = "none"; }, 3000);
     }
    function getOrCreateDeviceId() {
-  // APK Android: folosim ID-ul nativ, stabil între porniri
+  // APK Android: folosim ID-ul nativ, stabil între porniri (AndroidBridge)
   if (
-    window.AndroidApp &&
-    typeof window.AndroidApp.getDeviceId === "function"
+    window.AndroidBridge &&
+    typeof window.AndroidBridge.getDeviceId === "function"
   ) {
-    const androidId = window.AndroidApp.getDeviceId();
-
-    if (androidId) {
-      return "android-" + androidId;
-    }
+    const deviceId = window.AndroidBridge.getDeviceId();
+    if (deviceId) return deviceId;
   }
 
-  // Compatibilitate cu injectarea veche
+  // Fallback compatibilitate (ex: injectare veche)
   if (window.NATIVE_DEVICE_ID) {
-    return "android-" + window.NATIVE_DEVICE_ID;
+    return window.NATIVE_DEVICE_ID;
   }
 
   // Browser: păstrăm ID-ul în localStorage
@@ -1780,7 +1777,7 @@ function getQuoteFormSnapshot() {
         `${t.pLblUnit} ${d.unitPrice.toFixed(2)} ${d.currency}\n` +
         `*${t.pLblTotal} ${d.finalPrice.toFixed(2)} ${d.currency}*`;
       const waUrl = "https://wa.me/?text=" + encodeURIComponent(msg);
-      if (window.AndroidApp) window.location.href = waUrl;
+      if (window.AndroidBridge) window.location.href = waUrl;
       else window.open(waUrl, "_blank", "noopener");
       if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
       showToast(t.toastWa);
@@ -1798,8 +1795,8 @@ function getQuoteFormSnapshot() {
     }
 
     function printQuote() {
-      if (window.AndroidApp && typeof window.AndroidApp.printPage === "function") {
-        window.AndroidApp.printPage();
+      if (window.AndroidBridge && typeof window.AndroidBridge.printPage === "function") {
+        window.AndroidBridge.printPage();
       } else {
         window.print();
       }

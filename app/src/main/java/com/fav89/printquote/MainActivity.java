@@ -41,14 +41,14 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(true);
 
-        wv.addJavascriptInterface(new AndroidBridge(), "AndroidApp");
+        wv.addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
 
         wv.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
                 String androidId = Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
-                view.evaluateJavascript("window.NATIVE_DEVICE_ID = '" + androidId + "';", null);
+                view.evaluateJavascript("window.NATIVE_DEVICE_ID = 'apk-" + androidId + "';", null);
             }
 
             @Override
@@ -128,7 +128,7 @@ public class MainActivity extends Activity {
        public class AndroidBridge {
         @JavascriptInterface
         public String getDeviceId() {
-            return Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
+            return "apk-" + Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
         }
 
         @JavascriptInterface
