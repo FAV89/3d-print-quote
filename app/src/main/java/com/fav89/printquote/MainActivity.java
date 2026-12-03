@@ -119,6 +119,12 @@ public class MainActivity extends Activity {
         }
     }
 
+       /** Doar numele fișierului, fără cale: "../x" nu iese din Downloads. */
+    static String safeName(String name) {
+        String n = new File(name == null ? "" : name).getName();
+        return (n.isEmpty() || n.equals(".") || n.equals("..")) ? "quote.txt" : n;
+    }
+
        public class AndroidBridge {
         @JavascriptInterface
         public String getDeviceId() {
@@ -161,7 +167,7 @@ public class MainActivity extends Activity {
                         if (!downloads.exists()) {
                             downloads.mkdirs();
                         }
-                        File outFile = new File(downloads, filename);
+                        File outFile = new File(downloads, safeName(filename));
                         FileOutputStream fos = new FileOutputStream(outFile);
                         fos.write(content.getBytes("UTF-8"));
                         fos.flush();
@@ -188,7 +194,7 @@ public class MainActivity extends Activity {
                         if (!downloads.exists()) {
                             downloads.mkdirs();
                         }
-                        File outFile = new File(downloads, filename);
+                        File outFile = new File(downloads, safeName(filename));
                         FileOutputStream fos = new FileOutputStream(outFile);
                         fos.write(bytes);
                         fos.flush();
