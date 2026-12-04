@@ -9,3 +9,8 @@ local.properties
 # IDE
 .idea/
 *.iml
+
+# Signing keys (never commit)
+*.jks
+*.keystore
+release.jks

@@ -30,26 +30,46 @@ jobs:
       - name: Copy HTML into assets
         run: cp index.html app/src/main/assets/index.html
 
+      - name: Decode release keystore
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          : "${SIGNING_KEY:?Secret SIGNING_KEY is not set}"
+          echo "$SIGNING_KEY" | base64 --decode > "$GITHUB_WORKSPACE/release.jks"
+
       - name: Setup Gradle
         uses: gradle/gradle-build-action@v3
         with:
           gradle-version: '8.5'
 
-      - name: Build debug APK
-        run: gradle assembleDebug
+      - name: Build signed release APK and AAB
+        env:
+          KEYSTORE_FILE: ${{ github.workspace }}/release.jks
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: gradle assembleRelease bundleRelease
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: app-debug
-          path: app/build/outputs/apk/debug/*.apk
+          name: app-release-apk
+          path: app/build/outputs/apk/release/*.apk
+
+      - name: Upload AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-aab
+          path: app/build/outputs/bundle/release/*.aab
 
       - name: Publish APK to GitHub Release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: apk-${{ github.run_number }}
           name: Build #${{ github.run_number }} (3D Print Calc)
-          files: app/build/outputs/apk/debug/*.apk
+          files: |
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/bundle/release/*.aab
           make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
